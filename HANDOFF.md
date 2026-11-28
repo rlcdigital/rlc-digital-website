@@ -3,6 +3,7 @@
 Status: complete
 Architect: Fable 5.2, 2026-11-28
 Round 4 (2026-11-28, owner request): Tempo cells for "Team with no active lead" and "Who approves" reworded from Tempo's submitting docs; fifth source link added.
+Round 5 (2026-11-28, owner decision): footnote removed (price date, trademark line and source links). Architect advised keeping a one-line version; owner chose full removal.
 
 ## Round 3: cost, security, approver choice, cover (owner request, 2026-11-28)
 
