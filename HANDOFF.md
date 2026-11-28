@@ -1,0 +1,131 @@
+# HANDOFF: Tempo comparison page + site analytics
+
+Status: complete
+Architect: Fable 5.2, 2026-11-28
+
+Replaces the parked redirect design in `HANDOFF-parked-2026-11-05-ga-redirect.md`. The `/pro` redirect is dropped. The shared `analytics.js` idea carries over.
+
+## Goal
+Google Ads clicks on competitor searches (mostly Tempo) land on a page that compares Timesheet Management PRO with Timesheets by Tempo, then send the visitor to the Marketplace listing. The site gets the GA4 tag so those visits and the click through to the Marketplace can be counted.
+
+## Data contracts
+
+### GA4 tag: `analytics.js` (repo root, loaded by every page)
+```html
+<!-- immediately before </head> on every .html page -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YCW1F4Q44K"></script>
+<script src="/analytics.js"></script>
+```
+```js
+// analytics.js holds the id once. G-YCW1F4Q44K is the same GA4 stream the PRO
+// Marketplace listing already reports to, so site and listing share one property.
+// Contents: dataLayer bootstrap, gtag('js', new Date()), gtag('config', ID),
+// and the click handler below. No other code.
+```
+No Jira calls anywhere in this round (static site, no Forge).
+
+### Event `comparison_cta_click`
+```ts
+// Fired on click of any <a data-cta="..."> on the site. One event per click.
+type ComparisonCtaClick = {
+  name: 'comparison_cta_click';
+  params: {
+    page: string;              // location.pathname, e.g. '/timesheet-management/vs-tempo/'
+    position: 'hero' | 'table' | 'footer' | 'product-page'; // the data-cta value
+    destination: string;       // the link's final href
+    transport_type: 'beacon';
+  };
+};
+// The link is a normal anchor. Do not preventDefault and do not delay navigation.
+```
+
+### Marketplace links carry the landing query string
+```ts
+// On DOMContentLoaded, for every <a data-cta>: if location.search is non-empty,
+// append it to the href (the hrefs below have no query string of their own).
+//   page:  /timesheet-management/vs-tempo/?gclid=abc&utm_source=google
+//   href:  https://marketplace.atlassian.com/apps/1225575046/timesheet-management-pro?gclid=abc&utm_source=google
+const PRO_LISTING = 'https://marketplace.atlassian.com/apps/1225575046/timesheet-management-pro';
+// CTAs open in the same tab (no target="_blank") on the comparison page.
+```
+
+### Page `/timesheet-management/vs-tempo/index.html`
+Head: copy the pattern of `timesheet-management/index.html` (canonical, OG, Twitter, favicon, stylesheet). `robots` is `index, follow`. No JSON-LD.
+
+- `<title>`: `Tempo Timesheets alternative for Jira Cloud | RLC Digital`
+- meta description: `Compare Timesheet Management PRO with Timesheets by Tempo: price, where worklogs live, and weekly approvals. PRO is free for sites with up to 10 users.`
+
+Copy, in order. Use it word for word. No em dash or en dash anywhere.
+
+1. Hero (`.hero`)
+   - h1: `A simpler, lower-cost alternative to Tempo Timesheets`
+   - subhead: `Timesheet Management PRO gives Jira Cloud teams time logging and weekly approvals that stay inside Jira. Free for sites with up to 10 users.`
+   - CTA (`data-cta="hero"`, `.btn.btn-primary`): `Try PRO free on the Atlassian Marketplace`
+
+2. Comparison table (`.section-alt`, h2 `How they compare`). Three columns: blank, `Timesheet Management PRO`, `Timesheets by Tempo`.
+
+   | Row label | PRO | Tempo |
+   |---|---|---|
+   | Sites with up to 10 users | Free | $10 per month |
+   | 11 to 100 users | $0.80 per user per month | $5.99 per user per month |
+   | 25 users, billed yearly | $200 per year | $1,497.50 per year |
+   | 100 users, billed yearly | $800 per year | $5,990 per year |
+   | Where worklogs live | Jira's own worklogs, logged as the user | Tempo's own database. In Jira the worklog author shows as the Tempo app |
+   | Weekly approvals | Submit, approve, forward and lock, inside Jira | Submit, approve and lock periods. Approvals need Tempo Teams, with one reviewer per timesheet |
+   | Mobile app | No | Yes |
+   | Calendar, Slack and IDE integrations | No | Yes |
+
+   Under the table, CTA (`data-cta="table"`): `See PRO pricing on the Marketplace`
+
+3. `Choose PRO if` (h2, `.feature-list.accent-blue`)
+   - `You want Jira worklogs to stay real Jira worklogs, with each user as the author.`
+   - `You need weekly submit and approve with an approval history, without setting up a second team structure.`
+   - `You want one app to replace Jira's Log work action and Work log tab across the site.`
+   - `Your site has 10 users or fewer and you do not want to pay for approvals.`
+
+4. `Choose Tempo if` (h2, `.feature-list.accent-amber`, in a `.section-alt`)
+   - `You need a mobile app for logging time.`
+   - `You want time suggested from your calendar, Slack or IDE.`
+   - `You already use other Tempo apps and want them connected.`
+
+5. Closing CTA section
+   - h2: `Try it on your own Jira site`
+   - body: `The Marketplace trial is free. Sites with up to 10 users stay free.`
+   - CTA (`data-cta="footer"`, `.btn.btn-primary`): `Get PRO on the Atlassian Marketplace`
+
+6. Footnote (small text above the site footer)
+   `Prices are public Atlassian Marketplace list prices in US dollars, checked on 28 November 2026. Tempo and Timesheets by Tempo are trademarks of Tempo Software. RLC Digital is not affiliated with Tempo Software.`
+   With two source links: `Tempo pricing` to `https://www.tempo.io/pricing/jira-time-tracking` and `Tempo on worklog authors` to `https://help.tempo.io/kb/latest/why-do-we-see-timesheets-as-the-worklog-author`.
+
+## Manifest changes
+None (static site on GitHub Pages).
+
+## Module/component breakdown
+- `analytics.js`: new. GA4 id, bootstrap, CTA click event, query string pass-through.
+- `timesheet-management/vs-tempo/index.html`: new comparison page per the contract.
+- `index.html`, `timesheet-management/index.html`: add the two script tags. On the product page add `data-cta="product-page"` to the PRO Marketplace button only.
+- `styles.css`: add `.compare-table` (full width, header row, PRO column lightly tinted with the existing blue accent, stacks to label-over-values under 600px) and `.footnote`. Reuse existing tokens and classes; no new colours or fonts.
+- `sitemap.xml`: add the new URL, `lastmod` 2026-11-28, priority 0.8.
+- Header nav: unchanged. The page is reached from ads and search, not the nav.
+
+## Task list for builder/implementer
+1. [x] Re-fetch `https://marketplace.atlassian.com/rest/2/addons/{key}/pricing/cloud/live` for `com.rlcdigital.timesheet-management-pro` and `is.origo.jira.tempo-plugin`. If any price in the table differs, stop and report. Do not edit the numbers yourself.
+2. [x] Create `analytics.js`; add the two script tags to both existing pages; add `data-cta` to the PRO button.
+3. [x] Create the comparison page with the copy above, word for word.
+4. [x] Add the two CSS blocks and the sitemap entry.
+5. [x] Verify locally with `python3 -m http.server`: open `/timesheet-management/vs-tempo/?gclid=test1&utm_source=google`; confirm each CTA href ends with that query string, `dataLayer` holds `config` and, after a click, `comparison_cta_click`; check the table at 375px and 1280px wide with a screenshot of each.
+6. [x] Commit as RLC Digital and push `main` (GitHub Pages deploys from main). Report the live URL once Pages has rebuilt.
+
+## Acceptance criteria
+- `https://www.rlc.digital/timesheet-management/vs-tempo/` renders the six blocks with the exact copy, and no em or en dash.
+- With `?gclid=x` on the page URL, every CTA lands on the PRO listing with `?gclid=x` kept.
+- GA4 Realtime shows the page view and one `comparison_cta_click` per CTA click.
+- Both existing pages load the tag and look unchanged.
+- No horizontal scroll at 375px.
+
+## Open questions / risks
+- Comparative claims are limited to Tempo's own published pricing and docs, dated on the page. Prices must be rechecked whenever either list price changes. Tempo usually raises prices each September.
+- Not verified: whether a "Try it free" click on the listing still counts for the ad after the visitor passes through www.rlc.digital. `comparison_cta_click` is the fallback signal. Architect checks GA4 after launch.
+- Not in this round, done by architect in Google Ads with the owner's yes for each: a "Tempo alternative" ad group pointing at this page, competitor terms excluded from the two generic ad groups, `comparison_cta_click` imported as a conversion.
+- Google may disapprove ad text that names "Tempo". The ad group gets a second ad with no competitor name.
+- Clockwork and Activity Timeline searches (4 clicks so far) have no page yet. They stay excluded until one is asked for.
