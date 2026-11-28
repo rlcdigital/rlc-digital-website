@@ -3,6 +3,74 @@
 Status: complete
 Architect: Fable 5.2, 2026-11-28
 
+## Round 3: cost, security, approver choice, cover (owner request, 2026-11-28)
+
+Rounds 1 and 2 below are built and live (`a133b98`). This round changes `timesheet-management/vs-tempo/index.html` and adds one small CSS rule. Everything else stands. Copy is word for word; no em or en dash; "user", never "person".
+
+### Copy changes
+
+1. Comparison table, price rows. Remove the rows `11 to 100 users` and `25 users, billed yearly`. The price rows become these three, in this order, at the top of the table:
+
+   | Row label | PRO | Tempo |
+   |---|---|---|
+   | Sites with up to 10 users | Free | $10 per month |
+   | 100 users, per year | $800 `[87% less]` | $5,990 |
+   | 1,000 users, per year | $4,700 `[83% less]` | $27,230 |
+
+   `[87% less]` and `[83% less]` are a `<span class="saving">` after the price in the PRO cell, text exactly `87% less` and `83% less`.
+
+2. Comparison table, new row directly after `Where worklogs live`:
+
+   | Row label | PRO | Tempo |
+   |---|---|---|
+   | Security and data | Runs on Atlassian. Hosted on Atlassian's Forge platform, and timesheet data never leaves Atlassian | Cloud Fortified, SOC 2 Type II and ISO 27001. Timesheet data is stored in Tempo's own database |
+
+3. Comparison table, row `Who approves a team's time`: relabel to `Who approves` and replace the PRO cell.
+   - PRO: `Your choice: each space's lead, named users or groups, or team leads. A team can have several leads`
+   - Tempo: unchanged (`One reviewer per timesheet`)
+
+4. Section `Approvals that follow your org chart`:
+   - Add a bullet after `Several approvers`: `Space leads stay in the picture: with team approvals on, the space lead is the backstop when no team lead can approve. Or let space leads approve everything.`
+   - Remove the bullet `Cover built in: ...` (the new section below replaces it).
+
+5. New section directly after `Approvals that follow your org chart`, `.section-alt`. Flip the bands below it so they keep alternating (`Choose PRO if` plain, `Choose Tempo if` `.section-alt`, closing CTA plain). h2 `Cover when an approver is away`, `.section-header.accent-blue`. One `.about-body` paragraph, then two sub-blocks, each an h3 followed by a `.feature-list.accent-blue`.
+   - Paragraph: `Timesheets should not wait because one approver is on leave. PRO gives approvers two ways to hand off, and neither needs an admin.`
+   - h3 `Alternate approvers`
+     - `Name a backup for one space you approve, or for all of them.`
+     - `The alternate gets the same approve rights as you, alongside you.`
+     - `Set it to run until a date, or leave it on.`
+     - `Any approver can set this up for themselves.`
+   - h3 `Forward a week`
+     - `Send one user's week in one space to another approver, with a note.`
+     - `The delegate can approve or unapprove that week only. Nothing else changes hands.`
+     - `It appears in their queue the next time they open Approvals.`
+     - `Every forward is recorded in the approval history.`
+
+6. Footnote: add a fourth source link, `Tempo on the Atlassian Marketplace`, to `https://marketplace.atlassian.com/apps/6572/tempo-timesheets-jira-time-tracking`. Keep the "Sources: A, B, C and D." list form.
+
+### CSS
+- `.saving`: small pill after the price (existing blue accent as text or tint, existing font, no new colour). Must not wrap away from its price at 375px.
+- h3 inside the new section: use an existing heading style if one fits; otherwise one rule sized between `.about-body` and the h2.
+
+### Task list for builder/implementer (round 3)
+1. [x] Re-fetch both Marketplace pricing API records. Check the yearly `items` (`monthsValid: 12`) at `unitCount` 100 and 1000: PRO 800 and 4700, Tempo 5990 and 27230, and the 10-user monthly items (0 and 10). If any differs, stop and report.
+2. [x] Apply copy changes 1 to 6 and the CSS.
+3. [x] Re-run the local check (CTA hrefs, `dataLayer`, no horizontal scroll at 375px). Save fresh 375px and 1280px screenshots and look at both.
+4. [x] Commit as RLC Digital, push `main`, confirm the live page shows `Cover when an approver is away`.
+
+### Acceptance criteria (round 3)
+- Three price rows only, with `87% less` and `83% less` beside the PRO prices.
+- A `Security and data` row; `Who approves` shows the three approver choices.
+- `Cover when an approver is away` section with two h3 blocks of four bullets each.
+- Rounds 1 and 2 criteria still pass.
+
+### Open questions / risks (round 3)
+- Percentages: 1 minus 800/5990 is 86.6%, 1 minus 4700/27230 is 82.7%, rounded to whole numbers. They change whenever either list price changes.
+- Tempo's SOC 2 and ISO 27001 claims are from its listing and site as read on 2026-10-17; Cloud Fortified was confirmed on the listing on 2026-11-28. PRO's "never leaves Atlassian" rests on the manifest having no `external:` block and the listing's Runs on Atlassian badge.
+- "Space lead along with team approval" is written as the README describes it: the approver mode is one choice per site, and in team mode the space lead is the fallback after parent team leads. If the owner means space leads and team leads both approve the same week, this copy needs changing before build.
+
+---
+
 ## Round 2: teams and team-managed approvals (owner request, 2026-11-28)
 
 Round 1 below is built and live (`c3c57ad`). This round changes copy on `timesheet-management/vs-tempo/index.html` only, plus any CSS the new section needs from existing classes. Everything else in the round 1 contract stands.

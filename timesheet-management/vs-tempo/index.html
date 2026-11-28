@@ -79,19 +79,14 @@
             <td data-label="Timesheets by Tempo">$10 per month</td>
           </tr>
           <tr>
-            <th scope="row">11 to 100 users</th>
-            <td data-label="Timesheet Management PRO">$0.80 per user per month</td>
-            <td data-label="Timesheets by Tempo">$5.99 per user per month</td>
+            <th scope="row">100 users, per year</th>
+            <td data-label="Timesheet Management PRO">$800 <span class="saving">87% less</span></td>
+            <td data-label="Timesheets by Tempo">$5,990</td>
           </tr>
           <tr>
-            <th scope="row">25 users, billed yearly</th>
-            <td data-label="Timesheet Management PRO">$200 per year</td>
-            <td data-label="Timesheets by Tempo">$1,497.50 per year</td>
-          </tr>
-          <tr>
-            <th scope="row">100 users, billed yearly</th>
-            <td data-label="Timesheet Management PRO">$800 per year</td>
-            <td data-label="Timesheets by Tempo">$5,990 per year</td>
+            <th scope="row">1,000 users, per year</th>
+            <td data-label="Timesheet Management PRO">$4,700 <span class="saving">83% less</span></td>
+            <td data-label="Timesheets by Tempo">$27,230</td>
           </tr>
           <tr>
             <th scope="row">Where worklogs live</th>
@@ -99,13 +94,18 @@
             <td data-label="Timesheets by Tempo">Tempo's own database. In Jira the worklog author shows as the Tempo app</td>
           </tr>
           <tr>
+            <th scope="row">Security and data</th>
+            <td data-label="Timesheet Management PRO">Runs on Atlassian. Hosted on Atlassian's Forge platform, and timesheet data never leaves Atlassian</td>
+            <td data-label="Timesheets by Tempo">Cloud Fortified, SOC 2 Type II and ISO 27001. Timesheet data is stored in Tempo's own database</td>
+          </tr>
+          <tr>
             <th scope="row">Weekly approvals</th>
             <td data-label="Timesheet Management PRO">Submit, approve, forward and lock, inside Jira</td>
             <td data-label="Timesheets by Tempo">Submit, approve and lock periods</td>
           </tr>
           <tr>
-            <th scope="row">Who approves a team's time</th>
-            <td data-label="Timesheet Management PRO">Any lead of the team. A team can have several leads</td>
+            <th scope="row">Who approves</th>
+            <td data-label="Timesheet Management PRO">Your choice: each space's lead, named users or groups, or team leads. A team can have several leads</td>
             <td data-label="Timesheets by Tempo">One reviewer per timesheet</td>
           </tr>
           <tr>
@@ -140,13 +140,36 @@
       <ul class="feature-list accent-blue">
         <li>Org chart: see every team and its parent in one view, and drag a team to move it.</li>
         <li>Several approvers: every lead of a team can approve that team's time, so one absence does not block the week.</li>
+        <li>Space leads stay in the picture: with team approvals on, the space lead is the backstop when no team lead can approve. Or let space leads approve everything.</li>
         <li>Automatic roll-up: if a team has no active lead, its timesheets go to the parent team's leads, then to the space lead.</li>
-        <li>Cover built in: an approver can forward a week to someone else or name an alternate approver.</li>
       </ul>
     </div>
   </section>
 
-  <section id="choose-pro" class="section-alt">
+  <section id="cover" class="section-alt">
+    <div class="container">
+      <div class="section-header accent-blue">
+        <h2>Cover when an approver is away</h2>
+      </div>
+      <p class="about-body">Timesheets should not wait because one approver is on leave. PRO gives approvers two ways to hand off, and neither needs an admin.</p>
+      <h3 class="cover-heading">Alternate approvers</h3>
+      <ul class="feature-list accent-blue">
+        <li>Name a backup for one space you approve, or for all of them.</li>
+        <li>The alternate gets the same approve rights as you, alongside you.</li>
+        <li>Set it to run until a date, or leave it on.</li>
+        <li>Any approver can set this up for themselves.</li>
+      </ul>
+      <h3 class="cover-heading">Forward a week</h3>
+      <ul class="feature-list accent-blue">
+        <li>Send one user's week in one space to another approver, with a note.</li>
+        <li>The delegate can approve or unapprove that week only. Nothing else changes hands.</li>
+        <li>It appears in their queue the next time they open Approvals.</li>
+        <li>Every forward is recorded in the approval history.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="choose-pro">
     <div class="container">
       <div class="section-header accent-blue">
         <h2>Choose PRO if</h2>
@@ -161,7 +184,7 @@
     </div>
   </section>
 
-  <section id="choose-tempo">
+  <section id="choose-tempo" class="section-alt">
     <div class="container">
       <div class="section-header accent-amber">
         <h2>Choose Tempo if</h2>
@@ -187,7 +210,7 @@
   </section>
 
   <div class="container">
-    <p class="footnote">Prices are public Atlassian Marketplace list prices in US dollars, checked on 28 November 2026. Tempo and Timesheets by Tempo are trademarks of Tempo Software. RLC Digital is not affiliated with Tempo Software. Sources: <a href="https://www.tempo.io/pricing/jira-time-tracking" target="_blank" rel="noopener noreferrer">Tempo pricing</a>, <a href="https://help.tempo.io/kb/latest/why-do-we-see-timesheets-as-the-worklog-author" target="_blank" rel="noopener noreferrer">Tempo on worklog authors</a> and <a href="https://help.tempo.io/timesheets/latest/timesheet-approvals" target="_blank" rel="noopener noreferrer">Tempo on timesheet approvals</a>.</p>
+    <p class="footnote">Prices are public Atlassian Marketplace list prices in US dollars, checked on 28 November 2026. Tempo and Timesheets by Tempo are trademarks of Tempo Software. RLC Digital is not affiliated with Tempo Software. Sources: <a href="https://www.tempo.io/pricing/jira-time-tracking" target="_blank" rel="noopener noreferrer">Tempo pricing</a>, <a href="https://help.tempo.io/kb/latest/why-do-we-see-timesheets-as-the-worklog-author" target="_blank" rel="noopener noreferrer">Tempo on worklog authors</a>, <a href="https://help.tempo.io/timesheets/latest/timesheet-approvals" target="_blank" rel="noopener noreferrer">Tempo on timesheet approvals</a> and <a href="https://marketplace.atlassian.com/apps/6572/tempo-timesheets-jira-time-tracking" target="_blank" rel="noopener noreferrer">Tempo on the Atlassian Marketplace</a>.</p>
   </div>
 
 </main>
