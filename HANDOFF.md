@@ -3,6 +3,58 @@
 Status: complete
 Architect: Fable 5.2, 2026-11-28
 
+## Round 2: teams and team-managed approvals (owner request, 2026-11-28)
+
+Round 1 below is built and live (`c3c57ad`). This round changes copy on `timesheet-management/vs-tempo/index.html` only, plus any CSS the new section needs from existing classes. Everything else in the round 1 contract stands.
+
+### Copy changes (word for word, no em or en dash)
+
+1. Hero subhead becomes:
+   `Timesheet Management PRO gives Jira Cloud teams time logging and weekly approvals that follow your team structure, all inside Jira. Free for sites with up to 10 users.`
+
+2. Comparison table: replace the `Weekly approvals` row with these three rows, in this position.
+
+   | Row label | PRO | Tempo |
+   |---|---|---|
+   | Weekly approvals | Submit, approve, forward and lock, inside Jira | Submit, approve and lock periods |
+   | Who approves a team's time | Any lead of the team. A team can have several leads | One reviewer per timesheet |
+   | Team with no active lead | Approval moves up to the parent team's leads, then to the space lead | Not covered in Tempo's approval docs |
+
+3. New section between the table section and `Choose PRO if`. Plain section (not `.section-alt`); make `Choose PRO if` `.section-alt` and `Choose Tempo if` plain so the bands keep alternating. h2 `Approvals that follow your org chart`, `.section-header.accent-blue`, then one `.about-body` paragraph and a `.feature-list.accent-blue`.
+   - Paragraph: `PRO has its own Teams page. Build your teams once, nest them under parent teams, and timesheet approvals follow that structure.`
+   - `Org chart: see every team and its parent in one view, and drag a team to move it.`
+   - `Several approvers: every lead of a team can approve that team's time, so one absence does not block the week.`
+   - `Automatic roll-up: if a team has no active lead, its timesheets go to the parent team's leads, then to the space lead.`
+   - `Cover built in: an approver can forward a week to someone else or name an alternate approver.`
+
+4. `Choose PRO if` list: replace the second bullet and add a fifth.
+   - Second bullet becomes: `You need weekly submit and approve with an approval history.`
+   - New last bullet: `Your teams have more than one lead, or sit under parent teams, and approvals should follow that.`
+
+5. Footnote: add a third source link, `Tempo on timesheet approvals`, to `https://help.tempo.io/timesheets/latest/timesheet-approvals`.
+
+6. Meta description becomes:
+   `Compare Timesheet Management PRO with Timesheets by Tempo: price, where worklogs live, and approvals that follow your team structure. PRO is free for sites with up to 10 users.`
+
+### Task list for builder/implementer (round 2)
+1. [x] Apply copy changes 1 to 6 to `timesheet-management/vs-tempo/index.html`. Update the mobile labels on the new table rows the same way as the existing rows.
+2. [x] Bump the page's `lastmod` in `sitemap.xml` only if the date has changed.
+3. [x] Re-run the round 1 local check (CTA hrefs, `dataLayer`, no horizontal scroll at 375px) and save fresh 375px and 1280px screenshots.
+4. [x] Commit as RLC Digital, push `main`, confirm the live page shows the new h2.
+
+### Acceptance criteria (round 2)
+- The live page shows the three approval rows, the `Approvals that follow your org chart` section with four bullets, and five `Choose PRO if` bullets.
+- The phrase `second team structure` no longer appears (PRO has its own team list too, so the old bullet was misleading).
+- No em or en dash; round 1 criteria still pass.
+
+### Open questions / risks (round 2)
+- The Tempo cell `Not covered in Tempo's approval docs` is as far as the evidence goes. Architect has not found a Tempo statement on what happens when a team has no reviewer. If the owner prefers, drop that row.
+- PRO claims come from `timesheet-management-pro/README.md` (Teams, team-lead approver mode, Forward, alternate approvers). The roll-up applies in the team-lead approver mode.
+
+---
+
+# Round 1 (complete)
+
 Replaces the parked redirect design in `HANDOFF-parked-2026-11-05-ga-redirect.md`. The `/pro` redirect is dropped. The shared `analytics.js` idea carries over.
 
 ## Goal

@@ -4,18 +4,18 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Tempo Timesheets alternative for Jira Cloud | RLC Digital</title>
-<meta name="description" content="Compare Timesheet Management PRO with Timesheets by Tempo: price, where worklogs live, and weekly approvals. PRO is free for sites with up to 10 users.">
+<meta name="description" content="Compare Timesheet Management PRO with Timesheets by Tempo: price, where worklogs live, and approvals that follow your team structure. PRO is free for sites with up to 10 users.">
 <link rel="canonical" href="https://www.rlc.digital/timesheet-management/vs-tempo/">
 <meta name="robots" content="index, follow">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Tempo Timesheets alternative for Jira Cloud | RLC Digital">
-<meta property="og:description" content="Compare Timesheet Management PRO with Timesheets by Tempo: price, where worklogs live, and weekly approvals. PRO is free for sites with up to 10 users.">
+<meta property="og:description" content="Compare Timesheet Management PRO with Timesheets by Tempo: price, where worklogs live, and approvals that follow your team structure. PRO is free for sites with up to 10 users.">
 <meta property="og:url" content="https://www.rlc.digital/timesheet-management/vs-tempo/">
 <meta property="og:site_name" content="RLC Digital">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Tempo Timesheets alternative for Jira Cloud | RLC Digital">
-<meta name="twitter:description" content="Compare Timesheet Management PRO with Timesheets by Tempo: price, where worklogs live, and weekly approvals. PRO is free for sites with up to 10 users.">
+<meta name="twitter:description" content="Compare Timesheet Management PRO with Timesheets by Tempo: price, where worklogs live, and approvals that follow your team structure. PRO is free for sites with up to 10 users.">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="stylesheet" href="/styles.css">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-YCW1F4Q44K"></script>
@@ -54,7 +54,7 @@
   <section id="hero" class="hero">
     <div class="container">
       <h1>A simpler, lower-cost alternative to Tempo Timesheets</h1>
-      <p class="subhead">Timesheet Management PRO gives Jira Cloud teams time logging and weekly approvals that stay inside Jira. Free for sites with up to 10 users.</p>
+      <p class="subhead">Timesheet Management PRO gives Jira Cloud teams time logging and weekly approvals that follow your team structure, all inside Jira. Free for sites with up to 10 users.</p>
       <a href="https://marketplace.atlassian.com/apps/1225575046/timesheet-management-pro" class="btn btn-primary" data-cta="hero">Try PRO free on the Atlassian Marketplace</a>
     </div>
   </section>
@@ -101,7 +101,17 @@
           <tr>
             <th scope="row">Weekly approvals</th>
             <td data-label="Timesheet Management PRO">Submit, approve, forward and lock, inside Jira</td>
-            <td data-label="Timesheets by Tempo">Submit, approve and lock periods. Approvals need Tempo Teams, with one reviewer per timesheet</td>
+            <td data-label="Timesheets by Tempo">Submit, approve and lock periods</td>
+          </tr>
+          <tr>
+            <th scope="row">Who approves a team's time</th>
+            <td data-label="Timesheet Management PRO">Any lead of the team. A team can have several leads</td>
+            <td data-label="Timesheets by Tempo">One reviewer per timesheet</td>
+          </tr>
+          <tr>
+            <th scope="row">Team with no active lead</th>
+            <td data-label="Timesheet Management PRO">Approval moves up to the parent team's leads, then to the space lead</td>
+            <td data-label="Timesheets by Tempo">Not covered in Tempo's approval docs</td>
           </tr>
           <tr>
             <th scope="row">Mobile app</th>
@@ -121,21 +131,37 @@
     </div>
   </section>
 
-  <section id="choose-pro">
+  <section id="teams">
+    <div class="container">
+      <div class="section-header accent-blue">
+        <h2>Approvals that follow your org chart</h2>
+      </div>
+      <p class="about-body">PRO has its own Teams page. Build your teams once, nest them under parent teams, and timesheet approvals follow that structure.</p>
+      <ul class="feature-list accent-blue">
+        <li>Org chart: see every team and its parent in one view, and drag a team to move it.</li>
+        <li>Several approvers: every lead of a team can approve that team's time, so one absence does not block the week.</li>
+        <li>Automatic roll-up: if a team has no active lead, its timesheets go to the parent team's leads, then to the space lead.</li>
+        <li>Cover built in: an approver can forward a week to someone else or name an alternate approver.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="choose-pro" class="section-alt">
     <div class="container">
       <div class="section-header accent-blue">
         <h2>Choose PRO if</h2>
       </div>
       <ul class="feature-list accent-blue">
         <li>You want Jira worklogs to stay real Jira worklogs, with each user as the author.</li>
-        <li>You need weekly submit and approve with an approval history, without setting up a second team structure.</li>
+        <li>You need weekly submit and approve with an approval history.</li>
         <li>You want one app to replace Jira's Log work action and Work log tab across the site.</li>
         <li>Your site has 10 users or fewer and you do not want to pay for approvals.</li>
+        <li>Your teams have more than one lead, or sit under parent teams, and approvals should follow that.</li>
       </ul>
     </div>
   </section>
 
-  <section id="choose-tempo" class="section-alt">
+  <section id="choose-tempo">
     <div class="container">
       <div class="section-header accent-amber">
         <h2>Choose Tempo if</h2>
@@ -161,7 +187,7 @@
   </section>
 
   <div class="container">
-    <p class="footnote">Prices are public Atlassian Marketplace list prices in US dollars, checked on 28 November 2026. Tempo and Timesheets by Tempo are trademarks of Tempo Software. RLC Digital is not affiliated with Tempo Software. Sources: <a href="https://www.tempo.io/pricing/jira-time-tracking" target="_blank" rel="noopener noreferrer">Tempo pricing</a> and <a href="https://help.tempo.io/kb/latest/why-do-we-see-timesheets-as-the-worklog-author" target="_blank" rel="noopener noreferrer">Tempo on worklog authors</a>.</p>
+    <p class="footnote">Prices are public Atlassian Marketplace list prices in US dollars, checked on 28 November 2026. Tempo and Timesheets by Tempo are trademarks of Tempo Software. RLC Digital is not affiliated with Tempo Software. Sources: <a href="https://www.tempo.io/pricing/jira-time-tracking" target="_blank" rel="noopener noreferrer">Tempo pricing</a>, <a href="https://help.tempo.io/kb/latest/why-do-we-see-timesheets-as-the-worklog-author" target="_blank" rel="noopener noreferrer">Tempo on worklog authors</a> and <a href="https://help.tempo.io/timesheets/latest/timesheet-approvals" target="_blank" rel="noopener noreferrer">Tempo on timesheet approvals</a>.</p>
   </div>
 
 </main>
