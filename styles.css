@@ -580,6 +580,161 @@ h2::after {
   }
 }
 
+/* Guides and articles */
+
+.compare-table.plain th:nth-child(2),
+.compare-table.plain td:nth-child(2) {
+  background: none;
+}
+
+.article {
+  max-width: 768px;
+  padding-top: 56px;
+  padding-bottom: 80px;
+}
+
+.article h1 {
+  font-size: 2.2rem;
+  line-height: 1.2;
+  margin: 0 0 12px;
+}
+
+.article-meta {
+  margin: 0 0 24px;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.article-lead {
+  margin: 0 0 8px;
+  font-size: 1.15rem;
+  color: var(--text);
+}
+
+.article h2 {
+  display: block;
+  font-size: 1.5rem;
+  line-height: 1.3;
+  margin: 48px 0 12px;
+}
+
+.article h2::after {
+  display: none;
+}
+
+.article h3 {
+  font-size: 1.1rem;
+  margin: 24px 0 6px;
+}
+
+.article p {
+  margin: 0 0 16px;
+}
+
+.article ul,
+.article ol {
+  margin: 0 0 16px;
+  padding-left: 24px;
+}
+
+.article li {
+  margin-bottom: 8px;
+}
+
+.article a:not(.btn) {
+  color: var(--blue);
+}
+
+.article .compare-table {
+  margin: 8px 0 16px;
+}
+
+.article .about-body {
+  max-width: none;
+  margin-top: 24px;
+}
+
+.article .footnote,
+.footnote {
+  margin: 32px 0 0;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+.cta-pair {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-top: 40px;
+}
+
+.cta-pair .btn {
+  padding: 14px 24px;
+}
+
+.guide-section {
+  padding-top: 0;
+}
+
+.guide-list {
+  list-style: none;
+  margin: 0 auto;
+  padding: 0;
+  max-width: 720px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.guide-card {
+  background: var(--bg-alt);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-top: 4px solid var(--blue);
+  border-radius: 12px;
+  padding: 24px;
+}
+
+.guide-card h2 {
+  display: block;
+  font-size: 1.3rem;
+  line-height: 1.3;
+  margin: 0 0 8px;
+}
+
+.guide-card h2::after {
+  display: none;
+}
+
+.guide-card h2 a {
+  text-decoration: none;
+}
+
+.guide-card h2 a:hover {
+  color: var(--blue);
+}
+
+.guide-card p {
+  margin: 0;
+  color: var(--text-muted);
+}
+
+@media (max-width: 768px) {
+  .article {
+    padding-top: 40px;
+    padding-bottom: 56px;
+  }
+
+  .article h1 {
+    font-size: 1.7rem;
+  }
+
+  .article h2 {
+    font-size: 1.3rem;
+    margin-top: 36px;
+  }
+}
+
 /* Responsive */
 
 @media (max-width: 768px) {

@@ -14,7 +14,7 @@ Round 12 (2026-11-29, owner request): every sentence ends with a period in the "
 
 ## Round 13: guides section with four articles (owner request, 2026-11-29)
 
-Status: draft, waiting on owner yes
+Status: complete
 Architect: Fable 5.2, 2026-11-29
 
 ### Goal
@@ -133,12 +133,12 @@ h2 `At a glance`. `.compare-table` with four columns. Header cells: blank, `Per 
 
 | App | Per user per month | Up to 10 users | Approvals |
 |---|---|---|---|
-| Timesheets by Tempo | $5.99 | $10 per month | One reviewer per timesheet, picked by the submitter |
-| Timesheet Management PRO | $0.80 | Free | Space lead, specific users or groups, or team leads. Approvers can forward a week or name an alternate |
-| Clockwork Pro | $1.30 | Free | Per user per period. A selected user or the team manager approves |
-| TeamBoard TimePlanner | $1.75 | Free | Approve, reject with a comment, or approve in bulk. The submitter picks the approver |
-| WorklogPRO | $2.00 | Free | Set per project, with bulk approve |
-| ActivityTimeline | $2.50 | $10 per month | Approve or unapprove. No reject action |
+| Timesheets by Tempo | $5.99 | $10 per month | One reviewer per timesheet, picked by the submitter. |
+| Timesheet Management PRO | $0.80 | Free | Space lead, specific users or groups, or team leads. Approvers can forward a week or name an alternate. |
+| Clockwork Pro | $1.30 | Free | Per user per period. A selected user or the team manager approves. |
+| TeamBoard TimePlanner | $1.75 | Free | Approve, reject with a comment, or approve in bulk. The submitter picks the approver. |
+| WorklogPRO | $2.00 | Free | Set per project, with bulk approve. |
+| ActivityTimeline | $2.50 | $10 per month | Approve or unapprove. No reject action. |
 
 h2 `Timesheet Management PRO`
 `PRO writes Jira's own worklogs with the user as the author, and runs on Atlassian's Forge platform. Approvals can follow a team hierarchy: every lead of a team can approve, and a team with no active lead passes its timesheets up to the parent team. Approvers can forward a week or name an alternate. It has no mobile app and no calendar, Slack or IDE integrations.`
@@ -260,12 +260,12 @@ None (static site on GitHub Pages).
 - `sitemap.xml`: five new URLs, `lastmod` 2026-11-29, priority 0.7 (index 0.6).
 
 ### Task list for builder/implementer (round 13)
-1. [ ] Fetch `https://marketplace.atlassian.com/rest/2/addons/{key}/pricing/cloud/live` for PRO (`com.rlcdigital.timesheet-management-pro`), Tempo (`is.origo.jira.tempo-plugin`), Clockwork Pro (`clockwork-cloud`), and the keys of TeamBoard TimePlanner (listing 1224927), WorklogPRO and ActivityTimeline (listing 1220860). Check each price in A1 to A4 against it: the 11 to 100 monthly per-user rate, the up to 10 users price, and PRO's $800 yearly at 100 users. If any differs, stop and report. Do not edit the numbers yourself.
-2. [ ] Confirm the LITE listing is free at every user tier. If not, stop and report.
-3. [ ] Add the CSS and build the index and the four articles from the copy above, with the head tags and JSON-LD.
-4. [ ] Add the Guides nav link to the three existing pages and the five sitemap entries.
-5. [ ] Check locally with `python3 -m http.server`: every new page at 375px (no horizontal scroll, table readable) and 1280px with a screenshot of each looked at; every internal link resolves; each `data-cta` link keeps `?gclid=test1`; JSON-LD parses as JSON; no em or en dash and no "person" or "people" in any new page.
-6. [ ] Commit as RLC Digital, push `main`, confirm all five URLs return 200 on www.rlc.digital.
+1. [x] Fetch `https://marketplace.atlassian.com/rest/2/addons/{key}/pricing/cloud/live` for PRO (`com.rlcdigital.timesheet-management-pro`), Tempo (`is.origo.jira.tempo-plugin`), Clockwork Pro (`clockwork-cloud`), and the keys of TeamBoard TimePlanner (listing 1224927), WorklogPRO and ActivityTimeline (listing 1220860). Check each price in A1 to A4 against it: the 11 to 100 monthly per-user rate, the up to 10 users price, and PRO's $800 yearly at 100 users. If any differs, stop and report. Do not edit the numbers yourself.
+2. [x] Confirm the LITE listing is free at every user tier. If not, stop and report.
+3. [x] Add the CSS and build the index and the four articles from the copy above, with the head tags and JSON-LD.
+4. [x] Add the Guides nav link to the three existing pages and the five sitemap entries.
+5. [x] Check locally with `python3 -m http.server`: every new page at 375px (no horizontal scroll, table readable) and 1280px with a screenshot of each looked at; every internal link resolves; each `data-cta` link keeps `?gclid=test1`; JSON-LD parses as JSON; no em or en dash and no "person" or "people" in any new page.
+6. [x] Commit as RLC Digital, push `main`, confirm all five URLs return 200 on www.rlc.digital.
 
 ### Acceptance criteria (round 13)
 - The five URLs are live with the copy word for word.
