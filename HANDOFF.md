@@ -9,6 +9,7 @@ Round 7 (2026-11-29, owner request): "87% less" and "83% less" pills and the .sa
 Round 8 (2026-11-29, owner request): "Team with no active lead" row removed; its two cells moved into "Who approves" as a second line each, and the Tempo cell now says the submitter "manually" picks the reviewer.
 Round 9 (2026-11-29, owner request): PRO cell of "Weekly approvals" reworded to "Submit, approve and lock weeks, all inside Jira" ("forward" now sits in "Who approves").
 Round 10 (2026-11-29, owner decision): h1 changed from "A simpler, lower-cost alternative to Tempo Timesheets" to "A lower-cost alternative to Tempo Timesheets, with more advanced approvals". Architect recommended "more flexible approvals"; owner chose "more advanced".
+Round 11 (2026-11-29, owner request): PRO cell of "Who approves": the no-active-lead roll-up sentence removed from the table (it stays in the "Automatic roll-up" bullet), and "Approvers can forward a week or name an alternate" moved to its own second line.
 
 ## Round 3: cost, security, approver choice, cover (owner request, 2026-11-28)
 
