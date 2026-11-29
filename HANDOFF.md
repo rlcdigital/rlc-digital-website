@@ -6,6 +6,7 @@ Round 4 (2026-11-28, owner request): Tempo cells for "Team with no active lead" 
 Round 5 (2026-11-28, owner decision): footnote removed (price date, trademark line and source links). Architect advised keeping a one-line version; owner chose full removal.
 Round 6 (2026-11-29, owner request): PRO cell of "Who approves" reworded to say an admin chooses the approver mode and that approvers can forward a week or name an alternate.
 Round 7 (2026-11-29, owner request): "87% less" and "83% less" pills and the .saving CSS rule removed; "automatically" added to the PRO cell of "Team with no active lead".
+Round 8 (2026-11-29, owner request): "Team with no active lead" row removed; its two cells moved into "Who approves" as a second line each, and the Tempo cell now says the submitter "manually" picks the reviewer.
 
 ## Round 3: cost, security, approver choice, cover (owner request, 2026-11-28)
 
