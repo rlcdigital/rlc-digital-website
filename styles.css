@@ -533,18 +533,6 @@ h2::after {
   background: rgba(23, 163, 242, 0.08);
 }
 
-.saving {
-  display: inline-block;
-  margin-left: 6px;
-  padding: 2px 8px;
-  border-radius: 999px;
-  background: rgba(23, 163, 242, 0.15);
-  color: var(--blue);
-  font-size: 0.8rem;
-  font-weight: 600;
-  white-space: nowrap;
-}
-
 .cover-heading {
   max-width: 720px;
   margin: 32px auto 16px;
