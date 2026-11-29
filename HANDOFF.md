@@ -10,6 +10,276 @@ Round 8 (2026-11-29, owner request): "Team with no active lead" row removed; its
 Round 9 (2026-11-29, owner request): PRO cell of "Weekly approvals" reworded to "Submit, approve and lock weeks, all inside Jira" ("forward" now sits in "Who approves").
 Round 10 (2026-11-29, owner decision): h1 changed from "A simpler, lower-cost alternative to Tempo Timesheets" to "A lower-cost alternative to Tempo Timesheets, with more advanced approvals". Architect recommended "more flexible approvals"; owner chose "more advanced".
 Round 11 (2026-11-29, owner request): PRO cell of "Who approves": the no-active-lead roll-up sentence removed from the table (it stays in the "Automatic roll-up" bullet), and "Approvers can forward a week or name an alternate" moved to its own second line.
+Round 12 (2026-11-29, owner request): every sentence ends with a period in the "Where worklogs live", "Security and data" and "Who approves" rows. Short cells stay without one. Replaces the gap idea, which was not built.
+
+## Round 13: guides section with four articles (owner request, 2026-11-29)
+
+Status: draft, waiting on owner yes
+Architect: Fable 5.2, 2026-11-29
+
+### Goal
+Four answer-first articles on rlc.digital that search engines and AI assistants can quote, each sending readers to the Marketplace listing. They live under a new Guides section linked from the header.
+
+### Data contracts
+
+No Jira calls anywhere in this round (static site, no Forge).
+
+#### URLs
+```
+/timesheet-management/guides/                                              index
+/timesheet-management/guides/approve-timesheets-in-jira/                   A1
+/timesheet-management/guides/tempo-timesheets-alternatives/                A2
+/timesheet-management/guides/capitalize-software-development-time-jira/    A3
+/timesheet-management/guides/free-jira-time-tracking/                      A4
+```
+
+#### Head, every new page
+Copy the head of `timesheet-management/vs-tempo/index.html` (canonical, OG, Twitter, favicon, stylesheet, the two analytics script tags). `robots` is `index, follow`. `og:type` is `article` on A1 to A4, `website` on the index. OG and Twitter title and description repeat the page's `<title>` and meta description.
+
+#### JSON-LD, A1 to A4 (one script tag per page, two objects in an array)
+```ts
+type ArticleLd = {
+  '@context': 'https://schema.org';
+  '@type': 'Article';
+  headline: string;            // the h1, word for word
+  description: string;         // the meta description
+  datePublished: '2026-11-29';
+  dateModified: '2026-11-29';
+  author: { '@type': 'Organization'; name: 'RLC Digital'; url: 'https://www.rlc.digital/' };
+  publisher: { '@type': 'Organization'; name: 'RLC Digital'; url: 'https://www.rlc.digital/' };
+  mainEntityOfPage: string;    // the canonical URL
+};
+type FaqLd = {
+  '@context': 'https://schema.org';
+  '@type': 'FAQPage';
+  mainEntity: { '@type': 'Question'; name: string; acceptedAnswer: { '@type': 'Answer'; text: string } }[];
+  // one entry per question under "Common questions", text word for word. A2 has no FAQ, so no FaqLd.
+};
+```
+
+#### CTA links
+```ts
+// Existing contract (round 1): <a data-cta="..."> fires comparison_cta_click and keeps the landing query string.
+// New position value: 'article'. analytics.js sends whatever data-cta holds, so confirm it needs no change.
+const PRO_LISTING  = 'https://marketplace.atlassian.com/apps/1225575046/timesheet-management-pro';
+const LITE_LISTING = 'https://marketplace.atlassian.com/apps/2209155450/timesheet-management-lite';
+// Article CTAs open in the same tab.
+```
+
+#### Page skeleton, A1 to A4
+Site header and footer as on vs-tempo. Then `<main><article class="article container">`: h1, byline `<p class="article-meta">By RLC Digital. Updated 29 November 2026.</p>`, lead paragraph `<p class="article-lead">`, then the sections in order. Each "Common questions" entry is an h3 followed by one paragraph. CTA block at the end reuses `.lite-cta` and `.btn.btn-primary`.
+
+### Copy
+Word for word. No em or en dash. "user", never "person". Text in backticks is the exact string; `[text](url)` is a link.
+
+#### Index
+- title: `Jira time tracking guides | RLC Digital`
+- meta description: `Guides to time tracking in Jira Cloud: timesheet approvals, Tempo alternatives, capitalizing development time, and free options for small teams.`
+- h1: `Jira time tracking guides`
+- subhead: `Practical answers for Jira Cloud admins, from the team behind Timesheet Management.`
+- Four cards, each the article h1 as a link plus one line:
+  - A1: `Jira has no approval step of its own. Here is how to add one.`
+  - A2: `Five apps with timesheet approvals, compared on price and how approvals work.`
+  - A3: `Classify the work, measure the time, price it, and close the month.`
+  - A4: `What a site with up to 10 users can get without paying.`
+
+#### A1
+- title: `How to approve timesheets in Jira Cloud | RLC Digital`
+- meta description: `Jira Cloud has no built-in timesheet approval. Set up weekly submit, approve and lock inside Jira with Timesheet Management PRO, free for sites with up to 10 users.`
+- h1: `How to approve timesheets in Jira Cloud`
+- lead: `Jira Cloud records the time users log on work items, but it has no step where a user submits a week and a manager approves it. To approve timesheets in Jira you need a Marketplace app. This guide shows the setup with Timesheet Management PRO, which runs the whole approval inside Jira and is free for sites with up to 10 users.`
+
+h2 `What Jira does on its own`
+`Jira stores each time entry as a worklog on a work item. A user with permission can add, edit or delete a worklog at any time, including in a week that payroll or billing has already used. Jira has no weekly timesheet, no submit button, no approver and no lock.`
+
+h2 `What an approval workflow adds` (ul)
+- `Submit: the user sends a finished week for review.`
+- `Approve or reject: an approver signs the week off, or sends it back with a reason.`
+- `Lock: an approved week is closed so it cannot be changed afterwards.`
+- `History: a record of who approved what, and when.`
+
+h2 `Set it up in five steps` (ol)
+1. `Install Timesheet Management PRO from the Atlassian Marketplace. A Jira admin then selects it as the time tracking provider in Jira's time tracking settings, so its Log work action replaces Jira's own.`
+2. `Open the app's Settings tab and go to Timesheet Approvals. Choose who approves: the space lead, specific users or groups, or team leads.`
+3. `Users log time on the Calendar, then open the Report view and select Submit Week. A submitted week is read only until it is approved, recalled or rejected.`
+4. `Approvers open the Approvals view. They can approve the week, reject it with a reason, or forward it to another approver.`
+5. `Decide when weeks lock. An admin can lock a fully approved week by hand, or the app can lock it automatically. Only an admin can unlock it.`
+
+h2 `When an approver is away`
+`Approvals stall when one approver is on leave. PRO covers this in three ways. An approver can name an alternate who approves alongside them. An approver can forward one user's week to someone else. And with team lead approvals, a team with no active lead passes its timesheets up to the parent team's leads, then to the space lead.`
+
+h2 `If someone changes approved time`
+`Approval keeps a snapshot of the worklogs as they were approved. The app refuses changes to a submitted or approved week made on its own screens. It cannot block a change made directly in Jira, through the REST API or another app, so it checks for those afterwards and flags the week for reapproval.`
+
+h2 `What it costs`
+`PRO is free for sites with up to 10 users. From 11 users it is paid per user. A site with 100 users pays $800 a year at the Atlassian Marketplace list price.`
+
+h2 `Common questions`
+- `Can Jira approve timesheets without an app?` / `No. Jira Cloud has worklogs and permissions, but no submit, approve or lock step.`
+- `Can more than one user approve the same team's time?` / `Yes. A team can have several leads, and each of them can approve.`
+- `Are the hours still normal Jira worklogs?` / `Yes. PRO writes Jira's own worklogs with the user as the author, so Jira reports and JQL still see them.`
+- `Does timesheet data leave Atlassian?` / `No. PRO runs on Atlassian's Forge platform and stores its data there.`
+
+CTA (`data-cta="article"`, PRO_LISTING): `Try PRO free on the Atlassian Marketplace`
+Below it, `.about-body`: `Comparing apps? See [how PRO compares with Tempo Timesheets](/timesheet-management/vs-tempo/).`
+
+#### A2
+- title: `Tempo Timesheets alternatives for Jira Cloud | RLC Digital`
+- meta description: `Five Jira Cloud apps with timesheet approvals, compared with Timesheets by Tempo on price, how approvals work and where time data is stored.`
+- h1: `5 Tempo Timesheets alternatives for Jira Cloud`
+- lead: `Timesheets by Tempo is the most installed time tracking app for Jira Cloud. At $5.99 per user per month for 11 to 100 users, it is also the most expensive app in this comparison. Five other Jira Cloud apps offer timesheet approvals for $0.80 to $2.50 per user. This guide compares them on price and on how approvals work. We make one of them, Timesheet Management PRO.`
+
+h2 `At a glance`. `.compare-table` with four columns. Header cells: blank, `Per user per month, 11 to 100 users`, `Up to 10 users`, `Approvals`. Do not apply the tinted second column here (add a modifier class such as `.compare-table.plain`).
+
+| App | Per user per month | Up to 10 users | Approvals |
+|---|---|---|---|
+| Timesheets by Tempo | $5.99 | $10 per month | One reviewer per timesheet, picked by the submitter |
+| Timesheet Management PRO | $0.80 | Free | Space lead, specific users or groups, or team leads. Approvers can forward a week or name an alternate |
+| Clockwork Pro | $1.30 | Free | Per user per period. A selected user or the team manager approves |
+| TeamBoard TimePlanner | $1.75 | Free | Approve, reject with a comment, or approve in bulk. The submitter picks the approver |
+| WorklogPRO | $2.00 | Free | Set per project, with bulk approve |
+| ActivityTimeline | $2.50 | $10 per month | Approve or unapprove. No reject action |
+
+h2 `Timesheet Management PRO`
+`PRO writes Jira's own worklogs with the user as the author, and runs on Atlassian's Forge platform. Approvals can follow a team hierarchy: every lead of a team can approve, and a team with no active lead passes its timesheets up to the parent team. Approvers can forward a week or name an alternate. It has no mobile app and no calendar, Slack or IDE integrations.`
+`Choose it if you want the lowest price in this list, or approvals that follow your team structure.`
+
+h2 `Clockwork Pro`
+`Clockwork Pro, from HeroCoders, is built around automatic time tracking: it starts and stops the clock as work items move through workflow statuses. It added timesheet approvals in May 2026. Worklogs sync to Jira.`
+`Choose it if you want time recorded from status changes instead of typed in.`
+
+h2 `TeamBoard TimePlanner`
+`TeamBoard TimePlanner, from DevSamurai, combines resource planning with timesheets. Users submit a timesheet and pick the approver from a list. Approvers can approve, reject with a comment, or approve in bulk.`
+`Choose it if you want capacity planning and timesheets in one app.`
+
+h2 `WorklogPRO`
+`WorklogPRO, from The Starware, is built on Forge, so its data stays in Atlassian's cloud. Approvals are set at project level and can be approved in bulk.`
+`Choose it if you want approvals organized by project.`
+
+h2 `ActivityTimeline`
+`ActivityTimeline, from Reliex, is a resource planning tool that includes team timesheets and approvals. Approvers can approve or unapprove a timesheet, and its documentation says there is no reject action. Sites with up to 10 users pay $10 a month.`
+`Choose it if resource planning is the main need and timesheets come second.`
+
+h2 `When Tempo is still the right choice` (ul)
+- `You need a mobile app for logging time.`
+- `You want time suggested from your calendar, Slack or IDE.`
+- `You already use other Tempo apps and want them connected.`
+
+h2 `How to choose` (ol)
+1. `Decide who must approve time. If one manager per team is enough, every app here works. If approvals need to follow a team hierarchy or have a backup approver, check that first.`
+2. `Decide where time data should live. Apps that write Jira's own worklogs keep the hours visible to Jira reports and JQL.`
+3. `Price it at your real user count. Marketplace apps charge for every Jira user on the site, so a small difference per user adds up.`
+
+CTA (`data-cta="article"`, PRO_LISTING): `Try PRO free on the Atlassian Marketplace`
+Below it, `.about-body`: `Want the detail on one pair? See [PRO compared with Tempo Timesheets](/timesheet-management/vs-tempo/).`
+`.footnote`: `Prices are Atlassian Marketplace list prices in US dollars, checked on 29 November 2026. Feature notes come from each vendor's public documentation, read in October 2026. Product names are trademarks of their owners. RLC Digital makes Timesheet Management PRO and is not affiliated with the other vendors.`
+
+#### A3
+- title: `How to capitalize software development time from Jira | RLC Digital`
+- meta description: `Capitalize software development time from Jira: classify work items, measure the time, apply cost rates and close the month. With Timesheet Management PRO.`
+- h1: `How to capitalize software development time from Jira`
+- lead: `To capitalize software development time from Jira you need three things: a field that marks each work item as capitalizable or not, a measure of the time spent on those work items, and a cost rate that turns the time into money. Finance records the capitalizable cost as an asset (CAPEX) and expenses the rest (OPEX). This guide covers each step and shows how Timesheet Management PRO produces the monthly figures inside Jira.`
+
+h2 `Why finance asks for this`
+`Accounting standards such as ASC 350-40 under US GAAP and IAS 38 under IFRS let a company record some of the cost of building software as an asset. The rest is expensed. Which work qualifies is a decision for your finance team and auditors. Engineering supplies the evidence: what was worked on, for how long, and at what cost.`
+
+h2 `Step 1: classify the work`
+`Pick one Jira field that says whether a work item is capitalizable, and agree its values with finance. In PRO, an admin picks that field and maps each of its values to capitalizable or not.`
+
+h2 `Step 2: measure the time`
+`There are two ways to measure, and PRO supports both.` (ul)
+- `Status time: how long each work item sat in the statuses you count, such as In Progress. Nobody fills in a timesheet.`
+- `Approved timesheets: only the hours that users logged and an approver signed off.`
+`PRO's audit pack puts the two side by side for each month, so finance can see how far they differ.`
+
+h2 `Step 3: price the time`
+`Set an hourly cost rate by team role or by user, with a default for everyone else. PRO applies the rate in force on the first day of the month, and can add a burden percent for payroll taxes and benefits.`
+
+h2 `Step 4: close the month`
+`Finance needs a figure that does not move after it is booked. In PRO, an admin closes a past month and its figures are frozen. A later change in Jira shows as a difference and does not rewrite the month. Reopening a month needs a reason.`
+
+h2 `Step 5: give finance the evidence`
+`Export the audit pack: one Excel file with the monthly figures, the classification each month used, the cost rates, and a change log of every settings change, close and reopen.`
+
+h2 `Meetings and other time that cannot be capitalized`
+`Part of the time on a capitalizable work item goes to meetings and planning. PRO has a non-capitalizable share, from 0 to 100 percent, that reports this part as expensed. Set it from a documented time study.`
+
+h2 `Common questions`
+- `Does Jira have a capitalization report?` / `No. Jira holds the status history and the worklogs, but it has no report that classifies, prices and freezes them by month.`
+- `Do developers have to log time?` / `Not on the status time basis. It uses the time work items spent in the statuses you count.`
+- `What does it cost?` / `Capitalization is part of Timesheet Management PRO, which is free for sites with up to 10 users. A site with 100 users pays $800 a year at the Atlassian Marketplace list price.`
+
+`.footnote`: `This guide explains how to gather the figures. It is not accounting advice.`
+CTA (`data-cta="article"`, PRO_LISTING): `Try PRO free on the Atlassian Marketplace`
+
+#### A4
+- title: `Free time tracking for Jira Cloud, up to 10 users | RLC Digital`
+- meta description: `Three free ways to track time on a Jira Cloud site with up to 10 users: Jira's built-in tracking, Timesheet Management LITE, and PRO with approvals at no cost.`
+- h1: `Free time tracking for Jira Cloud teams of up to 10 users`
+- lead: `A Jira Cloud site with up to 10 users can track time for free in three ways: Jira's built-in time tracking, a free Marketplace app such as Timesheet Management LITE, or a paid app that costs nothing at that size. Timesheet Management PRO is one of those. Sites with up to 10 users get weekly timesheet approvals at no cost.`
+
+h2 `Option 1: Jira's built-in time tracking`
+`Time tracking is part of Jira Cloud. Users log work on a work item, and Jira adds up the time spent and the time remaining. It has no weekly timesheet, no calendar view and no approval step.`
+
+h2 `Option 2: Timesheet Management LITE`
+`LITE is a free Marketplace app. It adds:` (ul)
+- `A Calendar: a week grid where a user clicks a day to log time.`
+- `A weekly Report with saved filters and export to CSV and Excel.`
+- `Its own Log work action and Work log tab on every work item.`
+- `An optional rule that blocks time logged after a work item was resolved.`
+`The hours are Jira's own worklogs, logged as the user.`
+
+h2 `Option 3: Timesheet Management PRO, free up to 10 users`
+`PRO has everything in LITE and adds weekly submit, approve and lock, a Teams page, a time in status report and a capitalization report. It is free while the site has 10 users or fewer. From 11 users it is paid for every user, at $0.80 per user per month for 11 to 100 users.`
+
+h2 `What other apps charge at this size`
+`Most Jira time tracking apps on the Marketplace are free for up to 10 users. Timesheets by Tempo and ActivityTimeline charge a flat $10 a month. At this size most options cost the same, so compare what each one does.`
+
+h2 `Which one to pick` (ul)
+- `Jira's built-in tracking, if you only need totals per work item.`
+- `LITE, if you want a calendar and a weekly timesheet with export.`
+- `PRO, if anyone needs to approve time.`
+`Install LITE or PRO, not both. Jira allows one time tracking provider per site.`
+
+h2 `Common questions`
+- `Is Jira time tracking free?` / `Yes. It is part of Jira Cloud.`
+- `What happens when my site reaches 11 users?` / `LITE stays free. PRO becomes paid for every user on the site.`
+- `Can I move from LITE to PRO later?` / `Yes. Both write Jira's own worklogs, so the time already logged stays where it is.`
+
+Two CTAs side by side: `Get LITE on the Atlassian Marketplace` (`data-cta="article"`, LITE_LISTING) and `Try PRO free on the Atlassian Marketplace` (`data-cta="article"`, PRO_LISTING).
+`.footnote`: `Prices are Atlassian Marketplace list prices in US dollars, checked on 29 November 2026.`
+
+### Manifest changes
+None (static site on GitHub Pages).
+
+### Module/component breakdown
+- `timesheet-management/guides/index.html`: guides index with four cards.
+- `timesheet-management/guides/<slug>/index.html` x4: the articles.
+- `styles.css`: `.article` (720px reading column), `.article-meta`, `.article-lead`, article h2, h3, p, ul and ol spacing, `.guide-card` list, `.compare-table.plain`. Existing tokens only, no new colours or fonts.
+- `index.html`, `timesheet-management/index.html`, `timesheet-management/vs-tempo/index.html`: add `<li><a href="/timesheet-management/guides/">Guides</a></li>` to the header nav. Nothing else on these pages.
+- `sitemap.xml`: five new URLs, `lastmod` 2026-11-29, priority 0.7 (index 0.6).
+
+### Task list for builder/implementer (round 13)
+1. [ ] Fetch `https://marketplace.atlassian.com/rest/2/addons/{key}/pricing/cloud/live` for PRO (`com.rlcdigital.timesheet-management-pro`), Tempo (`is.origo.jira.tempo-plugin`), Clockwork Pro (`clockwork-cloud`), and the keys of TeamBoard TimePlanner (listing 1224927), WorklogPRO and ActivityTimeline (listing 1220860). Check each price in A1 to A4 against it: the 11 to 100 monthly per-user rate, the up to 10 users price, and PRO's $800 yearly at 100 users. If any differs, stop and report. Do not edit the numbers yourself.
+2. [ ] Confirm the LITE listing is free at every user tier. If not, stop and report.
+3. [ ] Add the CSS and build the index and the four articles from the copy above, with the head tags and JSON-LD.
+4. [ ] Add the Guides nav link to the three existing pages and the five sitemap entries.
+5. [ ] Check locally with `python3 -m http.server`: every new page at 375px (no horizontal scroll, table readable) and 1280px with a screenshot of each looked at; every internal link resolves; each `data-cta` link keeps `?gclid=test1`; JSON-LD parses as JSON; no em or en dash and no "person" or "people" in any new page.
+6. [ ] Commit as RLC Digital, push `main`, confirm all five URLs return 200 on www.rlc.digital.
+
+### Acceptance criteria (round 13)
+- The five URLs are live with the copy word for word.
+- Header nav on every page shows Home, Timesheet Management, Guides.
+- A1, A3 and A4 carry Article and FAQPage JSON-LD; A2 carries Article only.
+- No horizontal scroll at 375px on any new page; existing pages look unchanged apart from the nav link.
+
+### Open questions / risks (round 13)
+- A2 names five competitors. Feature notes are from vendor docs read on 2026-10-17 and were not re-read today; prices are rechecked in task 1. Clockwork's "May 2026" approvals date is from the October research.
+- A2 and A4 carry a dated price footnote. The owner removed the footnote from vs-tempo in round 5; architect recommends keeping it here because the articles quote five vendors' prices.
+- The approver choices are written as three (space lead, specific users or groups, team leads) to match vs-tempo. The app also has a per-space approvers mode.
+- A3 names ASC 350-40 and IAS 38 only as the standards finance works from, and says the guide is not accounting advice.
+- A4 says LITE is free at any size; task 2 checks it.
+- Existing `index.html` copy contains em dashes ("LITE — free forever"). Not in this round.
 
 ## Round 3: cost, security, approver choice, cover (owner request, 2026-11-28)
 
