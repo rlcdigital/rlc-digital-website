@@ -7,14 +7,26 @@
   gtag('js', new Date());
   gtag('config', ID);
 
-  // Carry the landing query string (gclid, utm) onto CTA links.
+  // With a landing query string (gclid, utm), carry it onto CTA links. Without one,
+  // tag every Marketplace link with utm_source=rlc.digital and the page as the campaign.
   document.addEventListener('DOMContentLoaded', function () {
-    if (!location.search) return;
-    var links = document.querySelectorAll('a[data-cta]');
-    for (var i = 0; i < links.length; i++) {
-      var href = links[i].getAttribute('href');
-      var extra = href.indexOf('?') === -1 ? location.search : '&' + location.search.slice(1);
-      links[i].setAttribute('href', href + extra);
+    var i, href, extra;
+    if (location.search) {
+      var ctas = document.querySelectorAll('a[data-cta]');
+      for (i = 0; i < ctas.length; i++) {
+        href = ctas[i].getAttribute('href');
+        extra = href.indexOf('?') === -1 ? location.search : '&' + location.search.slice(1);
+        ctas[i].setAttribute('href', href + extra);
+      }
+      return;
+    }
+    var parts = location.pathname.split('/').filter(function (s) { return s; });
+    var campaign = encodeURIComponent(parts.length ? parts[parts.length - 1] : 'home');
+    var tags = 'utm_source=rlc.digital&utm_medium=referral&utm_campaign=' + campaign;
+    var links = document.querySelectorAll('a[href*="marketplace.atlassian.com/apps/"]');
+    for (i = 0; i < links.length; i++) {
+      href = links[i].getAttribute('href');
+      links[i].setAttribute('href', href + (href.indexOf('?') === -1 ? '?' : '&') + tags);
     }
   });
 
