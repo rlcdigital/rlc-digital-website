@@ -12,6 +12,296 @@ Round 10 (2026-11-29, owner decision): h1 changed from "A simpler, lower-cost al
 Round 11 (2026-11-29, owner request): PRO cell of "Who approves": the no-active-lead roll-up sentence removed from the table (it stays in the "Automatic roll-up" bullet), and "Approvers can forward a week or name an alternate" moved to its own second line.
 Round 12 (2026-11-29, owner request): every sentence ends with a period in the "Where worklogs live", "Security and data" and "Who approves" rows. Short cells stay without one. Replaces the gap idea, which was not built.
 
+## Round 14: five more guides, A2 "Choose it if" lines reworked (owner request, 2026-12-06)
+
+Status: ready-for-build (owner approved the copy on 2026-12-06; publishing is a separate approval)
+Architect: Fable 5.2, 2026-12-06
+
+### Goal
+Five more answer-first articles, each on a question Jira admins keep asking, plus a fix to A2: its "Choose it if" lines gave competitors reasons that PRO also covers (owner feedback, 2026-12-06). Each line now names something that app does and PRO does not.
+
+### Data contracts
+
+No Jira calls anywhere in this round (static site, no Forge). Everything in round 13's contracts applies unchanged (head, JSON-LD shapes, CTA links, page skeleton) with these values:
+
+#### URLs
+```
+/timesheet-management/guides/stop-time-logging-on-resolved-jira-work-items/   A5
+/timesheet-management/guides/free-clockwork-alternatives/                     A6
+/timesheet-management/guides/log-a-week-of-time-in-jira/                      A7
+/timesheet-management/guides/jira-time-tracking-report-by-user/               A8
+/timesheet-management/guides/lock-timesheet-period-in-jira/                   A9
+```
+
+#### Dates
+```ts
+// A5 to A9: datePublished and dateModified '2026-12-06'. Byline: `By RLC Digital. Updated 6 December 2026.`
+// A2: datePublished stays '2026-11-29', dateModified becomes '2026-12-06'. Byline becomes `By RLC Digital. Updated 6 December 2026.`
+// A5, A7, A8, A9 carry ArticleLd and FaqLd. A6 has no FAQ, so ArticleLd only (same as A2).
+```
+
+#### Links
+```ts
+// PRO_LISTING and LITE_LISTING as in round 13. Every Marketplace CTA keeps data-cta="article".
+// analytics.js (2026-12-06) adds default utm tags to Marketplace links at page load. Do not add utm values in the HTML.
+const ATLASSIAN_KB = 'https://support.atlassian.com/jira/kb/how-to-restrict-log-work-on-a-specific-status/'; // A5, opens in a new tab, rel="noopener noreferrer"
+```
+
+### Copy
+Word for word. No em or en dash. "user", never "person". Text in backticks is the exact string; `[text](url)` is a link. Quoted UI labels keep their straight double quotes.
+
+#### Index (changes)
+- meta description (also OG and Twitter): `Guides to time tracking in Jira Cloud: logging a week, reports by user, timesheet approvals, period locks, Tempo and Clockwork alternatives, and capitalizing development time.`
+- Five new cards after the existing four, each the article h1 as a link plus one line:
+  - A5: `Block it by status in Jira, or by date with a free app.`
+  - A6: `Three options that stay free above 10 users.`
+  - A7: `Fill in a whole week from one calendar.`
+  - A8: `Time per user per day, with totals and export.`
+  - A9: `Close approved weeks by hand or automatically.`
+
+#### A2 (changes only; everything else on the page stays)
+- Table, Timesheet Management PRO row, Approvals cell: `Space lead, specific users or groups, approvers per space, or team leads. Approvers can forward a week or name an alternate.`
+- h2 `Timesheet Management PRO`, first paragraph becomes: `PRO writes Jira's own worklogs with the user as the author, and runs on Atlassian's Forge platform. Approvals can follow a team hierarchy: every lead of a team can approve, and a team with no active lead passes its timesheets up to the parent team. Approvers can forward a week or name an alternate, and approvers can be set for each space. Fill from status proposes worklogs from the time work items spent In Progress, for the user to review. A Planning tab shows each user's capacity, with holidays and time off counted. It has no mobile app and no calendar, Slack or IDE integrations.`
+- Clockwork Pro, closing line becomes: `Choose it if you want time recorded automatically, with no step where the user reviews it. PRO proposes time from status history and the user confirms it.`
+- TeamBoard TimePlanner, closing line becomes: `Choose it if you want leave requests and budgets in the same app. PRO plans capacity and counts time off, but has no leave approval and no budgets.`
+- WorklogPRO, closing line becomes: `Choose it if you are moving from Jira Data Center and already use it there. PRO runs on Jira Cloud only.`
+- ActivityTimeline, closing line becomes: `Choose it if you are moving from Jira Data Center, or you want resource planning that is not tied to a Jira board. PRO plans per board, by sprint or by week.`
+
+#### A5
+- title: `How to stop time logging on resolved Jira work items | RLC Digital`
+- meta description: `Jira Cloud lets users log time on work items that are already resolved. Block it with a workflow property, or by date with Timesheet Management LITE, which is free.`
+- h1: `How to stop time being logged on resolved Jira work items`
+- lead: `Jira Cloud lets a user log time on a work item long after it was resolved. There are two ways to stop it: a workflow property that blocks logging in chosen statuses, or a Marketplace app that blocks by date. This guide covers both, and shows the date rule in Timesheet Management LITE, which is free.`
+
+h2 `Why it matters`
+`Time dated after a work item was resolved is usually a mistake: the wrong work item was picked, or the work item should have been reopened. It inflates the cost of finished work, and it is hard to find later because Jira has no report that lists it.`
+
+h2 `Option 1: a workflow property in Jira`
+`Jira has a status property named jira.permission.work.denied. An admin adds it to a status in the workflow editor, and users can no longer log work while a work item is in that status. Atlassian describes it in [Stop users from logging work in Jira based on issue status](ATLASSIAN_KB).`
+`It has three limits:` (ul)
+- `It is set status by status, in every workflow that needs it.`
+- `It blocks by status, not by date. A user who finished the work on Monday cannot enter that time on Tuesday if the work item was resolved in between.`
+- `It does not list the late entries that already exist.`
+
+h2 `Option 2: block by date with Timesheet Management`
+`Timesheet Management LITE and PRO have a rule called Resolution date enforcement. With it on, the app refuses any worklog dated after the work item's resolution date. Time dated on or before that day is still accepted, so a user can enter late the hours they worked before the work item was resolved.`
+
+h2 `Set it up in four steps` (ol)
+1. `Install Timesheet Management LITE from the Atlassian Marketplace. A Jira admin then selects it as the time tracking provider in Jira's time tracking settings, so its Log work action replaces Jira's own.`
+2. `Open the app's Settings tab. In LITE the rule is the first section. In PRO it is under Timesheet Approvals, then General.`
+3. `Select "Prevent logging work after a work item's resolution date".`
+4. `Optional: set "Don't flag worklogs before" to today, so entries from before the rule are ignored.`
+
+h2 `What users see`
+`A user who picks a date after the resolution date is told the day the work item was resolved and asked to pick an earlier date. The same check runs on the Calendar, the Report, Fill from status and the Log work action on a work item.`
+
+h2 `Find the entries that slipped through`
+`The app cannot block time logged directly through Jira's REST API or by another app. It finds those entries afterwards. A Corrections view appears for any user who has one. It lists the work item, the worklog date and the resolution date, with Edit and Delete. Admins can view every user's corrections and export them to CSV. An optional weekday email goes to the users affected and to the app's admins.`
+
+h2 `What it costs`
+`LITE is free. PRO has the same rule and is free for sites with up to 10 users.`
+
+h2 `Common questions`
+- `Can Jira block time on resolved work items without an app?` / `Partly. The workflow property blocks logging in a status, in each workflow where an admin adds it. It cannot block by date.`
+- `Can a user still enter late time for work done before the work item was resolved?` / `Yes. The rule only refuses time dated after the resolution date.`
+- `What happens to late entries that already exist?` / `They show in the Corrections view, unless they were logged before the "Don't flag worklogs before" date.`
+- `Are the hours still normal Jira worklogs?` / `Yes. Both apps write Jira's own worklogs with the user as the author.`
+
+Two CTAs side by side: `Get LITE on the Atlassian Marketplace` (LITE_LISTING) and `Try PRO free on the Atlassian Marketplace` (PRO_LISTING).
+Below, `.about-body`: `Need to freeze a whole week after approval? See [how to lock a timesheet period in Jira](/timesheet-management/guides/lock-timesheet-period-in-jira/).`
+
+#### A6
+- title: `Free Clockwork alternatives for Jira Cloud | RLC Digital`
+- meta description: `Clockwork Lite is free up to 10 users and paid above. Three ways to track time in Jira Cloud that stay free at any size, compared with Clockwork Lite and Pro.`
+- h1: `Free Clockwork alternatives for Jira Cloud`
+- lead: `Clockwork Free became Clockwork Lite on 13 January 2025. Clockwork Lite is free for sites with up to 10 users and costs $0.40 per user per month for 11 to 100 users. Three options stay free at any size: Jira's built-in time tracking, Timesheet Management LITE and Clockify. This guide compares them. We make Timesheet Management LITE and PRO.`
+
+h2 `At a glance`. `.compare-table.plain`, four columns. Header cells: blank, `Up to 10 users`, `Per user per month, 11 to 100 users`, `Where the time is kept`.
+
+| App | Up to 10 users | Per user per month | Where the time is kept |
+|---|---|---|---|
+| Jira built-in time tracking | Free | Free | Jira worklogs. |
+| Timesheet Management LITE | Free | Free | Jira worklogs. |
+| Clockify | Free | Free | Clockify. Its newer Jira app also syncs to Jira worklogs. |
+| Clockwork Lite | Free | $0.40 | Synced to Jira worklogs. |
+| Timesheet Management PRO | Free | $0.80 | Jira worklogs. |
+| Clockwork Pro | Free | $1.30 | Synced to Jira worklogs. |
+
+h2 `Jira's built-in time tracking`
+`Time tracking is part of Jira Cloud. Users log work on a work item, and Jira adds up the time spent and the time remaining. It has no weekly timesheet and no calendar view.`
+`Choose it if you only need totals per work item.`
+
+h2 `Timesheet Management LITE`
+`LITE is free at every site size. It adds a week Calendar where a user clicks a day to log time, a weekly Report with saved views and export to CSV and Excel, and a timer on each work item's Work log tab. Fill from status proposes worklogs from the time a user's work items spent In Progress, and the user reviews them before they are created. It does not start or stop a clock by itself when a status changes.`
+`Choose it if you want a calendar and a weekly timesheet that stay free as the site grows.`
+
+h2 `Clockify`
+`Clockify is a separate time tracker with free Jira apps. Users start a timer from a work item and run reports in Clockify, so each user needs a Clockify account. Its newer Jira app syncs time entries and Jira worklogs in both directions.`
+`Choose it if you already use Clockify outside Jira.`
+
+h2 `When Clockwork is still the right choice` (ul)
+- `You want the clock to start and stop by itself as work items change status.`
+- `Your site has 10 users or fewer, where Clockwork Lite and Clockwork Pro are both free.`
+- `$0.40 per user per month is acceptable. A site with 50 users pays $20 a month.`
+
+h2 `If you need approvals`
+`None of the free options above has timesheet approvals. Timesheet Management PRO adds weekly submit, approve and lock, and is free for sites with up to 10 users. Clockwork Pro also has approvals.`
+
+Two CTAs side by side: `Get LITE on the Atlassian Marketplace` (LITE_LISTING) and `Try PRO free on the Atlassian Marketplace` (PRO_LISTING).
+Below, `.about-body`: `Comparing paid apps? See [5 Tempo Timesheets alternatives for Jira Cloud](/timesheet-management/guides/tempo-timesheets-alternatives/).`
+`.footnote`: `Prices are Atlassian Marketplace list prices in US dollars, checked on 6 December 2026. Feature notes come from each vendor's Marketplace listing and documentation, read on 6 December 2026. Product names are trademarks of their owners. RLC Digital makes Timesheet Management LITE and PRO and is not affiliated with the other vendors.`
+
+#### A7
+- title: `How to log a week of time in Jira in one place | RLC Digital`
+- meta description: `Jira Cloud makes you open each work item to log time. Log a whole week from one calendar with Timesheet Management LITE, a free app that writes Jira's own worklogs.`
+- h1: `How to log a week of time in Jira in one place`
+- lead: `In Jira Cloud you log time by opening a work item and choosing Log work, one work item at a time. Jira has no screen that shows your week or lets you fill it in. A Marketplace app adds one. This guide uses Timesheet Management LITE, which is free and writes Jira's own worklogs.`
+
+h2 `What Jira does on its own`
+`Jira stores each time entry as a worklog on a work item. To log a week you open every work item you touched. To check the week you search for those work items again, and Jira shows the total time on each one, not your hours per day.`
+
+h2 `Log a week in four steps` (ol)
+1. `Install Timesheet Management LITE from the Atlassian Marketplace and open it from the Apps menu. The Timesheet tab opens on the Calendar, a grid of the current week.`
+2. `Click a day to log time, or drag across the hours you worked. Pick the work item and save.`
+3. `Use the Recent Work Items panel beside the Calendar. It lists the work items assigned to you. Drag one onto a day to log time against it.`
+4. `Open the Report view to check the week. It shows one row per work item, a column per day, and totals. Select a day cell to add or change time.`
+
+h2 `Three ways to fill a week faster` (ul)
+- `Repeat: when adding time, select Repeat and choose every day, weekdays only or custom days. One entry becomes up to 20.`
+- `Fill from status: the app proposes worklogs from the time your work items spent In Progress this week. You review the list and create the ones you want.`
+- `Move and resize: drag an entry to another day, or drag its edge to change how long it is.`
+
+h2 `Timers`
+`When a Jira admin selects LITE as the site's time tracking provider, each work item gets a Work log tab with a Start timer button. The Calendar shows the running timer with Stop and Discard.`
+
+h2 `What it costs`
+`LITE is free at every site size. Timesheet Management PRO has the same Calendar, adds weekly approvals, and is free for sites with up to 10 users.`
+
+h2 `Common questions`
+- `Does Jira have a weekly timesheet without an app?` / `No. Jira Cloud logs time one work item at a time.`
+- `Are the hours still normal Jira worklogs?` / `Yes. LITE writes Jira's own worklogs with you as the author, so Jira reports and JQL still see them.`
+- `Can I log time for another user?` / `No. Time is always logged under your own account.`
+- `Can I see my total for the week?` / `Yes. The Report shows a total per work item, per day and for the week.`
+
+Two CTAs side by side: `Get LITE on the Atlassian Marketplace` (LITE_LISTING) and `Try PRO free on the Atlassian Marketplace` (PRO_LISTING).
+Below, `.about-body`: `Need the same view for a whole team? See [how to get a Jira time tracking report by user](/timesheet-management/guides/jira-time-tracking-report-by-user/).`
+
+#### A8
+- title: `Jira time tracking report by user | RLC Digital`
+- meta description: `Jira Cloud has no report of time logged per user. Get part of the way with JQL, or use the weekly Report in Timesheet Management LITE, which is free.`
+- h1: `How to get a Jira time tracking report by user`
+- lead: `Jira Cloud has no built-in report that shows how much time each user logged in a week. You can get part of the way with JQL, or add a Marketplace app that reads the worklogs and totals them by user. This guide covers both, using Timesheet Management LITE, which is free.`
+
+h2 `What you can do with JQL`
+`This search lists the work items you logged time on this week:`
+Code block (`<pre><code>`): `worklogAuthor = currentUser() AND worklogDate >= startOfWeek()`
+`Replace currentUser() with another user to see their work items. The limit is the Time Spent column. It shows all the time on the work item from every user, not the hours that one user logged that week. To get real figures you would have to add up each worklog by hand.`
+
+h2 `Get the report in three steps` (ol)
+1. `Install Timesheet Management LITE from the Atlassian Marketplace. Open the Timesheet tab, then Report.`
+2. `Pick the week. Use the User filter to choose one user or several, and the Space filter to narrow to a space.`
+3. `Read the grid: one row per work item per user, a column per day, a total per row, a total per day and a total for the week.`
+
+h2 `Save and share the view`
+`Select Saved views to keep a set of filters under a name. A saved view can be shared with other users or sent as a link. Export CSV and Export Excel download the grid for payroll or a client.`
+
+h2 `Who can see whose time`
+`The app does not add its own permissions. A user sees time on the work items they can see in Jira, and nothing else.`
+
+h2 `What PRO adds`
+`Timesheet Management PRO adds a Team filter that can include sub-teams, a filter for draft, submitted and approved time, and a checkbox that shows only users with no time for the week. It also has a read only REST API for loading timesheets into a BI tool.`
+
+h2 `What it does not do`
+`The Report shows one week at a time, not a custom date range.`
+
+h2 `What it costs`
+`LITE is free at every site size. PRO is free for sites with up to 10 users.`
+
+h2 `Common questions`
+- `Does Jira have a time report by user?` / `No. Jira Cloud totals time per work item, not per user.`
+- `Can I see which users logged no time?` / `In PRO, yes. Select "Only users with no time" on the Report.`
+- `Can I export the report?` / `Yes. Both apps export the grid to CSV and Excel.`
+
+Two CTAs side by side: `Get LITE on the Atlassian Marketplace` (LITE_LISTING) and `Try PRO free on the Atlassian Marketplace` (PRO_LISTING).
+Below, `.about-body`: `Need someone to sign the hours off? See [how to approve timesheets in Jira Cloud](/timesheet-management/guides/approve-timesheets-in-jira/).`
+
+#### A9
+- title: `How to lock a timesheet period in Jira | RLC Digital`
+- meta description: `Jira Cloud lets users change worklogs in any past week. Lock approved weeks by hand or automatically with Timesheet Management PRO, free for sites with up to 10 users.`
+- h1: `How to lock a timesheet period in Jira`
+- lead: `Jira Cloud has no period lock. A user with permission can add, edit or delete a worklog in any past week, including one that payroll or billing has already used. To lock a timesheet period you need a Marketplace app. This guide shows the setup in Timesheet Management PRO, which is free for sites with up to 10 users.`
+
+h2 `What a lock does`
+`In PRO a period is one week. A locked week is frozen for everyone: no logging, editing or deleting time, and no submitting, recalling, approving, rejecting or forwarding. A user who tries is told the week is locked and can no longer be changed.`
+
+h2 `Lock a week by hand` (ol)
+1. `Open Settings, then Timesheet Approvals, then Periods. Only Timesheet Management admins can lock or unlock a week.`
+2. `The Periods table lists the last 12 weeks. Select Lock on the week you want to close.`
+3. `To reopen a week, select Unlock on the same row.`
+
+h2 `Lock weeks automatically`
+`Under "Automatically lock a period", choose "Lock when all approved and on the day of" and pick a weekday. A week then locks once its submitted time is approved and that weekday has arrived, whichever comes later. The day is evaluated in UTC.`
+
+h2 `What stops a week from locking` (ul)
+- `Time that is waiting for approval.`
+- `Time that was rejected and not yet resubmitted.`
+- `The week is still running. The current week cannot be locked.`
+`Time that was never submitted does not stop a lock.`
+
+h2 `Set a start date`
+`"Don't allow worklogs before the period containing" sets the earliest week the app accepts. Nothing before that date can be logged, edited or submitted through the app.`
+
+h2 `If someone changes a locked week in Jira`
+`The lock applies on the app's own screens. The app cannot block a change made directly through Jira's REST API or by another app. It records those changes, and the Periods table shows how many were made after the lock for each week.`
+
+h2 `Month close for capitalization`
+`Locking a week is separate from closing a month. PRO's Capitalization dashboard can close a month, which freezes that month's figures for finance. It does not stop time being logged. See [how to capitalize software development time from Jira](/timesheet-management/guides/capitalize-software-development-time-jira/).`
+
+h2 `What it costs`
+`Period locking is part of Timesheet Management PRO, which is free for sites with up to 10 users. From 11 users it is paid per user, at $0.80 per user per month for 11 to 100 users.`
+
+h2 `Common questions`
+- `Can Jira lock a time period without an app?` / `No. Jira Cloud has permissions for who can edit worklogs, but nothing that closes a week.`
+- `Who can lock and unlock a week?` / `Timesheet Management admins. A Jira admin who is not on that list cannot.`
+- `Does a week have to be approved before it locks?` / `Submitted time has to be approved. Time that was never submitted does not hold the week open.`
+- `Does LITE have a period lock?` / `No. LITE can block time dated after a work item's resolution date, but it has no week lock.`
+
+CTA (PRO_LISTING): `Try PRO free on the Atlassian Marketplace`
+Below, `.about-body`: `Setting up approvals first? See [how to approve timesheets in Jira Cloud](/timesheet-management/guides/approve-timesheets-in-jira/).`
+
+### Manifest changes
+None (static site on GitHub Pages).
+
+### Module/component breakdown
+- `timesheet-management/guides/<slug>/index.html` x5: the new articles, built from an existing article page.
+- `timesheet-management/guides/index.html`: meta description change and five more cards.
+- `timesheet-management/guides/tempo-timesheets-alternatives/index.html`: the six A2 copy changes, the byline date, and `dateModified` in its JSON-LD.
+- `styles.css`: only if the A8 code block needs a rule (`.article pre`), using existing tokens.
+- `sitemap.xml`: five new URLs, `lastmod` 2026-12-06, priority 0.7. `lastmod` of A2 and the guides index becomes 2026-12-06.
+
+### Task list for builder/implementer (round 14)
+1. [x] Fetch `https://marketplace.atlassian.com/rest/2/addons/{key}/pricing/cloud/live` for Clockwork Lite (`clockwork-free-cloud`), Clockwork Pro (`clockwork-cloud`) and PRO (`com.rlcdigital.timesheet-management-pro`). Check the up to 10 users price and the 11 to 100 monthly per-user rate against A6 and A9. Confirm the LITE listing and Clockify (`clockify-timesheets-time-tracking-reports`) are free. If any differs, stop and report. Do not edit the numbers yourself.
+2. [x] Build A5 to A9 from the copy above with head tags and JSON-LD per round 13's contracts and this round's dates.
+3. [x] Apply the A2 changes and the index changes. Add the sitemap entries.
+4. [x] Check locally with `python3 -m http.server`: every new and changed page at 375px (no horizontal scroll, A6 table readable, A8 code block does not overflow) and 1280px with a screenshot of each looked at; every internal link resolves; a Marketplace link gets the default utm tags with no landing query and keeps `?gclid=test1` when one is present; JSON-LD parses as JSON; no em or en dash and no "person" or "people" in any new or changed page.
+5. [x] Do not commit or push. Report the diff summary and the checks. The owner approves publishing separately.
+
+### Acceptance criteria (round 14)
+- A5 to A9 exist with the copy word for word, each with Article JSON-LD; A5, A7, A8 and A9 also carry FAQPage JSON-LD.
+- The guides index shows nine cards.
+- A2 shows the six changed passages and nothing else changed in its copy.
+- No horizontal scroll at 375px on any new or changed page.
+
+### Open questions / risks (round 14)
+- Product statements in A5 to A9 come from a read of the LITE, PRO and shared code on 2026-12-06 (tab names, labels, lock rules). The weekly grid is called "Report" in the UI, under the Timesheet tab; the workspace PRODUCT.md still says "Timesheet".
+- A5: Atlassian's pages disagree on the value of `jira.permission.work.denied` (one says True, one says denied), so the copy names the property and links to Atlassian without giving a value.
+- A5 calls Corrections a "view" because it is a sub-tab under Timesheet, not a top-level tab.
+- A6: "Synced to Jira worklogs" for Clockwork Lite repeats the October research on Clockwork Pro and was not re-read for Lite. Clockify notes are from its two Marketplace listings read today. Clockwork Pro's approvals are from the October research.
+- A6 says $0.40 for Clockwork Lite (live price today). HeroCoders' 2025 announcement said $0.35.
+- A2: "leave requests and budgets" is from TeamBoard TimePlanner's listing tagline. Data Center availability of WorklogPRO and ActivityTimeline is from their Marketplace listings; Atlassian stopped selling Data Center to new customers on 2026-03-30, so the lines say "moving from". "Not tied to a Jira board" for ActivityTimeline is from its vendor site and was not tested.
+- A8 states a limit plainly: the Report covers one week, with no custom date range.
+- A9: the manual-lock refusal text in the app still mentions spaces "not yet submitted", though never-submitted time does not block a lock. The article follows the behaviour, not that message.
+
 ## Round 13: guides section with four articles (owner request, 2026-11-29)
 
 Status: complete
