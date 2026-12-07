@@ -114,7 +114,7 @@
 <main>
 <article class="article container">
   <h1>How to stop time being logged on resolved Jira work items</h1>
-  <p class="article-meta">By RLC Digital. Updated 6 December 2026.</p>
+  <p class="article-meta">By RLC Digital.</p>
   <p class="article-lead">Jira Cloud lets a user log time on a work item long after it was resolved. There are two ways to stop it: a workflow property that blocks logging in chosen statuses, or a Marketplace app that blocks by date. This guide covers both, and shows the date rule in Timesheet Management LITE, which is free.</p>
   <h2>Why it matters</h2>
   <p>Time dated after a work item was resolved is usually a mistake: the wrong work item was picked, or the work item should have been reopened. It inflates the cost of finished work, and it is hard to find later because Jira has no report that lists it.</p>
@@ -122,7 +122,7 @@
   <p>Jira has a status property named jira.permission.work.denied. An admin adds it to a status in the workflow editor, and users can no longer log work while a work item is in that status. Atlassian describes it in <a href="https://support.atlassian.com/jira/kb/how-to-restrict-log-work-on-a-specific-status/" target="_blank" rel="noopener noreferrer">Stop users from logging work in Jira based on issue status</a>.</p>
   <p>It has three limits:</p>
   <ul>
-    <li>It is set status by status, in every workflow that needs it.</li>
+    <li>An admin has to add it to each status, in every workflow that needs it.</li>
     <li>It blocks by status, not by date. A user who finished the work on Monday cannot enter that time on Tuesday if the work item was resolved in between.</li>
     <li>It does not list the late entries that already exist.</li>
   </ul>
@@ -136,7 +136,7 @@
     <li>Optional: set "Don't flag worklogs before" to today, so entries from before the rule are ignored.</li>
   </ol>
   <h2>What users see</h2>
-  <p>A user who picks a date after the resolution date is told the day the work item was resolved and asked to pick an earlier date. The same check runs on the Calendar, the Report, Fill from status and the Log work action on a work item.</p>
+  <p>The app tells the user which day the work item was resolved and asks for an earlier date. The same check runs on the Calendar, the Report, Fill from status and the Log work action on a work item.</p>
   <h2>Find the entries that slipped through</h2>
   <p>The app cannot block time logged directly through Jira's REST API or by another app. It finds those entries afterwards. A Corrections view appears for any user who has one. It lists the work item, the worklog date and the resolution date, with Edit and Delete. Admins can view every user's corrections and export them to CSV. An optional weekday email goes to the users affected and to the app's admins.</p>
   <h2>What it costs</h2>

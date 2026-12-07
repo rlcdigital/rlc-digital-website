@@ -12,9 +12,74 @@ Round 10 (2026-11-29, owner decision): h1 changed from "A simpler, lower-cost al
 Round 11 (2026-11-29, owner request): PRO cell of "Who approves": the no-active-lead roll-up sentence removed from the table (it stays in the "Automatic roll-up" bullet), and "Approvers can forward a week or name an alternate" moved to its own second line.
 Round 12 (2026-11-29, owner request): every sentence ends with a period in the "Where worklogs live", "Security and data" and "Who approves" rows. Short cells stay without one. Replaces the gap idea, which was not built.
 
+## Round 15: humanizer pass on the nine guides, "Updated" dates removed (owner request, 2026-12-06)
+
+Status: ready-for-build (owner approved on 2026-12-06; publishing is a separate approval)
+Architect: Fable 5.2, 2026-12-06
+
+### Goal
+Ten wording changes from a humanizer pass over A1 to A9, and the visible "Updated <date>" removed from every guide (owner: "Remove all info about last updated date").
+
+### Data contracts
+No Jira calls (static site). Machine-readable dates stay: JSON-LD `datePublished` stays as is, JSON-LD `dateModified` becomes '2026-12-06' on every page this round changes, and `sitemap.xml` `lastmod` becomes 2026-12-06 for the same pages. Price footnotes ("checked on ...") stay; they date the prices, not the page.
+
+### Copy
+Word for word. No em or en dash. "user", never "person". Each row replaces the exact existing text.
+
+#### All nine guides (A1 to A9)
+- `<p class="article-meta">By RLC Digital. Updated <date>.</p>` becomes `<p class="article-meta">By RLC Digital.</p>`
+
+#### A1 approve-timesheets-in-jira
+- Lead, last sentence. From: `This guide shows the setup with Timesheet Management PRO, which runs the whole approval inside Jira and is free for sites with up to 10 users.` To: `Timesheet Management PRO runs the whole approval inside Jira and is free for sites with up to 10 users. The setup takes five steps.`
+- "When an approver is away" paragraph becomes: `Approvals stall when one approver is on leave. An approver can name an alternate who approves alongside them, or forward one user's week to someone else. With team lead approvals, a team with no active lead passes its timesheets up to the parent team's leads, then to the space lead.`
+
+#### A2 tempo-timesheets-alternatives
+- Footnote, first two sentences become: `Prices are Atlassian Marketplace list prices in US dollars, checked on 29 November 2026. Feature notes come from each vendor's Marketplace listing and documentation, read in October and December 2026.` The rest of the footnote stays.
+
+#### A5 stop-time-logging-on-resolved-jira-work-items
+- First limit bullet. From: `It is set status by status, in every workflow that needs it.` To: `An admin has to add it to each status, in every workflow that needs it.`
+- "What users see", first sentence. From: `A user who picks a date after the resolution date is told the day the work item was resolved and asked to pick an earlier date.` To: `The app tells the user which day the work item was resolved and asks for an earlier date.`
+
+#### A6 free-clockwork-alternatives
+- Lead, last two sentences. From: `This guide compares them. We make Timesheet Management LITE and PRO.` To: `We make Timesheet Management LITE and PRO, so read the comparison with that in mind.`
+
+#### A7 log-a-week-of-time-in-jira
+- Lead, last two sentences. From: `A Marketplace app adds one. This guide uses Timesheet Management LITE, which is free and writes Jira's own worklogs.` To: `Timesheet Management LITE adds one. It is free and writes Jira's own worklogs.`
+
+#### A8 jira-time-tracking-report-by-user
+- Lead, last sentence. From: `This guide covers both, using Timesheet Management LITE, which is free.` To: `Timesheet Management LITE is a free app that does this.`
+
+#### A9 lock-timesheet-period-in-jira
+- Lead, last sentence. From: `This guide shows the setup in Timesheet Management PRO, which is free for sites with up to 10 users.` To: `Timesheet Management PRO adds a period lock, and is free for sites with up to 10 users.`
+- "What a lock does", last sentence. From: `A user who tries is told the week is locked and can no longer be changed.` To: `The app tells a user who tries that the week is locked and can no longer be changed.`
+
+### Manifest changes
+None.
+
+### Module/component breakdown
+- `timesheet-management/guides/<slug>/index.html` x9: byline; copy rows above on A1, A2, A5, A6, A7, A8, A9.
+- `sitemap.xml`: `lastmod` for the nine guides.
+- `styles.css`: no change expected.
+
+### Task list for builder/implementer (round 15)
+1. [x] Apply the byline change on all nine guides and the copy rows above.
+2. [x] Set JSON-LD `dateModified` and sitemap `lastmod` to 2026-12-06 on the nine guides.
+3. [x] Search the whole site for any other visible "Updated <date>" or "Last updated" text. Report what you find. Do not change pages outside the guides.
+4. [x] Check locally: each guide at 375px and 1280px (byline line still looks right without the date), JSON-LD parses, no em or en dash, no "person" or "people", and none of the "From" strings above remains.
+5. [x] Do not commit or push. Report the diff summary and the checks.
+
+### Acceptance criteria (round 15)
+- No guide shows "Updated" followed by a date.
+- Every "To" string is present word for word and no "From" string remains.
+- Nothing else in any guide's copy changed.
+
+### Open questions / risks (round 15)
+- Round 13 and 14 specify the dated byline; this round supersedes them.
+- The A9 lead says "adds a period lock" where the owner was shown "adds one"; changed for clarity and reported to the owner.
+
 ## Round 14: five more guides, A2 "Choose it if" lines reworked (owner request, 2026-12-06)
 
-Status: ready-for-build (owner approved the copy on 2026-12-06; publishing is a separate approval)
+Status: complete (built and published 2026-12-06, commit 5f7d680)
 Architect: Fable 5.2, 2026-12-06
 
 ### Goal
