@@ -8,7 +8,7 @@ date: 2026-12-06 13:00
 modified: 2026-12-08
 takeaways:
   - Time dated after a work item was resolved is usually a mistake, and it raises the cost of work that is already finished.
-  - A date rule refuses time dated after resolution and still accepts hours worked before it. A status rule refuses both.
+  - A date rule refuses time dated after resolution and still accepts hours worked before it. A status rule refuses both while the work item sits in a blocked status.
   - Blocking new late time does not fix the entries already in Jira. Find them, send each one to the user who logged it, and set a cutoff date for old history.
 preview_image: /assets/articles/stop-time-logging-on-resolved-jira-work-items/preview.png
 cta: pro
@@ -18,7 +18,7 @@ redirect_from:
 
 *A feature shipped in March. In May, its cost in the project report is still going up.*
 
-*Someone opens the work item and finds worklogs from April and May on a work item that was resolved weeks ago. Some belong to other work. A few are real hours that a user entered late.*
+*Someone opens the work item and finds worklogs from April and May on a work item that was resolved weeks ago. Some belong to other work. A few are real hours that a user logged late and dated the day they were entered.*
 
 Late time is a worklog dated after the day its work item was resolved. Keeping time off resolved work items means stopping new late time where you can, and finding the late time that got through, so the cost of finished work stops moving.
 
@@ -32,7 +32,7 @@ Each mistake costs something:
 - If finance capitalizes development time, hours on a feature that already shipped can land in the wrong month's figures. See [the guide to software capitalization in Jira](/articles/capitalize-software-development-time-jira/).
 - The entries are hard to find later. Jira has no report that lists time dated after a work item was resolved.
 
-Some late time is honest, though. A user who worked on Monday and logs it on Tuesday, after the work item was resolved Monday night, is entering real hours late. A good rule refuses the first kind and lets the second through.
+Not every worklog entered after resolution is a mistake, though. A user who worked on Monday and logs the hours on Tuesday, dated Monday, after the work item was resolved Monday night, has logged real hours late. A good rule refuses the mistakes and lets those hours through.
 
 ## Two ways to block it: by status or by date
 
@@ -40,8 +40,8 @@ Some late time is honest, though. A user who worked on Monday and logs it on Tue
 
 | Method | What it refuses | Verdict |
 |---|---|---|
-| By status | Any new time while the work item is in a blocked status, whatever date the time carries | Simple, and Jira can do it alone. It also refuses real hours entered a day late |
-| By date | Time dated after the day the work item was resolved | Accepts earlier work entered late and refuses the rest. Jira cannot block by date on its own |
+| By status | Any new time while the work item is in a blocked status, whatever date the time carries | Simple, and Jira can do it alone. It also refuses real hours logged a day late |
+| By date | Time dated after the day the work item was resolved | Accepts earlier work logged late and refuses the rest. Jira cannot block by date on its own |
 
 </div>
 
@@ -55,12 +55,12 @@ With a status rule on Done, the worklog is refused, though the hours are real an
 
 ## Blocking by status in Jira
 
-Jira Cloud has a workflow property for this. Atlassian's page on [workflow properties](https://support.atlassian.com/jira-cloud-administration/docs/use-workflow-properties/) lists `jira.permission.work.denied`, which turns off work logging while a work item is in a given status. To add it:
+Jira Cloud has a workflow property for this. Atlassian's page on [workflow properties](https://support.atlassian.com/jira-cloud-administration/docs/use-workflow-properties/) lists `jira.permission.work.denied`, which turns off work logging for all users and groups while a work item is in a given status. Atlassian's page on [adding a workflow property](https://support.atlassian.com/jira-cloud-administration/docs/add-a-workflow-property/) gives the steps:
 
-1. In a company-managed space, open Settings, then Work items, then Workflows, and edit the workflow. In a team-managed space, open Space settings, then Work types, pick a work type and choose Edit workflow.
+1. Select the Settings cog, then Work items, then Workflows. Find the workflow, then select More actions and Edit. In a team-managed space you can also open Space settings, then Work types, pick a work type and select Edit workflow.
 2. Select the status where logging should stop, such as Done.
-3. Next to Properties, add a new property with the key `jira.permission.work.denied`.
-4. Save, then choose Update workflow.
+3. Next to Properties, select Add, then Add new property. Enter the key `jira.permission.work.denied` and leave the value empty.
+4. Select Save, then Update workflow.
 
 It has four limits:
 
@@ -88,15 +88,15 @@ The team agrees not to log time on resolved work items, and someone reviews the 
 
 ### Jira on its own
 
-Teams set the workflow property above on their closed statuses. It refuses new time in those statuses, honest late entries included, and leaves the late time already logged for someone to find.
+Teams set the workflow property above on their closed statuses. It refuses new time in those statuses, honest hours logged late included, and leaves the late time already logged for someone to find.
 
 ### Jira time tracking apps
 
-Time tracking apps for Jira cover this in two ways. Some document Jira's own workflow property for their users, and some add a setting of their own that works by status. Three examples:
+Time tracking apps for Jira cover this in two ways. Some document Jira's own workflow property for their users, and some add a setting of their own. Three examples:
 
 - The knowledge base for Timesheets by Tempo gives the workflow property recipe for the closed status, plus a second property, `jira.permission.worklogeditown.denied`, that stops users changing their worklogs there.
 - Clockwork Pro's documentation gives the same `jira.permission.work.denied` property for stopping time on closed work items. Its automatic timers do not record time in Done unless that status is marked as active.
-- ActivityTimeline has a setting, "Allow to log worked hours to already Closed / Resolved issues". It is on by default. Turned off, users cannot log time on closed or resolved work items. A separate list sets which statuses it treats as resolved, Done and Closed by default.
+- ActivityTimeline has a setting, "Allow to log worked hours to already Closed / Resolved issues". It is on by default. Turned off, users cannot log time on closed or resolved work items.
 
 ## Keeping time off resolved work items, with Timesheet Management PRO
 
@@ -104,13 +104,11 @@ Timesheet Management PRO is a Jira app that blocks late time by date. Its rule i
 
 With the rule on, PRO refuses any worklog dated after the day the work item was resolved. Time dated on or before that day is still accepted, so the Monday hours in the example go through. A user whose worklog is refused is told the day the work item was resolved.
 
-The check runs on PRO's own screens: the Calendar, the Report and Fill from status. When a Jira admin makes PRO the site's time tracking provider, its Log Work PRO action replaces Jira's own Log work on the work item, and the same check runs there.
+The check runs on PRO's own screens: the Calendar, the Report and Fill from status. It covers Jira's Log work action only once a Jira admin has made PRO the site's time tracking provider. Then PRO's Log Work PRO action replaces Jira's own Log work on the work item, and the same check runs there.
 
-PRO cannot block time logged directly through Jira's REST API or by another app. It finds those entries afterwards, along with late time from before the rule was on.
+PRO cannot block time logged through Jira's own Log work when PRO is not the provider, through Jira's REST API or by another app. It finds those entries afterwards. Entries from before the rule was on are listed too, unless they were logged before the "Don't flag worklogs before" date.
 
-The Corrections view is where they go. It appears for any user who has late time to fix, and lists the work item, the worklog date and the resolution date, with Edit and Delete for each entry. Admins can view every user's corrections and export them to CSV. The setting "Don't flag worklogs before" is the cutoff: PRO never flags a worklog logged before that date. An optional weekday email goes to the users affected and to PRO's admins.
-
-Hours logged in PRO are Jira's own worklogs, with the user as the author.
+The Corrections view is where they go. It appears for any user who has late time to fix, and lists the work item, the worklog date and the resolution date, with Edit and Delete. A user cannot submit a week that holds a flagged worklog. Admins can view every user's corrections and export them to CSV. The setting "Don't flag worklogs before" is the cutoff: PRO never flags a worklog logged before that date. An optional weekday email goes to the users affected and to PRO's admins.
 
 ### How PRO differs from the tools above
 
@@ -118,7 +116,7 @@ Hours logged in PRO are Jira's own worklogs, with the user as the author.
 
 | Need | The other tools | Timesheet Management PRO |
 |---|---|---|
-| What the rule reads | The work item's status. Tempo's and Clockwork Pro's documentation set Jira's workflow property on each status to block. ActivityTimeline blocks closed or resolved work items, using its own list of statuses it treats as resolved | The work item's resolution date |
+| How the block is set | Tempo's and Clockwork Pro's documentation uses Jira's workflow property on each status. ActivityTimeline's setting, turned off, blocks closed or resolved work items | One rule that compares each worklog's date with the work item's resolution date |
 | Hours worked before resolution, logged after it | Jira's workflow property refuses them while the work item is in a blocked status. With ActivityTimeline's setting off, users cannot log time on closed or resolved work items | Accepted when dated on or before the resolution date |
 
 </div>
@@ -139,7 +137,7 @@ See [how PRO compares with Tempo Timesheets](/timesheet-management/vs-tempo/).
 
 Partly. A workflow property blocks new time while a work item is in a chosen status, in each workflow where an admin adds it. It cannot block by date, and it does not find late time that already exists.
 
-### Can a user still enter late time for work done before resolution?
+### Can a user still log time late for work done before resolution?
 
 With a date rule, yes. Time dated on or before the resolution date is accepted. A status rule refuses it once the work item is in the blocked status.
 
@@ -149,7 +147,7 @@ A block does not touch them. Someone has to find them by comparing each worklog'
 
 ### Are the hours still normal Jira worklogs?
 
-Yes. A rule about late time decides when time can be logged, not where it is stored. PRO writes Jira's own worklogs with the user as the author.
+That depends on the app. With PRO they are: it writes Jira's own worklogs with the user as the author. Its rule about late time decides when time can be logged, not where it is stored.
 
 <script type="application/ld+json">
 {
@@ -166,7 +164,7 @@ Yes. A rule about late time decides when time can be logged, not where it is sto
     },
     {
       "@type": "Question",
-      "name": "Can a user still enter late time for work done before resolution?",
+      "name": "Can a user still log time late for work done before resolution?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "With a date rule, yes. Time dated on or before the resolution date is accepted. A status rule refuses it once the work item is in the blocked status."
@@ -185,7 +183,7 @@ Yes. A rule about late time decides when time can be logged, not where it is sto
       "name": "Are the hours still normal Jira worklogs?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. A rule about late time decides when time can be logged, not where it is stored. PRO writes Jira’s own worklogs with the user as the author."
+        "text": "That depends on the app. With PRO they are: it writes Jira’s own worklogs with the user as the author. Its rule about late time decides when time can be logged, not where it is stored."
       }
     }
   ]
