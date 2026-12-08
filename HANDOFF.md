@@ -116,7 +116,7 @@ GIF for the pilot, `close-month`, as recorded: **Dashboard** for December 2026, 
 - GIF weight on mobile data: 3 MB cap and lazy loading. If a clip cannot fit, shorten the flow; do not lower the cap without asking.
 - The four LITE articles (`free-jira-time-tracking`, `free-clockwork-alternatives`, `log-a-week-of-time-in-jira`, `jira-time-tracking-report-by-user`: confirm the four from their `cta` values) end on PRO from this round. Their titles promise "free"; PRO is free up to 10 users, and each outline must keep that promise true.
 - Builder, 2026-12-08: `image` and `image_alt` left out of the pilot's front matter. The layout shows `image` under the h1, so the article opened on a PRO screenshot above the takeaways, against "teach first, PRO last". Settled the same day: `preview_image` sets the link preview without showing the image on the page.
-- Builder, 2026-12-08: FASB pages (fasb.org) refused automated reads (403), so ASC 350-40 and ASU 2025-06 are linked to KPMG's summary, read on the build date. `description` kept from the old article (it names PRO; it is only meta text).
+- Builder, 2026-12-08: FASB pages (fasb.org) refused automated reads (403), so ASC 350-40 and ASU 2025-06 are linked to KPMG's summary, read on the build date. `description` kept from the old article (it names PRO; it is only meta text). Owner accepted KPMG as the source on 2026-12-08 ("Leave it"); no FASB link is needed.
 - Builder, 2026-12-08: Markdown tables in the body scroll sideways inside the column at 375 px.
 
 ## Round 16: Articles section at /articles/, written in Markdown (owner request, 2026-12-07)
