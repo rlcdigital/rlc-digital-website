@@ -11,6 +11,7 @@ Copy this to the top of the file, fill it in, then write the article in Markdown
 ```markdown
 ---
 title: How to lock a timesheet period in Jira
+seo_title: Lock a timesheet period in Jira
 summary: Close approved weeks by hand or automatically.
 description: Jira Cloud lets users change worklogs in any past week. Lock approved weeks with Timesheet Management PRO.
 topic: Jira time tracking
@@ -35,6 +36,7 @@ Fields:
 
 - `title`, `summary`, `topic` and `date` are required. Delete any other line you don't need.
 - `title` is the heading, the browser tab title and the link text in the list.
+- `seo_title` is optional. It replaces `title` in the browser tab title and link previews only; the heading and list keep `title`.
 - `summary` is the line under the title in the list.
 - `description` is for search engines and link previews. If you leave it out, the summary is used.
 - `topic` is free text. Each new topic gets its own tab on `/articles/` once there are two or more topics. Spell a topic the same way every time.

@@ -3,7 +3,7 @@ layout: null
 ---
 {%- assign description = page.description | default: page.summary -%}
 {%- assign modified = page.modified | default: page.date -%}
-{%- capture full_title %}{{ page.title }} | RLC Digital{% endcapture -%}
+{%- capture full_title %}{{ page.seo_title | default: page.title }} | RLC Digital{% endcapture -%}
 <!DOCTYPE html>
 <html lang="en">
 <head>

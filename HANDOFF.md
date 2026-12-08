@@ -34,6 +34,7 @@ No Jira calls (static site).
 ```yaml
 ---
 title: How to lock a timesheet period in Jira        # required. h1, <title>, list entry
+seo_title: How to lock a timesheet period in Jira     # optional. Replaces title in <title>, og:title and twitter:title only (" | RLC Digital" is still added). The h1, list entry, related entry and JSON-LD headline keep title
 summary: Close approved weeks by hand or automatically.   # required. The one line under the title in the list
 description: Jira Cloud lets users change worklogs ...    # optional. meta, og, twitter and JSON-LD description. Defaults to summary
 topic: Jira time tracking                              # required. One topic, free text. Label on the entry, tab on the list
@@ -134,7 +135,7 @@ None (static site on GitHub Pages).
 - The repo is public, so `HANDOFF.md` stays readable on GitHub. The exclude only stops the website serving it at `www.rlc.digital/HANDOFF.md`, which it does today.
 - A forwarding page sends the visitor on without the query string, so an ad click that lands on an old guides address loses its `gclid` and utm tags. Before the move the architect lists every Google Ads and Reddit Ads final URL and every Marketplace listing link that points at a guides address, and the owner approves changing each to the new address.
 - The article that leads the list changes: today the guides index opens with "How to approve timesheets in Jira Cloud"; newest first puts a 6 December article on top. Architect's call; say if one article should be pinned first.
-- Builder, 2026-12-07: four guides had a `<title>` shorter than their h1. Built as specified (`<h1> | RLC Digital`), so their tab, og and twitter titles change: "Free time tracking for Jira Cloud, up to 10 users", "Jira time tracking report by user", "How to stop time logging on resolved Jira work items", "Tempo Timesheets alternatives for Jira Cloud" now read as their h1s. Owner to confirm before task 8, or add an optional `seo_title` field.
+- Builder, 2026-12-07: the four guides whose `<title>` differed from their h1 were restored through `seo_title`.
 - Builder, 2026-12-07: Jekyll 3 lists a future-dated article in `site.articles` even though it does not write its page, so the list, related block and sitemap filter on `date <= site.time`. The `github-pages` gem also writes `/assets/css/style.css` (default theme) and `/redirects.json`; nothing links to either.
 - Not in this round: newsletter, search, read time, RSS, an image on list entries, rewriting the nine articles (Round 17, owner request of 2026-12-07: industry and best practice, then competitors, then how PRO does it; the rewrites show the app with animated GIFs, not video or still screenshots; all nine end on PRO, owner: "pro only").
 
