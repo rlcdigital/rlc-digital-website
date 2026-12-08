@@ -20,19 +20,19 @@ redirect_from:
 
 *Someone changed a worklog after sign-off. Nobody knows who did it, or whether payroll should use the old number or the new one.*
 
-A timesheet approval closes that gap. A user submits a finished week, an approver reviews it and approves or rejects it, and the approved week is locked. The hours payroll reads are then the hours someone approved.
+A timesheet approval closes that gap. A user submits a finished week, an approver reviews it and approves or rejects it, and a lock freezes the approved week. Payroll then reads the hours someone approved.
 
 ## What a timesheet approval is, and who needs one
 
-Jira stores each time entry as a worklog on a work item. A user with the right permission can add, edit or delete a worklog at any time, including in a week that payroll or billing has already used. Jira has no weekly timesheet, no submit button, no approver and no lock.
+Jira stores each time entry as a worklog on a work item. Any user with the right permission can add, edit or delete one at any time, even in a week that payroll or billing has already used. Jira has no weekly timesheet, no submit button, no approver and no lock.
 
-This matters once money depends on the hours:
+It becomes a problem once money depends on the hours:
 
 - Payroll, when users are paid by the hour.
 - Client billing, when an invoice lists hours.
 - Cost reporting, when hours become project cost or [capitalized software cost](/articles/capitalize-software-development-time-jira/).
 
-In each case someone outside the team relies on the figure later. They need a week that a named user checked and that does not change afterwards.
+In every case, someone outside the team relies on the figure later, so they need a week that a named user checked and that does not change afterwards.
 
 ## The four parts of an approval
 
@@ -61,11 +61,11 @@ The first three are steps, and history is the record they leave. Without the loc
 
 </div>
 
-Whichever you choose, plan for the week the approver is away. Name a backup before the leave starts, with an end date. Let an approver hand one user's week to someone else. If approvals follow teams, decide where a team's time goes when it has no lead, for example to the lead of the team above it. And decide whether an approver may approve their own week.
+Every option needs a plan for the week the approver is away. Name a backup, with an end date, before the leave starts, and let an approver hand one user's week to someone else. If approvals follow teams, decide where a team's time goes when it has no lead, for example to the lead of the team above it. Also settle whether an approver may approve their own week.
 
 ## A weekly rhythm that holds up
 
-Approvals work best on a fixed schedule:
+Approvals run best on the same schedule every week:
 
 1. Users log time every day.
 2. By Monday noon, each user checks last week's total and submits the week.
@@ -74,13 +74,13 @@ Approvals work best on a fixed schedule:
 5. On Wednesday, the week is locked once every timesheet in it is approved.
 6. Payroll and billing read the locked week on Thursday or Friday.
 
-An illustration with round numbers: a team of eight users logs 40 hours each, 320 hours in all. By Monday noon all eight weeks are submitted. One has no time on Friday, so the approver rejects it on Tuesday with the reason "Friday is empty". The user adds the 8 hours and submits again, and the approver approves it that afternoon. On Wednesday all eight weeks are approved and the week locks at 320 hours, the figure payroll reads on Friday.
+Take a team of eight users who log 40 hours each, 320 hours in all. All eight weeks are submitted by Monday noon. One has no time on Friday, so on Tuesday the approver rejects it with the reason "Friday is empty". The user adds the 8 hours and submits again, and the approver approves it that afternoon. On Wednesday all eight weeks are approved and the week locks at 320 hours, the figure payroll reads on Friday.
 
 ## How teams handle this today
 
 ### Spreadsheet sign-off
 
-Someone exports last week's worklogs, each manager initials the rows, and the file goes to payroll. It costs nothing extra, but the spreadsheet is a copy, and Jira can still change after the sign-off.
+Someone exports last week's worklogs, each manager initials the rows, and the file goes to payroll. It costs nothing extra. But the spreadsheet is a copy, and Jira can still change after the sign-off.
 
 ### Jira on its own
 
@@ -91,7 +91,7 @@ Jira's own features give you a review, not an approval:
 3. The manager opens the Work log of each work item and checks the user, date and hours of each entry.
 4. In the space's permission scheme, give Edit all worklogs and Delete all worklogs to managers only, and decide whether users keep Edit own worklogs and Delete own worklogs. Atlassian's page on [time tracking permissions](https://support.atlassian.com/jira-cloud-administration/docs/time-tracking-permissions/) lists all five worklog permissions.
 
-The recipe stops there. Users have no way to submit, so the manager cannot tell a finished week from a half-logged one. There is no reject either: the manager can only comment or edit the worklog. The worklog permissions apply to every date. Without Edit own and Delete own worklogs, users cannot fix time in any week, yet Work on work items still lets them log new time dated last week, so even that setting does not freeze a week. The filter returns work items, not hours, and its Time Spent column shows each work item's total time, not last week's. Subscription emails carry only the first 200 results, and JQL searches only the most recent 1,000 worklogs on a work item. Jira also keeps no record of who reviewed which week.
+The recipe stops there. With no way for users to submit, the manager cannot tell a finished week from a half-logged one. Nor is there a reject: the manager can only comment or edit the worklog. The worklog permissions apply to every date. Take away Edit own and Delete own worklogs and users cannot fix time in any week, yet Work on work items still lets them log new time dated last week, so even that setting does not freeze a week. The filter returns work items, not hours, and its Time Spent column shows each work item's total time rather than last week's. Subscription emails carry only the first 200 results, and JQL searches only the most recent 1,000 worklogs on a work item. And Jira keeps no record of who reviewed which week.
 
 ### Jira apps with approvals
 
@@ -107,15 +107,15 @@ Timesheet Management PRO is a Jira app that runs all three steps inside Jira: su
 
 An admin picks who approves in Settings: each space's lead (the default), specific users or groups, a chosen approver for each space, or the team lead of the team set on the work item. A team can have several leads, and each can approve. An admin also decides whether approvers may approve their own week.
 
-Users log time on the Calendar and click Submit Week there or on the Report. A submitted week cannot be changed until it is recalled or rejected, and an approved week stays read only.
+Users log time on the Calendar and click Submit Week there or on the Report. From then on nobody can change the week until it is recalled or rejected, and once approved it stays read only.
 
-Approvers work in the Approvals view, one row per user, space and week. They approve, reject with a reason that the user sees in a banner on their week, or forward the row to another user. History shows every step the week has taken.
+The Approvals view gives approvers one row per user, space and week. They approve, reject with a reason the user sees in a banner on their week, or forward the row to another user. History shows every step the week has taken.
 
 An approver who is away can name an alternate who approves alongside them, forever or until a date. Alternates exist only when approvals are routed by space. With team lead approvals, a team with no active lead passes its timesheets up to the parent team's leads, then to the space lead.
 
 An admin can lock a week by hand once none of its time is waiting for approval or rejected. Time nobody submitted does not block the lock. PRO can also lock a week on a chosen day once every timesheet in it is approved. Nobody can change, submit or approve time in a locked week, and only an admin can unlock it.
 
-Approval keeps a snapshot of the worklogs as approved. PRO cannot block a change made directly in Jira, through the REST API or by another app. When such a change reaches an approved week, PRO finds it afterwards and sends the week back to Pending Approval, marked "Needs re-approval".
+PRO cannot block a change made directly in Jira, through the REST API or by another app. Instead, approval keeps a snapshot of the worklogs as approved. When such a change reaches an approved week, PRO finds it afterwards and sends the week back to Pending Approval, marked "Needs re-approval".
 
 ### How PRO differs from the tools above
 
