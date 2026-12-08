@@ -19,6 +19,7 @@ date: 2026-12-06 09:00
 modified: 2026-12-06
 image: /assets/articles/lock-period.png
 image_alt: Periods table with one locked week
+preview_image: /assets/articles/lock-period.png   # optional: link previews only, not shown on the page; image is used for previews when this is not set
 takeaways:
   - Jira Cloud has no period lock.
   - PRO locks a week once its time is approved.
@@ -53,21 +54,20 @@ Copy rules: no em dash or en dash, and write "user", never "person".
 
 ## Images
 
-Put the image in `assets/articles/` and set `image` to its path, starting with `/`. Always set `image_alt` too: say what the image shows. The image appears under the title and in link previews.
+Put the image in `assets/articles/` and set `image` to its path, starting with `/`. Always set `image_alt` too: say what the image shows. The image appears under the title and in link previews. To show an image in link previews only, not on the page, set `preview_image` instead (no `image_alt` needed). `image` is used for previews when `preview_image` is not set.
 
 To place an image inside the text instead, use Markdown: `![Periods table with one locked week](/assets/articles/lock-period.png)`.
 
 ## Shape of a guide article
 
-A guide teaches the practice first and shows PRO last. Keep these seven parts in this order:
+A guide teaches the practice first and shows PRO last. Keep these six parts in this order:
 
 1. Lead: two or three short paragraphs. Open on a situation the reader has lived, then define the practice. No product name, no made-up numbers.
-2. `takeaways`: three bullets in front matter, about the practice. At most one names PRO.
-3. "This article covers:" and a list of 4 to 6 items. The last item is the only mention of PRO before part 6.
-4. Three or four `##` sections that teach, with no product: the practice, the rules behind it, the methods compared with a verdict on each. Include at least one table, one numbered list and one link to an outside source such as a standard setter or Atlassian documentation.
-5. `## How teams handle this today`: spreadsheet, Jira on its own, then named apps. One or two sentences each on what it does and where it stops, each linked to the vendor's own page. No competitor prices.
-6. One `##` section whose title names Timesheet Management PRO, starting at least 60% of the way through. One animated GIF, then the price line. Set `cta: pro` for the button.
-7. `## Common questions`: four `###` questions, at most one about PRO, with matching FAQPage JSON-LD at the end of the file.
+2. `takeaways`: three bullets in front matter, about the practice. None names PRO. The PRO product is first named in its own section (part 5); its title in "On this page" is the only earlier mention.
+3. Three or four `##` sections that teach, with no product: the practice, the rules behind it, the methods compared with a verdict on each. Include at least one table, one numbered list and one link to an outside source such as a standard setter or Atlassian documentation.
+4. `## How teams handle this today`: spreadsheet, Jira on its own, then named apps. One or two sentences each on what it does and where it stops, each linked to the vendor's own page. No competitor prices.
+5. One `##` section whose title names Timesheet Management PRO, starting at least 60% of the way through. One animated GIF, then the price line. Set `cta: pro` for the button.
+6. `## Common questions`: four `###` questions, at most one about PRO, with matching FAQPage JSON-LD at the end of the file.
 
 Aim for 1,600 to 2,200 words.
 

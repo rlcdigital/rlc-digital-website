@@ -2,12 +2,13 @@
 layout: null
 ---
 {%- assign description = page.description | default: page.summary -%}
+{%- assign preview_image = page.preview_image | default: page.image -%}
 {%- assign modified = page.modified | default: page.date -%}
 {%- capture full_title %}{{ page.seo_title | default: page.title }} | RLC Digital{% endcapture -%}
 <!DOCTYPE html>
 <html lang="en">
 <head>
-{% include head.html title=full_title description=description type="article" image=page.image %}
+{% include head.html title=full_title description=description type="article" image=preview_image %}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",

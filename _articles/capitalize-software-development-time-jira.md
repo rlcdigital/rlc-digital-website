@@ -10,6 +10,7 @@ takeaways:
   - Finance decides what qualifies. Engineering supplies the evidence.
   - Time can come from approved timesheets or from status history. Pick one basis and write it into the policy.
   - A month that finance has booked must not change afterwards.
+preview_image: /assets/articles/capitalize-software-development-time-jira/close-month.png
 cta: pro
 redirect_from:
   - /timesheet-management/guides/capitalize-software-development-time-jira/
@@ -18,15 +19,6 @@ redirect_from:
 It is the second day of the month-end close. Finance messages the engineering manager with one question: how much of last month's work went into new features? The answer is somewhere in Jira, spread across boards and sprints, and none of it is on a timesheet. The close will not wait while the team pieces it together.
 
 That question comes from software capitalization. When a company builds software, it can record part of what that work costs as an asset on the balance sheet and expense the rest. Finance owns the accounting. Engineering owns the evidence: what the team worked on, for how long, and what that time cost.
-
-This article covers:
-
-- What software capitalization is and why finance asks for it
-- Which kinds of engineering work usually qualify
-- Two ways to measure the time, and when each one fits
-- What an auditor asks to see
-- How teams handle this today
-- How Timesheet Management PRO does it inside Jira
 
 ## What software capitalization is, and why finance asks
 
@@ -101,7 +93,7 @@ In Tempo, each worklog is [tagged to a Tempo account](https://help.tempo.io/time
 These are separate products that read data from engineering tools.
 
 - [Swarmia](https://help.swarmia.com/features/capitalize-software-development-costs) reads Git and issue tracker data, classifies work with rules you set, and lets finance export monthly or yearly reports. It counts only work linked to issues, so a pull request with no issue cannot be capitalized.
-- [Hatica](https://www.hatica.io/blog/automating-software-capitalization-for-engineering-teams/) pulls data from IDEs, version control and code repositories and reports the effort in full-time equivalents, split into CAPEX and OPEX. Its figures are modeled effort, not hours that users logged.
+- [Hatica](https://www.hatica.io/blog/automating-software-capitalization-for-engineering-teams/) pulls data from IDEs, version control and code repositories and reports the effort in full-time equivalents, split into CAPEX and OPEX.
 - [DX](https://getdx.com/software-capitalization/) categorizes R&D work from project management tools with rules you configure, and builds reports for finance and auditors from CPA-reviewed formulas.
 
 ## Software capitalization inside Jira, with Timesheet Management PRO
