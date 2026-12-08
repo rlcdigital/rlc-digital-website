@@ -113,7 +113,9 @@ That is where it stops. The filter [finds work items](https://support.atlassian.
 
 ### Jira apps with financial accounts
 
-For example, in Tempo each worklog is [tagged to a Tempo account](https://help.tempo.io/timesheets/latest/capex-opex-split). Tempo accounts carry a category such as Capitalized or Operational, and [Tempo Financial Manager](https://help.tempo.io/financialmanager/latest/tracking-capex-opex-accounts) costs the logged hours with the rates set there and reports CAPEX against OPEX. It counts all logged hours, approved or not. It does not move a work item's cost from OPEX to CAPEX automatically when its Jira status changes, and Tempo's page lists ways to do that, such as changing the account by hand or with Jira Automation.
+Several Jira time tracking apps handle this at the worklog. Each worklog is tagged with an account or category for CAPEX or OPEX, and a report totals the hours by tag. [Tempo Timesheets](https://help.tempo.io/timesheets/latest/capex-opex-split) does it with accounts, [ActivityTimeline](https://activitytimeline.com/blog/capex-vs-opex-in-it-projects) with worklog categories and [Worklog360](https://docs.worklog360.com/worklog360-docs/organizing-data-using-worklog360-accounts) with accounts. All of them depend on logged time.
+
+Pricing can sit in a second app. [Tempo Financial Manager](https://help.tempo.io/financialmanager/latest/tracking-capex-opex-accounts) costs the logged hours and reports CAPEX against OPEX. It counts all logged hours, approved or not, and it does not move a work item's cost from OPEX to CAPEX automatically when its Jira status changes, though Tempo's page lists ways to do that, such as Jira Automation.
 
 ### Engineering analytics platforms
 
