@@ -35,7 +35,7 @@ Order is fixed. Section titles are written per article.
 | 1 | Lead | Two or three short paragraphs. Opens on a scenario a reader has lived, then a plain definition of the practice. No product, no app name. No invented numbers or statistics |
 | 2 | `takeaways` | Three bullets in front matter. About the practice. None names PRO |
 | 3 | Teaching sections | 3 to 4 `h2` sections, product-neutral: the practice, the rules that govern it, the methods compared with a verdict on each. At least one table and one numbered process across them. At least one outside source linked (standard setter, Atlassian documentation). Include a do-it-yourself recipe for Jira alone with its limits, and one worked example with round numbers labelled as an illustration (owner, 2026-12-08, after comparing with Atlassian Community articles) |
-| 4 | "How teams handle this today" | One `h2`. Spreadsheet, Jira on its own, then named apps by family. One or two sentences each: what it does, and where it stops only when the vendor's own page says so (owner, 2026-12-08). A vendor whose only source is an old blog post is left out (Hatica was dropped from the pilot for this). Every claim about a named vendor carries a link to that vendor's own page and was read on the build date. No claim from memory or from the October research notes without a re-read. No price for a competitor unless the article is a price comparison |
+| 4 | "How teams handle this today" | One `h2`. Spreadsheet, Jira on its own, then named apps by family. One or two sentences each: what it does, and where it stops only when the vendor's own page says so (owner, 2026-12-08). A vendor whose only source is an old blog post is left out (Hatica was dropped from the pilot for this). Every claim about a named vendor was read on the vendor's own page on the build date. The article does not link to competitor sites (owner, 2026-12-08: "don't add links to other competitors sites"); the source address for each claim is kept in this file instead. No claim from memory or from the October research notes without a re-read. No price for a competitor unless the article is a price comparison |
 | 5 | PRO section | One `h2` whose title names Timesheet Management PRO. Starts no earlier than 60% of the way through the body. Each paragraph answers a need set up in parts 3 and 4. After the paragraphs, a short table, 'How PRO differs from the tools above': one row per need, only differences the vendors' own pages support (read on the build date), each row fair to every tool it names, no prices, then a link to the vs-tempo page where it fits (owner request, 2026-12-08). Then the GIF, the price line and the PRO button (`cta: pro`) |
 | 6 | FAQ | `h2` "Common questions", four `h3` questions about the practice, at most one about PRO. Matching FAQPage JSON-LD at the end of the body |
 
@@ -84,6 +84,16 @@ Outline. The builder writes the text; the points are fixed.
 
 GIF for the pilot, `close-month`, as recorded: **Dashboard** for December 2026, open **Month**, pick November 2026, click **Close month**, type a note in the "Close November 2026" dialog, confirm, the line reads "November figures are final. Closed by Jenny K on December 8, 2026." with a **Closed** label and a **Reopen** button, then **Export** opens with **Export CSV**, **Export Excel** and **Export audit pack**. Alt text and caption must describe exactly this. "Past reports" is not in the clip.
 
+### Pilot: sources for competitor claims (read 2026-12-08, not linked in the article)
+- Tempo Timesheets, worklog tagged to an account: https://help.tempo.io/timesheets/latest/capex-opex-split
+- Tempo Financial Manager, costs logged hours, approval not required, no automatic move on status change, ways to do it: https://help.tempo.io/financialmanager/latest/tracking-capex-opex-accounts
+- Tempo Financial Manager, scope per project from a Jira filter, structure, spaces or epics (not in the article): https://help.tempo.io/financialmanager/latest/creating-a-financial-manager-project
+- ActivityTimeline, worklog categories for CAPEX and OPEX: https://activitytimeline.com/blog/capex-vs-opex-in-it-projects and https://help.activitytimeline.com/at/worklog-categories
+- Worklog360, accounts with a Capitalized or Operational type: https://docs.worklog360.com/worklog360-docs/organizing-data-using-worklog360-accounts
+- Swarmia, Git and issue tracker data, monthly reports, snapshot override, only work linked to issues: https://help.swarmia.com/features/capitalize-software-development-costs
+- DX, categorizes R&D work from project management tools: https://getdx.com/software-capitalization/
+- PRO site restriction (one admin JQL clause) is from the PRO code and Settings screen, not from the user guide.
+
 ### Module/component breakdown
 - `_articles/capitalize-software-development-time-jira.md` — the pilot (replaces the `.html` file of the same name).
 - `assets/articles/capitalize-software-development-time-jira/close-month.gif` and `.png` — the clip and its still.
@@ -103,7 +113,7 @@ GIF for the pilot, `close-month`, as recorded: **Dashboard** for December 2026, 
 ### Acceptance criteria
 - The pilot follows the six parts in order. Timesheet Management PRO is not named in the body before the PRO section (its title in "On this page" is fine) and the PRO section starts at or after 60% of the body's words.
 - Body is 1,600 to 2,200 words. No em or en dash. No "person" or "people".
-- Every claim about a named vendor or an accounting standard has a link, and the build report lists its source and read date.
+- Every claim about an accounting standard has a link. Every claim about a named vendor has its source address and read date listed in this file, and the article has no link to a competitor's site.
 - Every PRO claim appears in the PRO user guide or in the article's previous text.
 - Address, `redirect_from`, `date`, `topic` and the browser title are unchanged. `/articles/` lists the new title and summary.
 - The GIF is at most 3 MB and 15 seconds, has `width`, `height`, `alt` and `loading="lazy"`, and a user with reduced motion set sees the still.
