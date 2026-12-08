@@ -14,7 +14,7 @@ Round 12 (2026-11-29, owner request): every sentence ends with a period in the "
 
 ## Round 17: articles rewritten as guides that teach first and show PRO last (owner request, 2026-12-07 and 2026-12-08)
 
-Status: in-progress (pilot published on the owner's word on 2026-12-08, head 6085e0a, live checks passed; the other eight articles wait for outlines and the owner's approval)
+Status: in-progress (pilot published 2026-12-08; rewritten shorter with an italic scenario lead and republished the same day at cc8d920, about 1,850 words; outlines for the other eight are written below and wait for the owner's approval)
 Architect: Fable 5.2, 2026-12-08
 Owner changes, 2026-12-08: 'This article covers' list removed (duplicated 'On this page'); `preview_image` added; one Hatica sentence cut. Review fixes, same day (038d124): the Tempo sentence now says costs do not move "automatically" and that Tempo's page lists ways to do it; two table cells reworded so they hold under both the current rules and ASU 2025-06.
 Later the same day, on the owner's word (commits ec760e8, 80e73d1, b5c4383, 278d6a0, fcb1cd3): heading "Jira apps with financial accounts"; "Capitalization option"; the "How PRO differs from the tools above" table (four rows after review); a Jira-alone recipe with its limits under "Jira on its own"; the worked example "From hours to a number"; the approval date and unclassified work sentences; the fourth common question is now "What if a work item is only partly capitalizable?". The pilot outline below is the original plan and is not kept in step with these; the article file is the reference for the other eight. Review finding to carry forward: PRO counts unassigned status time by default (code), so no article may say status time counts only assigned time by default; the PRO guide's Settings page reads the other way and needs a check.
@@ -83,6 +83,59 @@ Outline. The builder writes the text; the points are fixed.
 9. **Common questions.** Does Jira have a capitalization report? Do developers have to log time? Can bug fixes be capitalized? How often should the classification be reviewed? (Today's "What does it cost?" moves into the price line of part 8.)
 
 GIF for the pilot, `close-month`, as recorded: **Dashboard** for December 2026, open **Month**, pick November 2026, click **Close month**, type a note in the "Close November 2026" dialog, confirm, the line reads "November figures are final. Closed by Jenny K on December 8, 2026." with a **Closed** label and a **Reopen** button, then **Export** opens with **Export CSV**, **Export Excel** and **Export audit pack**. Alt text and caption must describe exactly this. "Past reports" is not in the clip.
+
+### Outlines for the other eight articles (architect, 2026-12-08; waiting for the owner's approval)
+
+Carried over from the pilot as published (cc8d920), in addition to the shape contract above:
+- The scenario paragraphs of the lead are in italics. The definition paragraph is not.
+- Length: aim for 1,700 to 1,900 words of body. The owner asked for the pilot to be shorter after seeing 2,050.
+- Part 4 describes each family of tools in general terms, then names two or three apps as examples. Never one app alone.
+- No links to competitor sites, no price line. Source addresses for competitor claims go in this file.
+- Shortening must not drop a condition of a rule, a limit of a recipe or a competitor's capability (review of bbd962f).
+- PRO facts below come from each article's current text and the PRO guide. The builder re-reads the guide and stops if they disagree.
+- Named apps below are candidates. Each is kept only if its vendor's own page, read on the build date, supports the sentence.
+
+Group 1, guide shape, PRO only (five articles):
+
+**A. `approve-timesheets-in-jira`.** `title: The guide to timesheet approvals in Jira`, `seo_title: How to approve timesheets in Jira Cloud`.
+1. Lead: payroll runs on Friday and a manager finds hours that changed after the week was signed off in a spreadsheet. Definition: an approval is submit, review, lock.
+2. Teaching `h2`s: what an approval workflow is and who needs one (payroll, client billing, cost reporting); its four parts as a table (submit, approve or reject, lock, history: what each does, what goes wrong without it); who should approve as a table with a verdict on each (space lead, team lead, named approvers) and what to do when an approver is away; a weekly rhythm as a numbered process with one illustration (eight users, submit by Monday, approve by Tuesday, lock on Wednesday). Outside source: Atlassian's page on worklog permissions.
+3. Today: spreadsheet sign-off; Jira on its own (recipe: a saved filter per user that a manager reviews, plus worklog permissions; limits: no submit, no reject, no lock for one week); Jira apps with approvals (candidates: Timesheets by Tempo, Clockwork Pro, ActivityTimeline).
+4. PRO: who approves (space lead, users or groups, team leads); Submit Week; approve, reject with a reason, forward; alternates; a team with no active lead passes up the tree; locking; the snapshot and the flag for reapproval when time changes in Jira; hours stay Jira worklogs. Table rows: who can approve, approver away, rejecting a week, changes after approval.
+5. GIF: a user submits a week, an approver approves it. FAQ: Can Jira approve timesheets without an app? Can more than one user approve the same team's time? Are the hours still normal Jira worklogs? What happens if approved time is changed?
+
+**B. `lock-timesheet-period-in-jira`.** `title: The guide to closing timesheet periods in Jira`, `seo_title: How to lock a timesheet period in Jira`.
+1. Lead: the invoice went out on the 3rd and the hours behind it changed on the 9th. Definition: a period lock freezes a past week or month.
+2. Teaching: why periods close (payroll, billing, month-end figures); what a lock should stop, as a table (add, edit, delete, submit, approve); when to lock, by hand or on a rule, as a table with verdicts; what should hold a period open (time waiting for approval, rejected time); week lock against month close; one illustration as a timeline. Outside source: Atlassian's worklog permissions page.
+3. Today: a "do not edit" rule and a spreadsheet copy; Jira on its own (recipe: remove the edit and delete worklog permissions; limits: it applies to every date, not to one period, and there is no unlock for a single week); Jira apps with period management (candidates: Timesheets by Tempo, Clockwork Pro, WorklogPRO).
+4. PRO: a period is one week; Periods table of the last 12 weeks, Lock and Unlock by admins; the automatic rule "Lock when all approved and on the day of"; what stops a lock; the start date setting; changes made in Jira after a lock are counted per week; month close for capitalization is separate (link to the pilot). Table rows: locking by rule, what holds a week open, changes after the lock, who can unlock.
+5. GIF: locking a week in Periods and the message a user then sees. FAQ: Can Jira lock a time period without an app? Who should be able to unlock a period? Does a week have to be approved before it locks? Is locking a week the same as closing a month?
+
+**C. `jira-time-tracking-report-by-user`.** `title: The guide to time reports by user in Jira`, `seo_title: Jira time tracking report by user`.
+1. Lead: it is Friday and a manager needs to know who logged what this week; Jira shows a total per work item. Definition: a by-user report totals worklogs per user per day.
+2. Teaching: what the report is for (payroll, client invoices, finding missing time); what it has to show, as a table (per user per day, totals, users with no time, filters, export); who may see whose time (Jira permissions decide); the JQL recipe `worklogAuthor = currentUser() AND worklogDate >= startOfWeek()` as a numbered process with its limit, shown by one illustration (a work item with 10 hours in total where the user logged 3 this week still shows 10). Outside source: Atlassian's JQL fields page.
+3. Today: a CSV export and a pivot table; Jira on its own (the recipe above); Jira time tracking apps with a by-user report (candidates: Timesheets by Tempo, Clockwork Pro, Worklogs by SolDevelo); BI tools fed through an API.
+4. PRO: the weekly Report grid (row per work item per user, column per day, totals); User and Space filters; Team filter with sub-teams; draft, submitted and approved filter; "Only users with no time"; saved views shared by link; CSV and Excel export; the read-only REST API; the stated limit that the Report shows one week at a time. Table rows: users with no time, filtering by team, sharing a view, loading into a BI tool.
+5. GIF: the Report filtered to a team, then "Only users with no time". FAQ: Does Jira have a time report by user? Can I see which users logged no time? Who can see another user's time? Can the report be exported?
+
+**D. `log-a-week-of-time-in-jira`.** `title: The guide to weekly time logging in Jira`, `seo_title: How to log a week of time in Jira in one place`.
+1. Lead: Friday afternoon, rebuilding the week from memory and browser history. Definition: weekly time logging is filling one timesheet for the week instead of one work item at a time.
+2. Teaching: why end-of-week logging goes wrong; four ways to capture time as a table with a verdict on each (timer as you work, end of day, end of week, proposed from status history); habits that keep it accurate, as a numbered process; one illustration of a week filled from status history and then corrected. Outside source: Atlassian's page on logging work.
+3. Today: a personal spreadsheet or notes; Jira on its own (recipe: the JQL for work items you touched, then Log work on each; limits: no week view, no daily totals); timesheet apps with a week grid (candidates: Timesheets by Tempo, Clockwork Pro, Worklogs by SolDevelo); separate trackers (candidate: Clockify).
+4. PRO: the Calendar week grid, click or drag to log; Recent Work Items; Repeat (up to 20 entries); Fill from status, which proposes and the user confirms; move and resize; the Report to check totals; timers when the app is the time tracking provider; hours are Jira worklogs under the user's own account. Table rows: seeing the whole week, filling repeated work, proposing time from status, user review before time is saved.
+5. GIF: Fill from status on the Calendar. FAQ: Does Jira have a weekly timesheet without an app? Are the hours still normal Jira worklogs? Can I log time for another user? How do I check my total for the week?
+
+**E. `stop-time-logging-on-resolved-jira-work-items`.** `title: The guide to keeping time off resolved Jira work items`, `seo_title: How to stop time logging on resolved Jira work items`.
+1. Lead: a feature shipped in March and its cost is still rising in May. Definition: late time is a worklog dated after the work item was resolved.
+2. Teaching: why late time matters (cost of finished work, capitalized figures, hard to find); two ways to block it as a table (by status, by date) with a verdict; the Jira recipe as a numbered process (`jira.permission.work.denied` on a status, Atlassian's page linked) with its three limits; one illustration (work done Monday, resolved Monday night, user logs it Tuesday: the status rule refuses it, a date rule accepts it); finding the late entries that already exist.
+3. Today: a team rule and periodic clean-up; Jira on its own (the recipe); Jira time tracking apps with a rule for closed work items (candidates found by the builder; if no vendor page supports a sentence, this family is described without names and the owner is told).
+4. PRO: Resolution date enforcement and its setting text; where it is in Settings; "Don't flag worklogs before"; what the user sees; the checks run on the Calendar, the Report, Fill from status and Log work; the Corrections view with Edit and Delete, admin view and CSV export, the optional weekday email; it cannot block the REST API and finds those entries afterwards. Table rows: block by date, late entry of earlier work, finding existing entries, entries made outside the app.
+5. GIF: a refused worklog, then the Corrections view. FAQ: Can Jira block time on resolved work items without an app? Can a user still enter late time for work done before resolution? What happens to late entries that already exist? Are the hours still normal Jira worklogs?
+
+Group 2, comparison articles (three articles, owner decision needed before any outline is fixed):
+`free-jira-time-tracking`, `free-clockwork-alternatives` and `tempo-timesheets-alternatives` answer a price search. Their tables are prices, two of them recommend LITE, and one is about tools that stay free above 10 users, which PRO does not. "No pricing anywhere" and "PRO only" cannot both hold for them without changing what they are. Architect's recommendation: keep them as comparison articles with their prices (the contract already allows prices in a price comparison), remove the "What it costs" sales lines, keep LITE where it is the honest free answer, and end each on PRO. They are not built until the owner decides.
+
+Build plan once approved: one article at a time, in the order A, B, E, D, C. Per article: architect records the GIF on the demo site, `builder` writes the article (competitor facts need vendor pages read), `reviewer` reviews, owner sees a local preview, publish on the owner's word.
 
 ### Pilot: sources for competitor claims (read 2026-12-08, not linked in the article)
 - Tempo Timesheets, worklog tagged to an account: https://help.tempo.io/timesheets/latest/capex-opex-split
