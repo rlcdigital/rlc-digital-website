@@ -12,7 +12,114 @@ Round 10 (2026-11-29, owner decision): h1 changed from "A simpler, lower-cost al
 Round 11 (2026-11-29, owner request): PRO cell of "Who approves": the no-active-lead roll-up sentence removed from the table (it stays in the "Automatic roll-up" bullet), and "Approvers can forward a week or name an alternate" moved to its own second line.
 Round 12 (2026-11-29, owner request): every sentence ends with a period in the "Where worklogs live", "Security and data" and "Who approves" rows. Short cells stay without one. Replaces the gap idea, which was not built.
 
+## Round 17: articles rewritten as guides that teach first and show PRO last (owner request, 2026-12-07 and 2026-12-08)
+
+Status: draft (pilot outline awaiting owner approval; nothing built)
+Architect: Fable 5.2, 2026-12-08
+
+### Goal
+Today all nine articles open on the app. The owner wants them to read like a vendor guide that earns the product mention: "Talk about industry and best practice, competitors, then dive into how pro can do what it needs", "the articles are specific to the app from the start", model: https://www.tempo.io/guides/prod-dev-capacity-planning (shape only, no text reused). The app is shown with animated GIFs, not video or still screenshots. All nine end on PRO ("pro only").
+
+### Approaches considered
+1. One pilot article in the new shape, owner approves it, then the other eight follow the same contract. Chosen: the shape is a taste decision and one article is cheap to redo.
+2. All nine at once. Rejected, nine rewrites to redo if the shape is wrong.
+3. Keep the nine how-to articles and add new guide articles beside them. Rejected, the owner asked for the existing articles to change.
+
+### Article shape (contract for all nine)
+Order is fixed. Section titles are written per article.
+
+| # | Part | Rule |
+|---|---|---|
+| 1 | Lead | Two or three short paragraphs. Opens on a scenario a reader has lived, then a plain definition of the practice. No product, no app name. No invented numbers or statistics |
+| 2 | `takeaways` | Three bullets in front matter. About the practice. At most one may name PRO |
+| 3 | "This article covers" | Bullet list, 4 to 6 items, last item is the only mention of PRO before part 6 |
+| 4 | Teaching sections | 3 to 4 `h2` sections, product-neutral: the practice, the rules that govern it, the methods compared with a verdict on each. At least one table and one numbered process across them. At least one outside source linked (standard setter, Atlassian documentation) |
+| 5 | "How teams handle this today" | One `h2`. Spreadsheet, Jira on its own, then named apps by family. One or two sentences each: what it does, where it stops. Every claim about a named vendor carries a link to that vendor's own page and was read on the build date. No claim from memory or from the October research notes without a re-read. No price for a competitor unless the article is a price comparison |
+| 6 | PRO section | One `h2` whose title names Timesheet Management PRO. Starts no earlier than 60% of the way through the body. Each paragraph answers a need set up in parts 4 and 5. One animated GIF. Price line. Then the PRO button (`cta: pro`) |
+| 7 | FAQ | `h2` "Common questions", four `h3` questions about the practice, at most one about PRO. Matching FAQPage JSON-LD at the end of the body |
+
+- Length: 1,600 to 2,200 words of body.
+- Voice: plain, teaching. "user" never "person". No em or en dashes. Run the text through the `humanizer` skill.
+- Every PRO claim must match the current PRO user guide (`~/Developer/Jira/guides/pro/pages/`) or the article's current text, which the owner approved. Nothing new is claimed about PRO.
+- `cta: pro` on all nine, including the four that are `cta: lite` today.
+- Addresses do not change. `redirect_from`, `date` and `topic` are kept. `modified` is set to the build date.
+- `title` may change. Where it does, `seo_title` keeps the search title in use today, so the browser title does not move.
+- The files become Markdown (`_articles/<slug>.md`, same file name), so the owner can edit them like any new article. Architect's call.
+
+### Animated GIF (contract)
+- One per article, in part 6. Recorded from the PRO development build on the demo site with test data only. No real names, no real customer data.
+- File: `/assets/articles/<slug>/<name>.gif`, plus a still of its first frame as `<name>.png`.
+- At most 1200 px wide, 15 seconds, 3 MB. Report the size in the build report.
+- Markup, so users who ask for reduced motion get the still:
+```html
+<figure class="article-figure">
+  <picture>
+    <source srcset="/assets/articles/<slug>/<name>.png" media="(prefers-reduced-motion: reduce)">
+    <img src="/assets/articles/<slug>/<name>.gif" alt="<what the clip shows, step by step>" width="<w>" height="<h>" loading="lazy">
+  </picture>
+  <figcaption><one line></figcaption>
+</figure>
+```
+- `image` and `image_alt` in front matter are set to the still, so link previews show the app.
+
+### Pilot: `capitalize-software-development-time-jira`
+```yaml
+title: The engineering guide to software capitalization in Jira
+seo_title: How to capitalize software development time from Jira   # today's title, kept for search
+summary: What finance needs from engineering, how to measure it, and how to close the month.
+cta: pro
+```
+Outline. The builder writes the text; the points are fixed.
+
+1. **Lead.** Scenario: day two of the month-end close, finance asks the engineering manager how much of last month's work was new features, and the answer is spread across Jira boards and nobody's timesheet. Definition: software capitalization records part of the cost of building software as an asset and expenses the rest.
+2. **Takeaways.** (a) Finance decides what qualifies; engineering supplies the evidence. (b) Time can come from timesheets or from status history; pick one and document it. (c) A month that finance has booked must not change afterwards.
+3. **This article covers.** What capitalization is, which work usually qualifies, two ways to measure time, what auditors ask for, how teams handle it today, how Timesheet Management PRO does it inside Jira.
+4. **`h2` What software capitalization is, and why finance asks.** CAPEX and OPEX. ASC 350-40 (US GAAP) and IAS 38 (IFRS), linked. The 2025 FASB update (ASU 2025-06) that replaces project stages with a "probable to complete" test: state it and its effective date only as read from FASB's own page on the build date; leave it out if it cannot be confirmed. The "not accounting advice" line lives here.
+5. **`h2` Which work usually qualifies.** Table: type of work, usual treatment, why. Rows: new features, enhancements that add function, planning and research before a project is approved, bug fixes and maintenance, training and administration, meetings on capitalizable work (leads to the non-capitalizable share later). Header says "usual treatment"; the text says finance and the auditors decide.
+6. **`h2` Two ways to measure the time.** Table: logged and approved timesheets against status time. Columns: what it reads, effort for developers, what it is good at, where it is weak. Verdict on each. Practice: choose one basis, write it in the policy, compare the two now and then.
+7. **`h2` What an auditor asks for.** Numbered list of five: one classification rule applied the same way each month; time that traces to a work item and a user; the cost rate that was in force that month; figures that are frozen at close; a log of who changed what and why.
+8. **`h2` How teams handle this today.** Spreadsheet built from Jira exports. Jira on its own (holds status history and worklogs, no report that classifies, prices and freezes them). Timesheet apps that tag each worklog with a capitalized or operational account (Tempo Timesheets with Financial Manager). Engineering analytics platforms outside Jira that model effort from activity (Swarmia, Hatica, DX). Starting points for the re-read: `~/Developer/Jira/reports/Capitalization Marketplace competitors.md` and `Capitalization dashboard competitor features table.md` (October, PRO rows are out of date and must not be used).
+9. **`h2` Software capitalization inside Jira, with Timesheet Management PRO.** In the order of the needs above: classify by one Jira field mapped by an admin; both bases, side by side in the audit pack; cost rates by team role or user with a burden percent, the rate in force on the first day of the month; non-capitalizable share from a time study; **Close month** freezes the figures, a later change shows as a difference, reopening needs a reason; audit pack export in Excel. GIF. Price line as in today's article (free up to 10 users; $800 a year for 100 users at Marketplace list price), re-read from the listing on the build date.
+10. **Common questions.** Does Jira have a capitalization report? Do developers have to log time? Can bug fixes be capitalized? How often should the classification be reviewed? (Today's "What does it cost?" moves into the price line of part 9.)
+
+GIF for the pilot, `close-month`: Capitalization tab, **Dashboard**, pick last month, click **Close month**, the month appears under **Past reports**, open **Export**. The recording closes one month on the development site's demo data and reopens it afterwards.
+
+### Module/component breakdown
+- `_articles/capitalize-software-development-time-jira.md` — the pilot (replaces the `.html` file of the same name).
+- `assets/articles/capitalize-software-development-time-jira/close-month.gif` and `.png` — the clip and its still.
+- `styles.css` — `.article-figure` (figure, caption) and article table rules, only if the article body has none today.
+- `WRITING.md` — a short "Shape of a guide article" section and the GIF markup.
+
+### Task list for builder/implementer
+1. [ ] Architect: record `close-month.gif` and its still on the development site (needs the owner's yes, it changes demo data).
+2. [ ] Re-read every outside fact on the build date: FASB and IFRS pages, the named vendors' own pages, the PRO Marketplace price. Keep a list of claim, source address and date in the build report.
+3. [ ] Write the pilot to the outline and the shape contract. Humanizer pass.
+4. [ ] Convert to Markdown, front matter as above, FAQPage JSON-LD matching the four questions.
+5. [ ] Add the figure and table CSS if missing. Update `WRITING.md`.
+6. [ ] Local build. Check the page at 1280 and 375 px wide, with and without reduced motion.
+7. [ ] Commit, do not push. The owner reads the pilot locally before publishing.
+8. [ ] After the owner approves the pilot: outlines for the other eight, one approval, then build.
+
+### Acceptance criteria
+- The pilot follows the seven parts in order. Timesheet Management PRO is named once before part 6 (in "This article covers") and the PRO section starts at or after 60% of the body's words.
+- Body is 1,600 to 2,200 words. No em or en dash. No "person" or "people".
+- Every claim about a named vendor or an accounting standard has a link, and the build report lists its source and read date.
+- Every PRO claim appears in the PRO user guide or in the article's previous text.
+- Address, `redirect_from`, `date`, `topic` and the browser title are unchanged. `/articles/` lists the new title and summary.
+- The GIF is at most 3 MB and 15 seconds, has `width`, `height`, `alt` and `loading="lazy"`, and a user with reduced motion set sees the still.
+- FAQPage JSON-LD parses and matches the four visible questions.
+- Nothing else on the site changes.
+
+### Open questions / risks
+- Named competitors: the Tempo guide names none; the owner asked for competitors on 2026-12-07. Part 5 names them by family. Owner may say "no competitors" to keep only the spreadsheet and Jira.
+- A vendor changes its product after the read date and the article goes stale. Mitigation: no competitor prices, one or two sentences per vendor, source links.
+- Accounting wording: the article explains practice and is not advice. It must not say what a company should capitalize.
+- GIF weight on mobile data: 3 MB cap and lazy loading. If a clip cannot fit, shorten the flow; do not lower the cap without asking.
+- The four LITE articles (`free-jira-time-tracking`, `free-clockwork-alternatives`, `log-a-week-of-time-in-jira`, `jira-time-tracking-report-by-user`: confirm the four from their `cta` values) end on PRO from this round. Their titles promise "free"; PRO is free up to 10 users, and each outline must keep that promise true.
+
 ## Round 16: Articles section at /articles/, written in Markdown (owner request, 2026-12-07)
+
+Addendum, 2026-12-08 (owner request, commit 86147d2, published): the author line and every visible date were removed from the article page, the list and the related block. `date` and `author` stay in front matter, JSON-LD and the sitemap. Where this section says the date is "shown", it no longer is.
 
 Status: complete (owner approved on 2026-12-07; published on the owner's word on 2026-12-08, commits 573f04f, c6c3f84, 11c466f, 5328da8; live checks passed)
 Architect: Fable 5.2, 2026-12-07
