@@ -139,9 +139,9 @@ See [how PRO compares with Tempo Timesheets](/timesheet-management/vs-tempo/).
 <figure class="article-figure">
   <picture>
     <source srcset="/assets/articles/approve-timesheets-in-jira/submit-approve.png" media="(prefers-reduced-motion: reduce)">
-    <img src="/assets/articles/approve-timesheets-in-jira/submit-approve.gif" alt="A user opens the Report for their week, clicks Submit Week and confirms. An approver then opens Approvals, finds the submitted week under Pending Approval and approves it." width="1200" height="HEIGHT_TBD" loading="lazy">
+    <img src="/assets/articles/approve-timesheets-in-jira/submit-approve.gif" alt="The Calendar for the week of November 29 with draft time. The user clicks Submit Week, types a note for the approver in the Submit week for approval dialog and confirms. The status line now reads Submitted, awaiting review. The approver opens Approvals, opens the Action menu on a row under Pending Approval and picks Approve from Approve, Reject, Forward and History. The row moves to the Approved list." width="1200" height="428" loading="lazy">
   </picture>
-  <figcaption>A user submits a week from the Report, and an approver approves it in Approvals.</figcaption>
+  <figcaption>A user submits a week from the Calendar, and an approver approves it in Approvals.</figcaption>
 </figure>
 
 ## Common questions
