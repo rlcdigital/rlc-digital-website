@@ -7,8 +7,8 @@ topic: Jira time tracking
 date: 2026-11-29 12:00
 modified: 2026-12-08
 takeaways:
-  - An approval has three steps: submit, approve or reject, and lock. History is the record they leave. Without the lock, the approval does not hold.
-  - Pick approvers who know the work, and name a backup before anyone goes on leave.
+  - "An approval has four parts: submit, approve or reject, lock and a history. Without the lock, the approval does not hold."
+  - Pick approvers who know the work, and decide who covers an approver on leave.
   - Keep the same weekly rhythm so payroll and billing always read approved hours.
 preview_image: /assets/articles/approve-timesheets-in-jira/preview.png
 cta: pro
@@ -64,7 +64,7 @@ Whichever you pick, decide who covers an approver on leave, where a team's time 
 Keep the same schedule every week:
 
 1. Users log time every day.
-2. By Monday noon, users check last week's total and submit it.
+2. By Monday noon, users check last week's total and submit the week.
 3. On Tuesday, approvers approve each week or reject it with a reason, and users fix a rejected week and submit it again the same day.
 4. On Wednesday, the week is locked once every timesheet in it is approved.
 5. Payroll and billing read the locked week on Thursday or Friday.
@@ -79,7 +79,7 @@ Someone exports last week's worklogs, each manager initials the rows, and the fi
 
 ### Jira on its own
 
-Jira alone gives you a review, not an approval:
+Jira has no weekly timesheet, and alone it gives you a review, not an approval:
 
 1. Save a filter for each space or team that finds work items with time logged last week: `space = "ABC" AND worklogDate >= startOfWeek("-1") AND worklogDate < startOfWeek()`. Atlassian documents the `worklogDate` field on its [JQL fields](https://support.atlassian.com/jira-software-cloud/docs/jql-fields/) page and the `startOfWeek()` function on its [JQL functions](https://support.atlassian.com/jira-software-cloud/docs/jql-functions/) page.
 2. [Subscribe the manager to the filter](https://support.atlassian.com/jira-software-cloud/docs/manage-filters/), so Jira emails the results every Monday.
@@ -150,7 +150,7 @@ That depends on the app. With Timesheet Management PRO they are: it writes Jira'
 
 ### What happens if approved time is changed?
 
-A lock stops changes only in the tool that enforces it. Jira itself and its REST API can still change the hours, so the approval should keep a copy of them as approved and send the week back when they differ.
+A lock stops changes only in the tool that enforces it. Jira itself and its REST API can still change the hours, so the approval should keep a copy of them as approved and send the week back when the two differ.
 
 <script type="application/ld+json">
 {
@@ -186,7 +186,7 @@ A lock stops changes only in the tool that enforces it. Jira itself and its REST
       "name": "What happens if approved time is changed?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "A lock stops changes only in the tool that enforces it. Jira itself and its REST API can still change the hours, so the approval should keep a copy of them as approved and send the week back when they differ."
+        "text": "A lock stops changes only in the tool that enforces it. Jira itself and its REST API can still change the hours, so the approval should keep a copy of them as approved and send the week back when the two differ."
       }
     }
   ]
