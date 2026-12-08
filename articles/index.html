@@ -14,7 +14,7 @@ redirect_from: /timesheet-management/guides/
 {%- assign labels = labels | append: article.topic | append: "~~~" -%}
 {%- endunless -%}
 {%- endfor -%}
-{%- assign topics = labels | split: "~~~" | sort -%}
+{%- assign topics = labels | split: "~~~" | sort_natural -%}
 <!DOCTYPE html>
 <html lang="en">
 <head>

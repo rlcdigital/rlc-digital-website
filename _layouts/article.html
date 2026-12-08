@@ -12,8 +12,8 @@ layout: null
 {
   "@context": "https://schema.org",
   "@type": "Article",
-  "headline": {{ page.title | jsonify | replace: "</", "<\/" }},
-  "description": {{ description | jsonify | replace: "</", "<\/" }},
+  "headline": {{ page.title | jsonify | replace: "<", "\u003c" }},
+  "description": {{ description | jsonify | replace: "<", "\u003c" }},
   "datePublished": "{{ page.date | date: '%Y-%m-%d' }}",
   "dateModified": "{{ modified | date: '%Y-%m-%d' }}",
   "author": {
@@ -23,7 +23,7 @@ layout: null
     "url": "https://www.rlc.digital/"
 {%- else %}
     "@type": "Person",
-    "name": {{ page.author | jsonify | replace: "</", "<\/" }}
+    "name": {{ page.author | jsonify | replace: "<", "\u003c" }}
 {%- endif %}
   },
   "publisher": {

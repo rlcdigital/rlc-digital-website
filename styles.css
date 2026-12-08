@@ -907,7 +907,7 @@ h2::after {
   }
 
   .article-entry:first-child h2,
-.article-entry.is-lead h2 {
+  .article-entry.is-lead h2 {
     font-size: 1.5rem;
   }
 }

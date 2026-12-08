@@ -11,7 +11,7 @@
 <meta property="og:site_name" content="RLC Digital">
 <meta property="og:locale" content="en_US">
 {%- if include.image %}
-<meta property="og:image" content="{{ include.image | absolute_url }}">
+<meta property="og:image" content="{{ include.image | absolute_url | escape }}">
 {%- endif %}
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="{{ include.title | escape }}">
