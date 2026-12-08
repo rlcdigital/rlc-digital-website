@@ -14,7 +14,7 @@ Round 12 (2026-11-29, owner request): every sentence ends with a period in the "
 
 ## Round 17: articles rewritten as guides that teach first and show PRO last (owner request, 2026-12-07 and 2026-12-08)
 
-Status: in-progress (pilot built and reviewed on 2026-12-08, commits 24a4f3e, cdd22bd, 038d124, not published; the other eight articles wait for the owner's approval of the pilot)
+Status: in-progress (pilot built and reviewed on 2026-12-08, commits 24a4f3e, cdd22bd, 038d124, 26d7305, not published; the other eight articles wait for the owner's approval of the pilot)
 Architect: Fable 5.2, 2026-12-08
 Owner changes, 2026-12-08: 'This article covers' list removed (duplicated 'On this page'); `preview_image` added; one Hatica sentence cut. Review fixes, same day (038d124): the Tempo sentence now says costs do not move "automatically" and that Tempo's page lists ways to do it; two table cells reworded so they hold under both the current rules and ASU 2025-06.
 
@@ -34,7 +34,7 @@ Order is fixed. Section titles are written per article.
 | 1 | Lead | Two or three short paragraphs. Opens on a scenario a reader has lived, then a plain definition of the practice. No product, no app name. No invented numbers or statistics |
 | 2 | `takeaways` | Three bullets in front matter. About the practice. None names PRO |
 | 3 | Teaching sections | 3 to 4 `h2` sections, product-neutral: the practice, the rules that govern it, the methods compared with a verdict on each. At least one table and one numbered process across them. At least one outside source linked (standard setter, Atlassian documentation) |
-| 4 | "How teams handle this today" | One `h2`. Spreadsheet, Jira on its own, then named apps by family. One or two sentences each: what it does, where it stops. Every claim about a named vendor carries a link to that vendor's own page and was read on the build date. No claim from memory or from the October research notes without a re-read. No price for a competitor unless the article is a price comparison |
+| 4 | "How teams handle this today" | One `h2`. Spreadsheet, Jira on its own, then named apps by family. One or two sentences each: what it does, and where it stops only when the vendor's own page says so (owner, 2026-12-08). A vendor whose only source is an old blog post is left out (Hatica was dropped from the pilot for this). Every claim about a named vendor carries a link to that vendor's own page and was read on the build date. No claim from memory or from the October research notes without a re-read. No price for a competitor unless the article is a price comparison |
 | 5 | PRO section | One `h2` whose title names Timesheet Management PRO. Starts no earlier than 60% of the way through the body. Each paragraph answers a need set up in parts 3 and 4. One animated GIF. Price line. Then the PRO button (`cta: pro`) |
 | 6 | FAQ | `h2` "Common questions", four `h3` questions about the practice, at most one about PRO. Matching FAQPage JSON-LD at the end of the body |
 
