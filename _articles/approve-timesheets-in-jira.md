@@ -26,7 +26,7 @@ A timesheet approval closes that gap. A user submits a finished week, an approve
 
 Jira stores each time entry as a worklog on a work item. Any user with the right permission can add, edit or delete one at any time, even in a week that payroll or billing has already used. Jira has no weekly timesheet, no submit button, no approver and no lock.
 
-It becomes a problem once money depends on the hours:
+This matters once money depends on the hours:
 
 - Payroll, when users are paid by the hour.
 - Client billing, when an invoice lists hours.
@@ -99,7 +99,7 @@ Timesheet apps for Jira add some or all of the missing steps. They differ in wha
 
 - Timesheets by Tempo approves a period at a time. Once it is submitted, the user can no longer log or edit time in the period. A rejected timesheet goes back to Open, and finance or a Tempo administrator closes periods to stop further changes.
 - Clockwork Pro has users submit their time for a period to a reviewer, who approves or asks for an update with an explanation. Clockwork locks the worklogs for the submitter, but only inside Clockwork: the Jira REST API or the Jira mobile app can bypass the lock.
-- ActivityTimeline approves single worklogs rather than a period, and has no separate reject action. Approved worklogs are locked, and a closed reporting period blocks new and changed time. For full control, its documentation says to make it the time tracking provider: it cannot prevent changes to time logged or edited through Jira's own time tracking or another app. A setting, off by default, decides whether such a change updates the approved record.
+- ActivityTimeline approves single worklogs rather than a period, and has no separate reject action. Approved worklogs are locked, and a closed reporting period blocks new and changed time. For full control, its documentation says to make it the time tracking provider, because it cannot prevent changes to time logged or edited through Jira's own time tracking or another app. A setting, off by default, decides whether such a change updates the approved record.
 
 ## Timesheet approvals inside Jira, with Timesheet Management PRO
 
@@ -107,15 +107,15 @@ Timesheet Management PRO is a Jira app that runs all three steps inside Jira: su
 
 An admin picks who approves in Settings: each space's lead (the default), specific users or groups, a chosen approver for each space, or the team lead of the team set on the work item. A team can have several leads, and each can approve. An admin also decides whether approvers may approve their own week.
 
-Users log time on the Calendar and click Submit Week there or on the Report. From then on nobody can change the week until it is recalled or rejected, and once approved it stays read only.
+Users log time on the Calendar and click Submit Week there or on the Report. From then on the week cannot be changed in PRO until it is recalled or rejected, and once approved it stays read only.
 
 The Approvals view gives approvers one row per user, space and week. They approve, reject with a reason the user sees in a banner on their week, or forward the row to another user. History shows every step the week has taken.
 
 An approver who is away can name an alternate who approves alongside them, forever or until a date. Alternates exist only when approvals are routed by space. With team lead approvals, a team with no active lead passes its timesheets up to the parent team's leads, then to the space lead.
 
-An admin can lock a week by hand once none of its time is waiting for approval or rejected. Time nobody submitted does not block the lock. PRO can also lock a week on a chosen day once every timesheet in it is approved. Nobody can change, submit or approve time in a locked week, and only an admin can unlock it.
+An admin can lock a week by hand once none of its time is waiting for approval or rejected. Time nobody submitted does not block the lock. The current week cannot be locked until it ends. PRO can also lock a week on a chosen day once every timesheet in it is approved. In PRO, nobody can change, submit or approve time in a locked week, and only an admin can unlock it.
 
-PRO cannot block a change made directly in Jira, through the REST API or by another app. Instead, approval keeps a snapshot of the worklogs as approved. When such a change reaches an approved week, PRO finds it afterwards and sends the week back to Pending Approval, marked "Needs re-approval".
+Approval keeps a snapshot of the worklogs as approved. PRO cannot block a change made directly in Jira, through the REST API or by another app. When such a change reaches an approved week, PRO finds it afterwards and sends the week back to Pending Approval, marked "Needs re-approval".
 
 ### How PRO differs from the tools above
 
@@ -124,8 +124,8 @@ PRO cannot block a change made directly in Jira, through the REST API or by anot
 | Need | The other tools | Timesheet Management PRO |
 |---|---|---|
 | What gets approved | Tempo and Clockwork Pro: a user's time for a period. ActivityTimeline: single worklogs | A week per user and space, one row in Approvals |
-| Who approves | Tempo: the reviewer the user picks, usually a team lead, or any team member with the Approve Timesheets permission. Clockwork Pro: a selected user or always the team manager, as a Jira admin sets. ActivityTimeline: Administrators, Managers, Power Team Leads and Team Leads | One rule for the site, set by an admin: space lead, named users or groups, an approver per space, or the team lead on the work item |
-| Changes made outside the app | Tempo's approval pages do not cover them. Clockwork Pro and ActivityTimeline say they can get past the lock | PRO cannot block them either. It marks a changed approved week "Needs re-approval" |
+| Who approves | Tempo: the user picks one reviewer, usually a team lead. Any team member with the Approve Timesheets permission can approve. Clockwork Pro: a selected user or always the team manager, as a Jira admin sets. ActivityTimeline: Administrators, Managers, Power Team Leads and Team Leads | One rule for the site, set by an admin: space lead, named users or groups, an approver per space, or the team lead on the work item |
+| Changes made outside the app | Tempo's approval pages do not cover them. Clockwork Pro and ActivityTimeline say such changes can get past the lock | PRO cannot block them either. It marks a changed approved week "Needs re-approval" |
 
 </div>
 
