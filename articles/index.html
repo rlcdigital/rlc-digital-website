@@ -1,0 +1,52 @@
+---
+layout: null
+redirect_from: /timesheet-management/guides/
+---
+{%- assign published = site.articles | where_exp: "a", "a.date <= site.time" -%}
+{%- assign articles = published | sort: "date" | reverse -%}
+{%- assign topics = published | map: "topic" | uniq | sort -%}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+{% include head.html title="Articles | RLC Digital" description="Articles from RLC Digital, the team behind Timesheet Management for Jira Cloud." type="website" %}
+</head>
+<body>
+
+{% include header.html %}
+
+<main>
+  <section class="hero">
+    <div class="container">
+      <h1>Articles</h1>
+      <p class="subhead">Notes and how-to articles from RLC Digital.</p>
+    </div>
+  </section>
+
+  <section class="article-list-section">
+    <div class="container">
+{%- if topics.size > 1 %}
+      <nav class="topic-tabs" aria-label="Topics" hidden>
+        <a href="/articles/" data-topic="">All</a>
+{%- for topic in topics %}
+        <a href="#topic={{ topic | slugify }}" data-topic="{{ topic | slugify }}">{{ topic | escape }}</a>
+{%- endfor %}
+      </nav>
+{%- endif %}
+      <ul class="article-list">
+{%- for article in articles %}
+        <li class="article-entry" data-topic="{{ article.topic | slugify }}">
+          <p class="entry-meta"><span class="entry-topic">{{ article.topic | escape }}</span> · <time datetime="{{ article.date | date: '%Y-%m-%d' }}">{{ article.date | date: "%-d %B %Y" }}</time></p>
+          <h2><a href="{{ article.url }}">{{ article.title | escape }}</a></h2>
+          <p>{{ article.summary | escape }}</p>
+        </li>
+{%- endfor %}
+      </ul>
+    </div>
+  </section>
+</main>
+
+{% include footer.html %}
+
+<script src="/articles.js"></script>
+</body>
+</html>

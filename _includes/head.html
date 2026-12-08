@@ -1,0 +1,22 @@
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{ include.title | escape }}</title>
+<meta name="description" content="{{ include.description | escape }}">
+<link rel="canonical" href="{{ page.url | absolute_url }}">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="{{ include.type }}">
+<meta property="og:title" content="{{ include.title | escape }}">
+<meta property="og:description" content="{{ include.description | escape }}">
+<meta property="og:url" content="{{ page.url | absolute_url }}">
+<meta property="og:site_name" content="RLC Digital">
+<meta property="og:locale" content="en_US">
+{%- if include.image %}
+<meta property="og:image" content="{{ include.image | absolute_url }}">
+{%- endif %}
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="{{ include.title | escape }}">
+<meta name="twitter:description" content="{{ include.description | escape }}">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="stylesheet" href="/styles.css">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YCW1F4Q44K"></script>
+<script src="/analytics.js"></script>

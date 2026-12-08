@@ -1,0 +1,20 @@
+title: RLC Digital
+url: https://www.rlc.digital
+timezone: America/New_York
+future: false
+markdown: kramdown
+plugins:
+  - jekyll-redirect-from
+collections:
+  articles:
+    output: true
+    permalink: /articles/:name/
+defaults:
+  - scope: { path: "", type: articles }
+    values: { layout: article, author: RLC Digital }
+exclude:
+  - "HANDOFF*.md"
+  - WRITING.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor

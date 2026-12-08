@@ -12,6 +12,132 @@ Round 10 (2026-11-29, owner decision): h1 changed from "A simpler, lower-cost al
 Round 11 (2026-11-29, owner request): PRO cell of "Who approves": the no-active-lead roll-up sentence removed from the table (it stays in the "Automatic roll-up" bullet), and "Approvers can forward a week or name an alternate" moved to its own second line.
 Round 12 (2026-11-29, owner request): every sentence ends with a period in the "Where worklogs live", "Security and data" and "Who approves" rows. Short cells stay without one. Replaces the gap idea, which was not built.
 
+## Round 16: Articles section at /articles/, written in Markdown (owner request, 2026-12-07)
+
+Status: ready-for-build (owner approved on 2026-12-07; tasks 8 and 9, the push that publishes, wait for a separate approval)
+Architect: Fable 5.2, 2026-12-07
+
+### Goal
+Replace the Guides section with an Articles section at `/articles/` that the owner can add to by writing one Markdown file, on any topic. The nine guides move to `/articles/<slug>/` and their old addresses forward. Owner: "guides in rlc.digital should be blogs that i can write about different things", "it should not be exactly the same" (as tempo.io/blog), "Change /guides to /articles", then chose the top-level address.
+
+### Approaches considered
+1. `/articles/` at the site root, Markdown posts, guides moved with forwarding pages. Chosen by the owner.
+2. `/timesheet-management/articles/`: a rename only. Rejected, every later post would sit under one product.
+3. Rename Guides to Blog in place, hand-built HTML. Rejected, no way to write a post without editing HTML, the index and the sitemap.
+
+How it gets built is the architect's call: Jekyll, which GitHub Pages already runs on this repo (Pages build type `legacy`, source `main` at `/`, no `.nojekyll`). No build step for the owner. A Node build script with committed output was dropped because a post could not then be published from a text file alone.
+
+### Data contracts
+No Jira calls (static site).
+
+#### Article front matter (`_articles/<slug>.md` or `.html`; the file name is the slug)
+```yaml
+---
+title: How to lock a timesheet period in Jira        # required. h1, <title>, list entry
+summary: Close approved weeks by hand or automatically.   # required. The one line under the title in the list
+description: Jira Cloud lets users change worklogs ...    # optional. meta, og, twitter and JSON-LD description. Defaults to summary
+topic: Jira time tracking                              # required. One topic, free text. Label on the entry, tab on the list
+date: 2026-12-06 09:00                                 # required. Publish date, shown. Newest first. Eastern Time, no offset. An article dated in the future appears at the first push after that date, not on the date itself
+modified: 2026-12-06                                   # optional. JSON-LD dateModified and sitemap lastmod only. Never shown
+author: RLC Digital                                    # optional. Default RLC Digital
+image: /assets/articles/lock-period.png                # optional. Shown under the header, used as og:image
+image_alt: Periods table with one locked week          # required when image is set
+takeaways:                                             # optional. "Key takeaways" box above the body
+  - Jira Cloud has no period lock.
+cta: pro                                               # optional. pro = the PRO button. lite = the LITE and PRO pair. After the body
+redirect_from:                                         # only on the nine moved guides
+  - /timesheet-management/guides/lock-timesheet-period-in-jira/
+---
+```
+There is no topic list to maintain. Tabs come from the distinct `topic` values in the articles.
+
+#### `_config.yml`
+```yaml
+title: RLC Digital
+url: https://www.rlc.digital
+timezone: America/New_York
+future: false
+markdown: kramdown
+plugins:
+  - jekyll-redirect-from
+collections:
+  articles:
+    output: true
+    permalink: /articles/:name/
+defaults:
+  - scope: { path: "", type: articles }
+    values: { layout: article, author: RLC Digital }
+exclude:
+  - "HANDOFF*.md"
+  - WRITING.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+```
+
+#### Pages produced
+- `/articles/`: title `Articles | RLC Digital`, h1 `Articles`, subhead `Notes and how-to articles from RLC Digital.`, meta description `Articles from RLC Digital, the team behind Timesheet Management for Jira Cloud.` One column, newest first. Each entry: topic and date on one small line (`JIRA TIME TRACKING · 6 December 2026`), title as an h2 link, summary. The first entry is larger. Topic tabs (`All` plus one per topic) show only when the articles hold two or more topics; the choice lives in the address as `#topic=<slug>` and with scripts off every entry shows.
+- `/articles/<slug>/`: head tags as the guides have today (title `<title> | RLC Digital`, description, canonical, robots, og, twitter, favicon, stylesheet, the two analytics tags) plus `og:image` when `image` is set. Article JSON-LD built from the front matter, same fields as today, `mainEntityOfPage` at the new address. Structure: `<article class="article container">` holds, in order, the topic label, h1, byline `By <author>. <date>.`, image, Key takeaways box, then `<div class="article-body">` with the body and nothing else, then the `cta` buttons, then `Related articles` (up to three others with the same topic, newest first; the block is absent when there are none). JSON-LD dates stay in the `2026-12-06` form.
+- `On this page`: built by `articles.js` from the h2 headings inside `.article-body` only, placed before the first of them, when there are three or more. A heading with no `id` gets one from its text (lower case, runs of other characters to one hyphen, `-2`, `-3` on repeats). An existing `id` is kept.
+- Date format everywhere a date shows: `6 December 2026`.
+- `/timesheet-management/guides/` and the nine `/timesheet-management/guides/<slug>/` addresses: forwarding pages made by `jekyll-redirect-from`.
+- `sitemap.xml`: becomes a template. The three hand-written entries (home, product page, vs-tempo) stay exactly as they are. `/articles/` and one entry per article are generated, `lastmod` from `modified` or `date`, `changefreq` monthly, priority 0.6 for `/articles/` and 0.7 for an article, as the guides have today. No guides addresses.
+
+### Copy
+No em or en dash. "user", never "person".
+- Header nav on every page: `Guides` becomes `Articles`, linking to `/articles/`.
+- `cta: pro` renders the `lite-cta` block exactly as the lock-period guide has it today (one PRO button). `cta: lite` renders the `lite-cta cta-pair` block exactly as the log-a-week guide has it today (LITE button, then PRO button).
+- Headings: `Key takeaways`, `On this page`, `Related articles`.
+- The nine articles' text does not change in this round.
+
+### Manifest changes
+None (static site on GitHub Pages).
+
+### Module/component breakdown
+- `_config.yml`: new, as above.
+- `_includes/head.html`, `_includes/header.html`, `_includes/footer.html`: the shared head tags, the icon sprite with the header and nav (`aria-current="page"` on Articles), the footer. Copied from the current guide pages.
+- `_layouts/article.html`: one article page.
+- `articles/index.html`: the list page, a whole document with `layout: null` and `redirect_from: /timesheet-management/guides/`.
+- `articles.js`: the `On this page` list and the topic tabs. Loaded by the two article templates only.
+- `_articles/<slug>.html` x9: the nine guides. Front matter, then the old body.
+- `sitemap.xml`: template as above.
+- `styles.css`: list entries, larger first entry, topic label, tabs, takeaways box, `On this page`, related block, article image. The first paragraph directly inside `.article-body` takes the `.article-lead` look. `.guide-section`, `.guide-list` and `.guide-card` rules removed. Existing tokens only, no new colors or fonts.
+- `index.html`, `timesheet-management/index.html`, `timesheet-management/vs-tempo/index.html`: nav link only.
+- `WRITING.md`: how to add an article, with a front matter template to copy. Not published.
+- `Gemfile`: `github-pages` gem for local builds. Not published.
+- `timesheet-management/guides/`: deleted (moved with `git mv`).
+
+### Task list for builder/implementer
+1. [x] Get a local build working: `Gemfile` with the `github-pages` gem, installed under `vendor/bundle`, `bundle exec jekyll build`. The system Ruby is 2.6, so install a current Ruby with Homebrew first. Add `vendor`, `_site` and `.jekyll-cache` to `.gitignore`. If a local build cannot be made to work, stop and report. Do not push an untested build.
+2. [x] Add `_config.yml`, the three includes, the article layout, `articles/index.html`, `articles.js`.
+3. [x] Move each guide to `_articles/<slug>.html`. Front matter: `title` from its h1, `description` from its meta description, `summary` from its card on the current guides index, `topic: Jira time tracking`, `date` and `modified` from its JSON-LD, `redirect_from` its old address. The list is strictly newest first, so the five 6 December articles come before the four 29 November ones. Within one day keep the current guides index order: the article listed first today gets the latest time of that day. The larger first entry is therefore "How to stop time being logged on resolved Jira work items". No `cta`, `takeaways` or `image`.
+4. [x] Body of each moved guide: everything inside `<article class="article container">` except the `<h1>` line and the `<p class="article-meta">` line, byte for byte, with one change: every `/timesheet-management/guides/<slug>/` link becomes `/articles/<slug>/`. A guide's FAQPage JSON-LD object moves to the end of its body as its own `<script type="application/ld+json">`, same content, lifted out of the array it shares with the Article object today. Stop and report if any body contains `{{` or `{%`.
+5. [x] Turn `sitemap.xml` into the template. Change the nav link on the three hand-built pages. Update `styles.css`.
+6. [x] Write `WRITING.md`: where the file goes, the front matter template, how to add an image, that a future date holds an article back, and how to preview locally.
+7. [x] Build locally and check, with Playwright at 375px and 1280px: the list page, two article pages (one with a table, one with the code block), one old guide address forwarding. Compare the text of `.article-body` in each of the nine built articles with the old page's `<article>` text less its h1 and byline: they must match. Check `_site/sitemap.xml` parses as XML, that the three hand-built pages in `_site` differ from the repo files only in the nav link, and that opening `/articles/#topic=<slug>` directly shows that topic. Confirm `_site` holds no `HANDOFF` file. Add a throwaway second-topic article to see the tabs, then remove it.
+8. [ ] Commit as RLC Digital and push `main`. Wait for the Pages build (`gh api repos/rlcdigital/rlc-digital-website/pages/builds/latest`). If the build fails, GitHub keeps serving the old site: revert the commit, push, and report the error.
+9. [ ] On the live site check: `/articles/` and all nine articles return 200, all ten old addresses forward and each forwarding page names the new address as canonical, `/HANDOFF.md` and `/HANDOFF.html` return 404, `/sitemap.xml` lists the new addresses, home, product and vs-tempo pages look unchanged apart from the nav word.
+
+### Acceptance criteria
+- Adding one file `_articles/<slug>.md` with `title`, `summary`, `topic` and `date`, and pushing, publishes `/articles/<slug>/`, adds it to the top of `/articles/` and to `sitemap.xml`, with no other file edited.
+- All nine guides read word for word as before at `/articles/<slug>/`, apart from the date in the byline.
+- Every old guides address forwards to its new address and its forwarding page names the new address as canonical.
+- Topic tabs are absent with one topic and present with two.
+- An article with no image, takeaways or `cta` shows no empty box or gap for them.
+- No horizontal scroll at 375px on the list page or an article.
+- `HANDOFF.md` is no longer served by the site.
+- Marketplace links on an article still get `utm_campaign=<slug>` from `analytics.js`, which is not changed.
+
+### Open questions / risks
+- The byline gains a publish date (`By RLC Digital. 6 December 2026.`). In Round 15 the owner removed "Updated" dates. This is the publish date, not an updated date, and is the architect's call from the list sketch the owner saw; say if it should go.
+- First Jekyll configuration on a live site. Pages keeps the last good build if a build fails, and task 1 requires a local build first.
+- The repo is public, so `HANDOFF.md` stays readable on GitHub. The exclude only stops the website serving it at `www.rlc.digital/HANDOFF.md`, which it does today.
+- A forwarding page sends the visitor on without the query string, so an ad click that lands on an old guides address loses its `gclid` and utm tags. Before the move the architect lists every Google Ads and Reddit Ads final URL and every Marketplace listing link that points at a guides address, and the owner approves changing each to the new address.
+- The article that leads the list changes: today the guides index opens with "How to approve timesheets in Jira Cloud"; newest first puts a 6 December article on top. Architect's call; say if one article should be pinned first.
+- Builder, 2026-12-07: four guides had a `<title>` shorter than their h1. Built as specified (`<h1> | RLC Digital`), so their tab, og and twitter titles change: "Free time tracking for Jira Cloud, up to 10 users", "Jira time tracking report by user", "How to stop time logging on resolved Jira work items", "Tempo Timesheets alternatives for Jira Cloud" now read as their h1s. Owner to confirm before task 8, or add an optional `seo_title` field.
+- Builder, 2026-12-07: Jekyll 3 lists a future-dated article in `site.articles` even though it does not write its page, so the list, related block and sitemap filter on `date <= site.time`. The `github-pages` gem also writes `/assets/css/style.css` (default theme) and `/redirects.json`; nothing links to either.
+- Not in this round: newsletter, search, read time, RSS, an image on list entries, rewriting the nine articles (Round 17, owner request of 2026-12-07: industry and best practice, then competitors, then how PRO does it; the rewrites show the app with animated GIFs, not video or still screenshots; all nine end on PRO, owner: "pro only").
+
 ## Round 15: humanizer pass on the nine guides, "Updated" dates removed (owner request, 2026-12-06)
 
 Status: ready-for-build (owner approved on 2026-12-06; publishing is a separate approval)

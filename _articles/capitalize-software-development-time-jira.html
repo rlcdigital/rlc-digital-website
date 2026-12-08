@@ -1,0 +1,73 @@
+---
+title: How to capitalize software development time from Jira
+summary: "Classify the work, measure the time, price it, and close the month."
+description: "Capitalize software development time from Jira: classify work items, measure the time, apply cost rates and close the month. With Timesheet Management PRO."
+topic: Jira time tracking
+date: 2026-11-29 10:00
+modified: 2026-12-06
+redirect_from:
+  - /timesheet-management/guides/capitalize-software-development-time-jira/
+---
+  <p class="article-lead">To capitalize software development time from Jira you need three things: a field that marks each work item as capitalizable or not, a measure of the time spent on those work items, and a cost rate that turns the time into money. Finance records the capitalizable cost as an asset (CAPEX) and expenses the rest (OPEX). This guide covers each step and shows how Timesheet Management PRO produces the monthly figures inside Jira.</p>
+  <h2>Why finance asks for this</h2>
+  <p>Accounting standards such as ASC 350-40 under US GAAP and IAS 38 under IFRS let a company record some of the cost of building software as an asset. The rest is expensed. Which work qualifies is a decision for your finance team and auditors. Engineering supplies the evidence: what was worked on, for how long, and at what cost.</p>
+  <h2>Step 1: classify the work</h2>
+  <p>Pick one Jira field that says whether a work item is capitalizable, and agree its values with finance. In PRO, an admin picks that field and maps each of its values to capitalizable or not.</p>
+  <h2>Step 2: measure the time</h2>
+  <p>There are two ways to measure, and PRO supports both.</p>
+  <ul>
+    <li>Status time: how long each work item sat in the statuses you count, such as In Progress. Nobody fills in a timesheet.</li>
+    <li>Approved timesheets: only the hours that users logged and an approver signed off.</li>
+  </ul>
+  <p>PRO's audit pack puts the two side by side for each month, so finance can see how far they differ.</p>
+  <h2>Step 3: price the time</h2>
+  <p>Set an hourly cost rate by team role or by user, with a default for everyone else. PRO applies the rate in force on the first day of the month, and can add a burden percent for payroll taxes and benefits.</p>
+  <h2>Step 4: close the month</h2>
+  <p>Finance needs a figure that does not move after it is booked. In PRO, an admin closes a past month and its figures are frozen. A later change in Jira shows as a difference and does not rewrite the month. Reopening a month needs a reason.</p>
+  <h2>Step 5: give finance the evidence</h2>
+  <p>Export the audit pack: one Excel file with the monthly figures, the classification each month used, the cost rates, and a change log of every settings change, close and reopen.</p>
+  <h2>Meetings and other time that cannot be capitalized</h2>
+  <p>Part of the time on a capitalizable work item goes to meetings and planning. PRO has a non-capitalizable share, from 0 to 100 percent, that reports this part as expensed. Set it from a documented time study.</p>
+  <h2>Common questions</h2>
+  <h3>Does Jira have a capitalization report?</h3>
+  <p>No. Jira holds the status history and the worklogs, but it has no report that classifies, prices and freezes them by month.</p>
+  <h3>Do developers have to log time?</h3>
+  <p>Not on the status time basis. It uses the time work items spent in the statuses you count.</p>
+  <h3>What does it cost?</h3>
+  <p>Capitalization is part of Timesheet Management PRO, which is free for sites with up to 10 users. A site with 100 users pays $800 a year at the Atlassian Marketplace list price.</p>
+  <p class="footnote">This guide explains how to gather the figures. It is not accounting advice.</p>
+  <div class="lite-cta">
+    <a href="https://marketplace.atlassian.com/apps/1225575046/timesheet-management-pro" class="btn btn-primary" data-cta="article">Try PRO free on the Atlassian Marketplace</a>
+  </div>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Does Jira have a capitalization report?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Jira holds the status history and the worklogs, but it has no report that classifies, prices and freezes them by month."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do developers have to log time?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not on the status time basis. It uses the time work items spent in the statuses you count."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does it cost?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Capitalization is part of Timesheet Management PRO, which is free for sites with up to 10 users. A site with 100 users pays $800 a year at the Atlassian Marketplace list price."
+      }
+    }
+  ]
+}
+</script>

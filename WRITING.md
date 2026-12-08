@@ -1,0 +1,79 @@
+# Writing an article
+
+Every article is one file in `_articles/`. The file name becomes the address: `_articles/lock-timesheet-period-in-jira.md` is published at `https://www.rlc.digital/articles/lock-timesheet-period-in-jira/`. Use lower case letters, numbers and hyphens in the name.
+
+Push the file to `main` and GitHub Pages publishes it within a few minutes. The new article goes to the top of `/articles/` and into `sitemap.xml`. You don't need to edit any other file.
+
+## Template
+
+Copy this to the top of the file, fill it in, then write the article in Markdown below the closing `---`.
+
+```markdown
+---
+title: How to lock a timesheet period in Jira
+summary: Close approved weeks by hand or automatically.
+description: Jira Cloud lets users change worklogs in any past week. Lock approved weeks with Timesheet Management PRO.
+topic: Jira time tracking
+date: 2026-12-06 09:00
+modified: 2026-12-06
+image: /assets/articles/lock-period.png
+image_alt: Periods table with one locked week
+takeaways:
+  - Jira Cloud has no period lock.
+  - PRO locks a week once its time is approved.
+cta: pro
+---
+
+Your first paragraph is the lead and shows in larger type.
+
+## First heading
+
+Text...
+```
+
+Fields:
+
+- `title`, `summary`, `topic` and `date` are required. Delete any other line you don't need.
+- `title` is the heading, the browser tab title and the link text in the list.
+- `summary` is the line under the title in the list.
+- `description` is for search engines and link previews. If you leave it out, the summary is used.
+- `topic` is free text. Each new topic gets its own tab on `/articles/` once there are two or more topics. Spell a topic the same way every time.
+- `date` is the publish date, in Eastern Time. It shows in the byline and sets the order on the list, newest first.
+- `modified` only goes into search data and the sitemap. It is never shown.
+- `author` defaults to RLC Digital.
+- `cta: pro` adds the PRO button after the article. `cta: lite` adds the LITE and PRO buttons.
+- If a value contains a colon followed by a space, put it in double quotes.
+
+Use `##` for section headings. An article with three or more of them gets an "On this page" list automatically.
+
+Copy rules: no em dash or en dash, and write "user", never "person".
+
+## Images
+
+Put the image in `assets/articles/` and set `image` to its path, starting with `/`. Always set `image_alt` too: say what the image shows. The image appears under the byline and in link previews.
+
+To place an image inside the text instead, use Markdown: `![Periods table with one locked week](/assets/articles/lock-period.png)`.
+
+## Holding an article back
+
+If `date` is in the future, the article is not published. It goes live with the first push after that date and time, not on the date by itself. To publish on a given day, push any change on that day once the time has passed.
+
+## Previewing locally
+
+One-time setup, with Homebrew:
+
+```sh
+brew install ruby@3.3
+export PATH="/opt/homebrew/opt/ruby@3.3/bin:$PATH"
+bundle config set --local path vendor/bundle
+bundle install
+```
+
+Then, from this folder:
+
+```sh
+export PATH="/opt/homebrew/opt/ruby@3.3/bin:$PATH"
+bundle exec jekyll serve
+```
+
+Open http://localhost:4000/articles/. The page rebuilds when you save. Stop the server with Ctrl+C. Add `--future` to preview an article dated in the future.

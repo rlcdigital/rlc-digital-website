@@ -1,0 +1,102 @@
+---
+layout: null
+---
+{%- assign description = page.description | default: page.summary -%}
+{%- assign modified = page.modified | default: page.date -%}
+{%- capture full_title %}{{ page.title }} | RLC Digital{% endcapture -%}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+{% include head.html title=full_title description=description type="article" image=page.image %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": {{ page.title | jsonify }},
+  "description": {{ description | jsonify }},
+  "datePublished": "{{ page.date | date: '%Y-%m-%d' }}",
+  "dateModified": "{{ modified | date: '%Y-%m-%d' }}",
+  "author": {
+{%- if page.author == "RLC Digital" %}
+    "@type": "Organization",
+    "name": "RLC Digital",
+    "url": "https://www.rlc.digital/"
+{%- else %}
+    "@type": "Person",
+    "name": {{ page.author | jsonify }}
+{%- endif %}
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "RLC Digital",
+    "url": "https://www.rlc.digital/"
+  },
+  "mainEntityOfPage": "{{ page.url | absolute_url }}"
+}
+</script>
+</head>
+<body>
+
+{% include header.html %}
+
+<main>
+<article class="article container">
+  <p class="article-topic">{{ page.topic | escape }}</p>
+  <h1>{{ page.title | escape }}</h1>
+  <p class="article-meta">By {{ page.author | escape }}. {{ page.date | date: "%-d %B %Y" }}.</p>
+{%- if page.image %}
+  <img class="article-image" src="{{ page.image }}" alt="{{ page.image_alt | escape }}">
+{%- endif %}
+{%- if page.takeaways %}
+  <aside class="takeaways" aria-labelledby="takeaways-heading">
+    <h2 id="takeaways-heading">Key takeaways</h2>
+    <ul>
+{%- for item in page.takeaways %}
+      <li>{{ item | markdownify | remove: "<p>" | remove: "</p>" | strip }}</li>
+{%- endfor %}
+    </ul>
+  </aside>
+{%- endif %}
+  <div class="article-body">
+{{ content }}
+  </div>
+{%- if page.cta == "pro" %}
+  <div class="lite-cta">
+    <a href="https://marketplace.atlassian.com/apps/1225575046/timesheet-management-pro" class="btn btn-primary" data-cta="article">Try PRO free on the Atlassian Marketplace</a>
+  </div>
+{%- elsif page.cta == "lite" %}
+  <div class="lite-cta cta-pair">
+    <a href="https://marketplace.atlassian.com/apps/2209155450/timesheet-management-lite" class="btn btn-primary" data-cta="article">Get LITE on the Atlassian Marketplace</a>
+    <a href="https://marketplace.atlassian.com/apps/1225575046/timesheet-management-pro" class="btn btn-primary" data-cta="article">Try PRO free on the Atlassian Marketplace</a>
+  </div>
+{%- endif %}
+{%- assign related = site.articles | where_exp: "a", "a.date <= site.time" | where: "topic", page.topic | sort: "date" | reverse %}
+{%- assign shown = 0 %}
+{%- capture related_items %}
+{%- for other in related %}
+{%- if other.url != page.url and shown < 3 %}
+{%- assign shown = shown | plus: 1 %}
+      <li>
+        <p class="entry-meta"><time datetime="{{ other.date | date: '%Y-%m-%d' }}">{{ other.date | date: "%-d %B %Y" }}</time></p>
+        <h3><a href="{{ other.url }}">{{ other.title | escape }}</a></h3>
+        <p>{{ other.summary | escape }}</p>
+      </li>
+{%- endif %}
+{%- endfor %}
+{%- endcapture %}
+{%- if shown > 0 %}
+  <section class="related" aria-labelledby="related-heading">
+    <h2 id="related-heading">Related articles</h2>
+    <ul class="related-list">
+{{- related_items }}
+    </ul>
+  </section>
+{%- endif %}
+</article>
+</main>
+
+{% include footer.html %}
+
+<script src="/articles.js"></script>
+</body>
+</html>

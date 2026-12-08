@@ -1,0 +1,75 @@
+---
+title: How to get a Jira time tracking report by user
+summary: "Time per user per day, with totals and export."
+description: "Jira Cloud has no report of time logged per user. Get part of the way with JQL, or use the weekly Report in Timesheet Management LITE, which is free."
+topic: Jira time tracking
+date: 2026-12-06 10:00
+modified: 2026-12-06
+redirect_from:
+  - /timesheet-management/guides/jira-time-tracking-report-by-user/
+---
+  <p class="article-lead">Jira Cloud has no built-in report that shows how much time each user logged in a week. You can get part of the way with JQL, or add a Marketplace app that reads the worklogs and totals them by user. Timesheet Management LITE is a free app that does this.</p>
+  <h2>What you can do with JQL</h2>
+  <p>This search lists the work items you logged time on this week:</p>
+  <pre><code>worklogAuthor = currentUser() AND worklogDate &gt;= startOfWeek()</code></pre>
+  <p>Replace currentUser() with another user to see their work items. The limit is the Time Spent column. It shows all the time on the work item from every user, not the hours that one user logged that week. To get real figures you would have to add up each worklog by hand.</p>
+  <h2>Get the report in three steps</h2>
+  <ol>
+    <li>Install Timesheet Management LITE from the Atlassian Marketplace. Open the Timesheet tab, then Report.</li>
+    <li>Pick the week. Use the User filter to choose one user or several, and the Space filter to narrow to a space.</li>
+    <li>Read the grid: one row per work item per user, a column per day, a total per row, a total per day and a total for the week.</li>
+  </ol>
+  <h2>Save and share the view</h2>
+  <p>Select Saved views to keep a set of filters under a name. A saved view can be shared with other users or sent as a link. Export CSV and Export Excel download the grid for payroll or a client.</p>
+  <h2>Who can see whose time</h2>
+  <p>The app does not add its own permissions. A user sees time on the work items they can see in Jira, and nothing else.</p>
+  <h2>What PRO adds</h2>
+  <p>Timesheet Management PRO adds a Team filter that can include sub-teams, a filter for draft, submitted and approved time, and a checkbox that shows only users with no time for the week. It also has a read only REST API for loading timesheets into a BI tool.</p>
+  <h2>What it does not do</h2>
+  <p>The Report shows one week at a time, not a custom date range.</p>
+  <h2>What it costs</h2>
+  <p>LITE is free at every site size. PRO is free for sites with up to 10 users.</p>
+  <h2>Common questions</h2>
+  <h3>Does Jira have a time report by user?</h3>
+  <p>No. Jira Cloud totals time per work item, not per user.</p>
+  <h3>Can I see which users logged no time?</h3>
+  <p>In PRO, yes. Select "Only users with no time" on the Report.</p>
+  <h3>Can I export the report?</h3>
+  <p>Yes. Both apps export the grid to CSV and Excel.</p>
+  <div class="lite-cta cta-pair">
+    <a href="https://marketplace.atlassian.com/apps/2209155450/timesheet-management-lite" class="btn btn-primary" data-cta="article">Get LITE on the Atlassian Marketplace</a>
+    <a href="https://marketplace.atlassian.com/apps/1225575046/timesheet-management-pro" class="btn btn-primary" data-cta="article">Try PRO free on the Atlassian Marketplace</a>
+  </div>
+  <p class="about-body">Need someone to sign the hours off? See <a href="/articles/approve-timesheets-in-jira/">how to approve timesheets in Jira Cloud</a>.</p>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Does Jira have a time report by user?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Jira Cloud totals time per work item, not per user."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I see which users logged no time?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In PRO, yes. Select \"Only users with no time\" on the Report."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I export the report?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Both apps export the grid to CSV and Excel."
+      }
+    }
+  ]
+}
+</script>

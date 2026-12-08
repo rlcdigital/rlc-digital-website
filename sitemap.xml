@@ -1,3 +1,6 @@
+---
+layout: null
+---
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
@@ -18,64 +21,24 @@
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
+{%- assign articles = site.articles | where_exp: "a", "a.date <= site.time" | sort: "date" | reverse %}
+{%- assign index_lastmod = "" %}
+{%- for article in articles %}
+{%- assign lastmod = article.modified | default: article.date | date: "%Y-%m-%d" %}
+{%- if lastmod > index_lastmod %}{% assign index_lastmod = lastmod %}{% endif %}
+{%- endfor %}
   <url>
-    <loc>https://www.rlc.digital/timesheet-management/guides/</loc>
-    <lastmod>2026-12-06</lastmod>
+    <loc>https://www.rlc.digital/articles/</loc>
+    <lastmod>{{ index_lastmod }}</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
+{%- for article in articles %}
   <url>
-    <loc>https://www.rlc.digital/timesheet-management/guides/approve-timesheets-in-jira/</loc>
-    <lastmod>2026-12-06</lastmod>
+    <loc>{{ article.url | absolute_url }}</loc>
+    <lastmod>{{ article.modified | default: article.date | date: "%Y-%m-%d" }}</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
-  <url>
-    <loc>https://www.rlc.digital/timesheet-management/guides/tempo-timesheets-alternatives/</loc>
-    <lastmod>2026-12-06</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://www.rlc.digital/timesheet-management/guides/capitalize-software-development-time-jira/</loc>
-    <lastmod>2026-12-06</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://www.rlc.digital/timesheet-management/guides/free-jira-time-tracking/</loc>
-    <lastmod>2026-12-06</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://www.rlc.digital/timesheet-management/guides/stop-time-logging-on-resolved-jira-work-items/</loc>
-    <lastmod>2026-12-06</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://www.rlc.digital/timesheet-management/guides/free-clockwork-alternatives/</loc>
-    <lastmod>2026-12-06</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://www.rlc.digital/timesheet-management/guides/log-a-week-of-time-in-jira/</loc>
-    <lastmod>2026-12-06</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://www.rlc.digital/timesheet-management/guides/jira-time-tracking-report-by-user/</loc>
-    <lastmod>2026-12-06</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://www.rlc.digital/timesheet-management/guides/lock-timesheet-period-in-jira/</loc>
-    <lastmod>2026-12-06</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
+{%- endfor %}
 </urlset>
