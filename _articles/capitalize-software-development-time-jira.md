@@ -36,9 +36,9 @@ The table shows how each kind of work is usually treated. Your policy may differ
 
 | Type of work | Usual treatment | Why |
 |---|---|---|
-| New features | Capitalized | Direct development work, once the start test is met |
+| New features | Capitalized | Direct development work, once capitalization has started |
 | Enhancements that add function | Capitalized | The software can do something it could not do before |
-| Planning and research before the project is approved | Expensed | It comes before funding is committed (ASC 350-40) or in the research phase (IAS 38) |
+| Planning and research before the project is approved | Expensed | It comes before capitalization starts (ASC 350-40) or falls in the research phase (IAS 38) |
 | Bug fixes and maintenance | Expensed | Work that adds no new function counts as maintenance |
 | Training and administration | Expensed | Training, general and administrative, and overhead costs are not capitalized |
 | Meetings on capitalizable work | Depends on the policy | Time spent directly on the project can count. General administration cannot |
@@ -86,7 +86,7 @@ Jira holds the worklogs and the status history. It has no report that classifies
 
 ### Timesheet apps with financial accounts
 
-In Tempo, each worklog is [tagged to a Tempo account](https://help.tempo.io/timesheets/latest/capex-opex-split), and accounts carry a category such as Capitalized or Operational. [Tempo Financial Manager](https://help.tempo.io/financialmanager/latest/tracking-capex-opex-accounts) costs the logged hours with the rates set there and reports CAPEX against OPEX. It counts all logged hours, approved or not, and a work item's cost does not move from OPEX to CAPEX when its Jira status changes.
+In Tempo, each worklog is [tagged to a Tempo account](https://help.tempo.io/timesheets/latest/capex-opex-split), and accounts carry a category such as Capitalized or Operational. [Tempo Financial Manager](https://help.tempo.io/financialmanager/latest/tracking-capex-opex-accounts) costs the logged hours with the rates set there and reports CAPEX against OPEX. It counts all logged hours, approved or not. It does not move a work item's cost from OPEX to CAPEX automatically when its Jira status changes, and Tempo's page lists ways to do that, such as changing the account by hand or with Jira Automation.
 
 ### Engineering analytics platforms
 
