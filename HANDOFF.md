@@ -14,7 +14,7 @@ Round 12 (2026-11-29, owner request): every sentence ends with a period in the "
 
 ## Round 17: articles rewritten as guides that teach first and show PRO last (owner request, 2026-12-07 and 2026-12-08)
 
-Status: draft (pilot outline awaiting owner approval; nothing built)
+Status: ready-for-build (owner approved the pilot outline and the GIF recording on 2026-12-08; publishing is a separate approval)
 Architect: Fable 5.2, 2026-12-08
 
 ### Goal
@@ -48,7 +48,7 @@ Order is fixed. Section titles are written per article.
 
 ### Animated GIF (contract)
 - One per article, in part 6. Recorded from the PRO development build on the demo site with test data only. No real names, no real customer data.
-- File: `/assets/articles/<slug>/<name>.gif`, plus a still of its first frame as `<name>.png`.
+- File: `/assets/articles/<slug>/<name>.gif`, plus a still as `<name>.png` (the frame that shows the result, not the first frame). The clip is cropped to the app's own content: no Jira top bar, no app tab row, no "LITE is also installed" notice.
 - At most 1200 px wide, 15 seconds, 3 MB. Report the size in the build report.
 - Markup, so users who ask for reduced motion get the still:
 ```html
@@ -82,7 +82,7 @@ Outline. The builder writes the text; the points are fixed.
 9. **`h2` Software capitalization inside Jira, with Timesheet Management PRO.** In the order of the needs above: classify by one Jira field mapped by an admin; both bases, side by side in the audit pack; cost rates by team role or user with a burden percent, the rate in force on the first day of the month; non-capitalizable share from a time study; **Close month** freezes the figures, a later change shows as a difference, reopening needs a reason; audit pack export in Excel. GIF. Price line as in today's article (free up to 10 users; $800 a year for 100 users at Marketplace list price), re-read from the listing on the build date.
 10. **Common questions.** Does Jira have a capitalization report? Do developers have to log time? Can bug fixes be capitalized? How often should the classification be reviewed? (Today's "What does it cost?" moves into the price line of part 9.)
 
-GIF for the pilot, `close-month`: Capitalization tab, **Dashboard**, pick last month, click **Close month**, the month appears under **Past reports**, open **Export**. The recording closes one month on the development site's demo data and reopens it afterwards.
+GIF for the pilot, `close-month`, as recorded: **Dashboard** for December 2026, open **Month**, pick November 2026, click **Close month**, type a note in the "Close November 2026" dialog, confirm, the line reads "November figures are final. Closed by Jenny K on December 8, 2026." with a **Closed** label and a **Reopen** button, then **Export** opens with **Export CSV**, **Export Excel** and **Export audit pack**. Alt text and caption must describe exactly this. "Past reports" is not in the clip.
 
 ### Module/component breakdown
 - `_articles/capitalize-software-development-time-jira.md` — the pilot (replaces the `.html` file of the same name).
@@ -91,7 +91,7 @@ GIF for the pilot, `close-month`: Capitalization tab, **Dashboard**, pick last m
 - `WRITING.md` — a short "Shape of a guide article" section and the GIF markup.
 
 ### Task list for builder/implementer
-1. [ ] Architect: record `close-month.gif` and its still on the development site (needs the owner's yes, it changes demo data).
+1. [x] Architect: recorded `close-month.gif` (1200x448, 12.6 s, 306 KB, 7 frames) and `close-month.png` (the closed-month frame) on the development site, 2026-12-08. Both are in `assets/articles/capitalize-software-development-time-jira/`, uncommitted. November 2026 was closed and reopened three times on the demo site to get it (two failed captures); it is open again.
 2. [ ] Re-read every outside fact on the build date: FASB and IFRS pages, the named vendors' own pages, the PRO Marketplace price. Keep a list of claim, source address and date in the build report.
 3. [ ] Write the pilot to the outline and the shape contract. Humanizer pass.
 4. [ ] Convert to Markdown, front matter as above, FAQPage JSON-LD matching the four questions.
