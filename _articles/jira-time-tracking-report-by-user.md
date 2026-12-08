@@ -102,7 +102,7 @@ Timesheet Management PRO is a Jira app whose Timesheet tab has a Report view: on
 
 The Filter pill picks spaces or up to 10 teams, and Include sub-teams adds every team beneath a picked team. A Status filter narrows the grid to Draft, Submitted or Approved time, and a User filter to chosen users. Four pills show the hours that are Approved, Submitted, Draft or Rejected.
 
-With a team or space picked, a user with no time that week on the work items the viewer can see in Jira, and in that space if a space is picked, shows as a No time logged row. Only users with no time keeps just those rows. A user who logged time elsewhere can appear, and PRO says so in a note above the grid. The check covers up to 100 users at a time and is off while a Status filter is set.
+With a team or space picked, a user with no time that week on the work items the viewer can see in Jira, and in that space if a space is picked, shows as a No time logged row. Only users with no time keeps just those rows. A user who logged time elsewhere can appear. Where that applies, PRO says so in a note above the grid. The check covers up to 100 users at a time and is off while a Status filter is set.
 
 Saved views keep a set of filters under a name, and a shared view gets a link to send. Export downloads the week on screen as a CSV or Excel file.
 
