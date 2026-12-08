@@ -83,6 +83,20 @@ Put the GIF and a still of the frame that shows the result (not always the last 
 </figure>
 ```
 
+Set `preview_image` to a 1200x630 image with no cursor and no notices. It is separate from the figure's still.
+
+Wrap a wide Markdown table in a scroll container so it keeps its table semantics and keyboard users can scroll it. Keep the blank lines and `markdown="1"`:
+
+```html
+<div class="table-scroll" tabindex="0" role="region" aria-label="Table: <what it shows>" markdown="1">
+
+| A | B |
+|---|---|
+| ... | ... |
+
+</div>
+```
+
 ## Holding an article back
 
 If `date` is in the future, the article is not published. It goes live with the first push after that date and time, not on the date by itself. To publish on a given day, push any change on that day once the time has passed.

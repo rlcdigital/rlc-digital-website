@@ -653,11 +653,21 @@ h2::after {
   margin: 8px 0 16px;
 }
 
-.article-body table:not(.compare-table) {
-  display: block;
+.article-body .table-scroll {
   max-width: 100%;
   overflow-x: auto;
   margin: 8px 0 16px;
+}
+
+.article-body .table-scroll:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.article-body table:not(.compare-table) {
+  display: table;
+  width: 100%;
   border-collapse: collapse;
   text-align: left;
 }
