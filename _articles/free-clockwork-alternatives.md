@@ -2,13 +2,13 @@
 title: Free Clockwork alternatives for Jira Cloud
 seo_title: Free Clockwork alternatives for Jira Cloud
 summary: Two ways to track time in Jira Cloud that stay free above 10 users, compared with Clockwork Lite and Clockwork Pro.
-description: "Clockwork Lite and Clockwork Pro are free up to 10 users and paid above. Two ways to track time in Jira Cloud that stay free at any size, compared on price and on what each one does."
+description: "Clockwork Lite and Clockwork Pro are free up to 10 users and paid above. Of the Jira Cloud time tracking options compared here, two stay free at any size. We compare them on price and on what each one does."
 topic: Jira time tracking
 date: 2026-12-06 12:00
 modified: 2026-12-08
 takeaways:
   - Clockwork Lite and Clockwork Pro are free for sites with up to 10 users, then list at $0.40 and $1.30 per user per month for 11 to 100 users.
-  - "Two options stay free above 10 users: Jira's built-in time tracking and Timesheet Management LITE."
+  - "Of the options compared here, two stay free above 10 users: Jira's built-in time tracking and Timesheet Management LITE."
   - Neither free option has timesheet approvals or period locks. Above 10 users, those come with a paid app.
 preview_image: /assets/articles/jira-time-tracking-report-by-user/preview.png
 cta: pro
@@ -16,9 +16,9 @@ redirect_from:
   - /timesheet-management/guides/free-clockwork-alternatives/
 ---
 
-*Your Jira site adds its eleventh user, and Clockwork, which cost nothing until now, starts sending a bill.*
+*Your Jira site adds its eleventh user, and the Clockwork bill starts.*
 
-Two ways to track time in Jira Cloud stay free above 10 users: Jira's built-in time tracking and Timesheet Management LITE. Clockwork Lite lists at $0.40 per user per month for 11 to 100 users and Clockwork Pro at $1.30, and both are free for sites with up to 10 users. HeroCoders' documentation dates the change to January 13, 2025, when Clockwork Free became Clockwork Lite, a paid app. We make Timesheet Management LITE and PRO.
+Of the options compared here, two stay free above 10 users: Jira's built-in time tracking and Timesheet Management LITE. Jira's own [Free plan](https://www.atlassian.com/software/jira/pricing) covers up to 10 users, so larger sites pay for Jira, and these two add nothing to that bill. Both Clockwork editions are free up to 10 users and paid above. HeroCoders' documentation dates the change to January 13, 2025, when Clockwork Free became Clockwork Lite, a paid app. We make Timesheet Management LITE and PRO.
 
 ## At a glance
 
@@ -28,23 +28,25 @@ Two ways to track time in Jira Cloud stay free above 10 users: Jira's built-in t
 |---|---|---|---|---|
 | Jira's built-in time tracking | Included in Jira | Included in Jira | Jira worklogs | No |
 | Timesheet Management LITE | Free | Free | Jira worklogs | No |
-| Clockwork Lite | Free | $0.40 | Clockwork, synced with Jira worklogs | No |
-| Clockwork Pro | Free | $1.30 | Clockwork, synced with Jira worklogs | Approvals per user and period, and billing periods that lock past time |
+| Clockwork Lite | Free | $0.40 | Jira worklogs, synced by Clockwork | No |
+| Clockwork Pro | Free | $1.30 | Jira worklogs, synced by Clockwork | Approvals per user and period, and billing periods that lock a chosen timeframe |
 | Timesheet Management PRO | Free | $0.80 | Jira worklogs | Weekly approvals and week locks |
 
 </div>
 
-Prices are Atlassian Marketplace list prices for Jira Cloud, in US dollars with monthly billing. Your Jira plan is billed separately and is not in the table. Prices and feature notes, which come from each vendor's Marketplace listing and documentation, were read on December 8, 2026. Product names are trademarks of their owners. RLC Digital makes Timesheet Management LITE and PRO and is not affiliated with the other vendors.
+Prices are Atlassian Marketplace list prices for Jira Cloud, in US dollars with monthly billing. Prices and feature notes, which come from each vendor's Marketplace listing and documentation, were read on December 8, 2026. Product names are trademarks of their owners. RLC Digital makes Timesheet Management LITE and PRO and is not affiliated with the other vendors.
+
+The Marketplace lists other free time tracking apps, some tied to an outside service, that this article does not cover. Clockify, listed here before, now limits its Free plan to 5 users.
 
 ## Jira's built-in time tracking
 
-Time tracking comes with Jira Cloud once an admin turns it on. Users log time on one work item at a time, from More actions and then Log work, or from the Time tracking field. Jira compares time spent with the estimate.
+Time tracking comes with Jira Cloud and is on by default. Users log time on one work item at a time, from More actions and then Log work, or from the Time tracking field. Jira compares time spent with the estimate.
 
 Jira has no screen that shows a user's week or their hours per day, and a work item's Time spent is its total, not one user's week. Worklog permissions apply to every date at once, so there is no way to approve a week or close a past period.
 
 ## Timesheet Management LITE
 
-LITE is a free Marketplace app at every site size. Once a Jira admin makes it the time tracking provider, each user gets a Calendar of their own week and clicks a day, or drags in a work item from Recent Work Items, to log time. Repeat logs the same time on several days. Fill from status proposes worklogs from the time the user's work items spent in a status and saves nothing until the user creates them. Each work item's Work log LITE tab has a timer.
+LITE is a free Marketplace app at every site size, and its Calendar and Report open from Apps. In the Calendar, each user sees their own week and clicks a day, or drags in a work item from Recent Work Items, to log time. Repeat logs the same time on several days. Fill from status proposes worklogs from the time the user's work items spent in a status and saves nothing until the user creates them. Once a Jira admin makes LITE the time tracking provider, work items get its Log work action and a Work log LITE tab with a timer.
 
 The Report is a weekly grid of users and work items by day, with totals. It filters by space and user, saves views that can be shared by link, and exports to CSV or Excel. Everything is a normal Jira worklog.
 
@@ -52,35 +54,33 @@ LITE has no approvals and no period locks. It does not start or stop a timer by 
 
 ## Clockwork Lite and Clockwork Pro
 
-Clockwork, from HeroCoders, has two Marketplace listings. Both sync with Jira's own worklogs, and a site can switch between them without losing worklog data.
+Clockwork, from HeroCoders, has two Marketplace listings. A site can switch between them without losing worklog data.
 
 Clockwork Lite has automatic timers, which record the time an assignee has a work item in an active status, plus manual timers and manual worklogs. In Lite, the timer mode and working hours are set for the whole site only. Its My Work view has a timesheet and a calendar, without copy and paste, repeat worklogs, calendar integrations or dragging in recent work items. Timesheet filters leave out custom fields, worklog attributes and teams, and export covers worklogs only.
 
-Clockwork Pro adds those calendar features, saved reports, cost and revenue tracking, logging work for other users, and timer modes and working hours per space. Approvals and billing periods are only in Clockwork Pro. A reviewer approves each user's period or asks for an update. A billing period stops users adding, editing or removing worklogs in a past timeframe and needs Clockwork Pro as the time tracking provider. HeroCoders' documentation says both locks hold only inside Clockwork: the Jira REST API and the Jira mobile app can get past them.
+Clockwork Pro adds those calendar features, saved reports, cost and revenue tracking, logging work for other users, timer modes per space, and working hours per space and per user. Approvals and billing periods are only in Clockwork Pro. Once a Jira admin enables approvals, a reviewer approves each user's period or asks for an update. A billing period stops users adding, editing or removing worklogs in a chosen timeframe and needs Clockwork Pro as the time tracking provider. It locks on a date or by hand and can be reopened, and Global Exemptions let chosen users still edit. HeroCoders' documentation says both locks hold only inside Clockwork: the Jira REST API and the Jira mobile app can get past them.
 
 ## When Clockwork is still the right choice
 
 Clockwork's automatic timers log time from workflow status with no action from the user, in Lite as well as Pro. Jira has nothing like it, and LITE's Fill from status proposes time only when the user asks, for the user to confirm.
 
-Both Clockwork editions are free at 10 users or fewer, and above that Clockwork Lite has the lowest list price of the paid apps in the table. Clockwork Pro also lets chosen users log work for their team, which Timesheet Management PRO does not.
+Clockwork Lite has the lowest list price of the paid apps in the table. Clockwork Pro also lets chosen users log work for their team, which Timesheet Management PRO does not.
 
 ## How to choose
 
-If someone has to approve the time or freeze a past period, neither free option will do. Above 10 users, Clockwork Pro lists at $1.30 per user per month and Timesheet Management PRO at $0.80.
+If someone has to approve the time or freeze a past period, neither free option will do.
 
-Should time be recorded without users entering it? Only Clockwork's automatic timers do that. With Jira or LITE, users log their own time.
+Should time be recorded without users entering it? Of the options here, only Clockwork's automatic timers do that. With Jira or LITE, users log their own time.
 
-Jira has no week view, so users who want to see their week in one place need LITE or one of the Clockwork editions.
+Jira has no week view, so users who want to see their week in one place need LITE, PRO or one of the Clockwork editions.
 
-Then price the shortlist at your real user count, because Marketplace apps charge for every Jira user on the site. For 50 users, Clockwork Lite lists at $20 a month, Timesheet Management PRO at $40 and Clockwork Pro at $65. Jira's built-in time tracking and LITE stay at $0.
+Then price the shortlist at your real user count, because Marketplace apps charge for every Jira user on the site. For 50 users, Clockwork Lite lists at $20 a month, Timesheet Management PRO at $40 and Clockwork Pro at $65, and Jira's time tracking and LITE at $0. Each comes on top of your Jira plan.
 
 ## Timesheet Management PRO for teams that need approvals
 
 Timesheet Management PRO has the same Calendar and Report as LITE and writes the same Jira worklogs. Users submit a week, and approvers approve it, reject it with a reason or forward it to another user. An admin chooses who approves: the space lead, named users or groups, an approver per space, or the team lead on the work item. The Report adds a team filter and, once a team or space is picked, lists users with no time logged that week, based on what the viewer can see in Jira.
 
 A week can be locked by hand, or automatically on a chosen day once every timesheet in it is approved. In PRO, nobody can change, submit or approve time in a locked week. PRO cannot block a change made directly in Jira, through the REST API or by another app. When such a change reaches an approved week, PRO sends it back for approval, marked "Needs re-approval". PRO also has a Capitalization report that splits time into CAPEX and OPEX, and Close month to freeze a past month's figures.
-
-PRO is free for sites with up to 10 users and lists at $0.80 per user per month for 11 to 100 users. It is not free above 10 users, so it is not one of the free options above.
 
 See [how PRO compares with Tempo Timesheets](/timesheet-management/vs-tempo/).
 
@@ -100,11 +100,11 @@ For sites with up to 10 users, yes: Clockwork Lite and Clockwork Pro both cost n
 
 ### Which Jira time tracking options stay free above 10 users?
 
-Jira's built-in time tracking, which comes with your Jira plan, and Timesheet Management LITE. Both keep time as Jira worklogs, and neither has approvals or period locks.
+Of the options compared here, two: Jira's built-in time tracking, which comes with your Jira plan, and Timesheet Management LITE. Both keep time as Jira worklogs, and neither has approvals or period locks.
 
 ### Can I get timesheet approvals for free?
 
-Only on a site with up to 10 users, where Clockwork Pro and Timesheet Management PRO are both free. Above that, Clockwork Pro lists at $1.30 per user per month and Timesheet Management PRO at $0.80. Jira's built-in time tracking, Timesheet Management LITE and Clockwork Lite have no approvals.
+Among the apps compared here, only on a site with up to 10 users, where Clockwork Pro and Timesheet Management PRO are both free. Jira's built-in time tracking, Timesheet Management LITE and Clockwork Lite have no approvals.
 
 <script type="application/ld+json">
 {
@@ -124,7 +124,7 @@ Only on a site with up to 10 users, where Clockwork Pro and Timesheet Management
       "name": "Which Jira time tracking options stay free above 10 users?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Jira's built-in time tracking, which comes with your Jira plan, and Timesheet Management LITE. Both keep time as Jira worklogs, and neither has approvals or period locks."
+        "text": "Of the options compared here, two: Jira's built-in time tracking, which comes with your Jira plan, and Timesheet Management LITE. Both keep time as Jira worklogs, and neither has approvals or period locks."
       }
     },
     {
@@ -132,7 +132,7 @@ Only on a site with up to 10 users, where Clockwork Pro and Timesheet Management
       "name": "Can I get timesheet approvals for free?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Only on a site with up to 10 users, where Clockwork Pro and Timesheet Management PRO are both free. Above that, Clockwork Pro lists at $1.30 per user per month and Timesheet Management PRO at $0.80. Jira's built-in time tracking, Timesheet Management LITE and Clockwork Lite have no approvals."
+        "text": "Among the apps compared here, only on a site with up to 10 users, where Clockwork Pro and Timesheet Management PRO are both free. Jira's built-in time tracking, Timesheet Management LITE and Clockwork Lite have no approvals."
       }
     }
   ]
