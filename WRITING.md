@@ -97,6 +97,10 @@ Wrap a wide Markdown table in a scroll container so it keeps its table semantics
 </div>
 ```
 
+## Before you push
+
+Ask Claude to run the `humanizer` skill on the new article, then read the result. It keeps what the article says and makes the wording read naturally. Every article on the site goes through it.
+
 ## Holding an article back
 
 If `date` is in the future, the article is not published. It goes live with the first push after that date and time, not on the date by itself. To publish on a given day, push any change on that day once the time has passed.
