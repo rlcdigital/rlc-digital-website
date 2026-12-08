@@ -76,7 +76,7 @@ Jira Cloud logs time on one work item at a time. Atlassian's page on [logging ti
 2. Open each work item and select More actions, then Log work, or select the Time tracking field. Enter the time, such as `2h 30m`, and select Save.
 3. To check, read your entries in the Work log section of each work item's activity.
 
-An admin has to turn time tracking on, and you need the Browse spaces and Work on work items permissions. The recipe has limits:
+Time tracking is on by default in Jira Cloud, and you need the Browse spaces and Work on work items permissions. The recipe has limits:
 
 - Jira has no screen that shows your week or your hours per day.
 - The search finds work items assigned to you. A review on a teammate's work item, or a meeting, does not show up.
