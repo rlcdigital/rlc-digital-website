@@ -653,6 +653,44 @@ h2::after {
   margin: 8px 0 16px;
 }
 
+.article-body table:not(.compare-table) {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  margin: 8px 0 16px;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.article-body table:not(.compare-table) th,
+.article-body table:not(.compare-table) td {
+  min-width: 120px;
+  padding: 10px 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  vertical-align: top;
+}
+
+.article-body table:not(.compare-table) thead th {
+  border-bottom: 2px solid var(--blue);
+}
+
+.article-figure {
+  margin: 24px 0;
+}
+
+.article-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+}
+
+.article-figure figcaption {
+  margin-top: 8px;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
 .article .about-body {
   max-width: none;
   margin-top: 24px;

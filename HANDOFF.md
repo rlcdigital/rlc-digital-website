@@ -92,12 +92,12 @@ GIF for the pilot, `close-month`, as recorded: **Dashboard** for December 2026, 
 
 ### Task list for builder/implementer
 1. [x] Architect: recorded `close-month.gif` (1200x448, 12.6 s, 306 KB, 7 frames) and `close-month.png` (the closed-month frame) on the development site, 2026-12-08. Both are in `assets/articles/capitalize-software-development-time-jira/`, uncommitted. November 2026 was closed and reopened three times on the demo site to get it (two failed captures); it is open again.
-2. [ ] Re-read every outside fact on the build date: FASB and IFRS pages, the named vendors' own pages, the PRO Marketplace price. Keep a list of claim, source address and date in the build report.
-3. [ ] Write the pilot to the outline and the shape contract. Humanizer pass.
-4. [ ] Convert to Markdown, front matter as above, FAQPage JSON-LD matching the four questions.
-5. [ ] Add the figure and table CSS if missing. Update `WRITING.md`.
-6. [ ] Local build. Check the page at 1280 and 375 px wide, with and without reduced motion.
-7. [ ] Commit, do not push. The owner reads the pilot locally before publishing.
+2. [x] Re-read every outside fact on the build date: FASB and IFRS pages, the named vendors' own pages, the PRO Marketplace price. Keep a list of claim, source address and date in the build report.
+3. [x] Write the pilot to the outline and the shape contract. Humanizer pass.
+4. [x] Convert to Markdown, front matter as above, FAQPage JSON-LD matching the four questions.
+5. [x] Add the figure and table CSS if missing. Update `WRITING.md`.
+6. [x] Local build. Check the page at 1280 and 375 px wide, with and without reduced motion.
+7. [x] Commit, do not push. The owner reads the pilot locally before publishing.
 8. [ ] After the owner approves the pilot: outlines for the other eight, one approval, then build.
 
 ### Acceptance criteria
@@ -116,6 +116,9 @@ GIF for the pilot, `close-month`, as recorded: **Dashboard** for December 2026, 
 - Accounting wording: the article explains practice and is not advice. It must not say what a company should capitalize.
 - GIF weight on mobile data: 3 MB cap and lazy loading. If a clip cannot fit, shorten the flow; do not lower the cap without asking.
 - The four LITE articles (`free-jira-time-tracking`, `free-clockwork-alternatives`, `log-a-week-of-time-in-jira`, `jira-time-tracking-report-by-user`: confirm the four from their `cta` values) end on PRO from this round. Their titles promise "free"; PRO is free up to 10 users, and each outline must keep that promise true.
+- Builder, 2026-12-08: `image` and `image_alt` left out of the pilot's front matter. The layout shows `image` under the h1, so the article opened on a PRO screenshot above the takeaways, against "teach first, PRO last". Link previews fall back to the site default. Showing `image` in previews only needs a layout change; architect's call.
+- Builder, 2026-12-08: FASB pages (fasb.org) refused automated reads (403), so ASC 350-40 and ASU 2025-06 are linked to KPMG's summary, read on the build date. `description` kept from the old article (it names PRO; it is only meta text).
+- Builder, 2026-12-08: the layout's "On this page" list sits right after "This article covers", so the page shows two lists in a row. Markdown tables in the body scroll sideways inside the column at 375 px.
 
 ## Round 16: Articles section at /articles/, written in Markdown (owner request, 2026-12-07)
 

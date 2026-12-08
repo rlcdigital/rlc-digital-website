@@ -57,6 +57,32 @@ Put the image in `assets/articles/` and set `image` to its path, starting with `
 
 To place an image inside the text instead, use Markdown: `![Periods table with one locked week](/assets/articles/lock-period.png)`.
 
+## Shape of a guide article
+
+A guide teaches the practice first and shows PRO last. Keep these seven parts in this order:
+
+1. Lead: two or three short paragraphs. Open on a situation the reader has lived, then define the practice. No product name, no made-up numbers.
+2. `takeaways`: three bullets in front matter, about the practice. At most one names PRO.
+3. "This article covers:" and a list of 4 to 6 items. The last item is the only mention of PRO before part 6.
+4. Three or four `##` sections that teach, with no product: the practice, the rules behind it, the methods compared with a verdict on each. Include at least one table, one numbered list and one link to an outside source such as a standard setter or Atlassian documentation.
+5. `## How teams handle this today`: spreadsheet, Jira on its own, then named apps. One or two sentences each on what it does and where it stops, each linked to the vendor's own page. No competitor prices.
+6. One `##` section whose title names Timesheet Management PRO, starting at least 60% of the way through. One animated GIF, then the price line. Set `cta: pro` for the button.
+7. `## Common questions`: four `###` questions, at most one about PRO, with matching FAQPage JSON-LD at the end of the file.
+
+Aim for 1,600 to 2,200 words.
+
+Put the GIF and a still of its last frame in `assets/articles/<slug>/`. Users who turn on reduced motion see the still:
+
+```html
+<figure class="article-figure">
+  <picture>
+    <source srcset="/assets/articles/<slug>/<name>.png" media="(prefers-reduced-motion: reduce)">
+    <img src="/assets/articles/<slug>/<name>.gif" alt="<what the clip shows, step by step>" width="<w>" height="<h>" loading="lazy">
+  </picture>
+  <figcaption><one line></figcaption>
+</figure>
+```
+
 ## Holding an article back
 
 If `date` is in the future, the article is not published. It goes live with the first push after that date and time, not on the date by itself. To publish on a given day, push any change on that day once the time has passed.
