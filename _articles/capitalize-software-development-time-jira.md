@@ -49,7 +49,9 @@ The table shows how each kind of work is usually treated. Your policy may differ
 
 Sources for the US treatment: the KPMG summary above and Forvis Mazars on [ASU 2025-06 and internal-use software](https://forvismazars.us/forsights/2025/12/fasb-s-improvements-to-accounting-for-internal-use-software).
 
-Even on a work item that clearly qualifies, some of the time goes to stand-ups, planning sessions and other meetings that a policy may treat as expensed. One way to handle this is to set aside a share of capitalizable time as expensed, and to base that share on a documented time study.
+Even on a work item that clearly qualifies, some time goes to stand-ups and other meetings that a policy may treat as expensed. The worked example below shows one way to handle that.
+
+Record the date the project was approved and funded somewhere the team can point to, for example on the epic. Capitalization cannot start before that date. Also agree with finance what happens to work that has no classification yet.
 
 ## Two ways to measure the time
 
@@ -64,15 +66,26 @@ Once the work is classified, finance needs the time spent on it. There are two c
 
 </div>
 
-Jira holds the raw data for both. When a user [logs time on a work item](https://support.atlassian.com/jira-software-cloud/docs/log-time-on-an-issue/), Jira records it in the work log, and each work item keeps a [history](https://support.atlassian.com/jira-software-cloud/docs/what-are-the-different-types-of-activity-on-an-issue/) of its updates, including every move through the workflow.
-
-Approved timesheets are the stronger evidence, because a user said how long they spent and someone checked it. They also cost the most effort, and a week that nobody logged is a gap in the figures. Status time asks nothing of developers and covers every work item, but it is a proxy. A work item can sit in In Progress while its assignee works on something else. It works best when teams keep their boards current.
+Approved timesheets are the stronger evidence, because a user said how long they spent and someone checked it. They also cost the most effort. Status time is a proxy: a work item can sit in In Progress while its assignee works on something else. It works best when teams keep their boards current.
 
 Whichever you choose, write it into the capitalization policy and use it every month. Compare the two bases now and then. If they drift far apart, find out why before the auditors ask.
 
+### From hours to a number
+
+Finance turns the hours into money with an hourly cost rate. A policy can add a burden, a percentage on top of the rate for payroll taxes and benefits. It can also set an expensed share: a documented percentage of capitalizable time that counts as meetings and other expensed time.
+
+Here is an illustration with round numbers:
+
+- 400 hours on capitalizable work in the month, at a cost rate of $60 an hour.
+- A 25% burden makes the loaded rate $75, so the cost is 400 × $75 = $30,000.
+- An expensed share of 10% moves 40 of those hours, or $3,000, to expense.
+- Capitalized: $27,000. Expensed: $3,000.
+
+Each step in that calculation is something an auditor will want to trace.
+
 ## What an auditor asks for
 
-An auditor wants to see that the capitalized figure can be rebuilt from evidence. Expect requests along these lines:
+An auditor wants to rebuild the capitalized figure from evidence. Expect requests like these:
 
 1. One classification rule, applied the same way every month. If the rule changed, when and why.
 2. Time that traces to a work item and a user, so a sample can be checked line by line.
@@ -80,7 +93,7 @@ An auditor wants to see that the capitalized figure can be rebuilt from evidence
 4. Figures that were frozen at close. The number finance booked has to match the report a year later.
 5. A log of who changed what and why: settings, rates, and every reopening of a closed month.
 
-Live Jira data cannot meet the fourth point on its own. It keeps moving after the month ends. Users edit worklogs, work items change status and fields get reclassified. A report rebuilt from it later will drift away from the figure on the books. The fix is to save each month at close and show later changes as a difference, not as a new total.
+Live Jira data cannot meet the fourth point on its own. Users edit worklogs, work items change status and fields get reclassified, so a report rebuilt later drifts away from the figure on the books. The fix is to save each month at close and show later changes as a difference, not as a new total.
 
 ## How teams handle this today
 
@@ -90,7 +103,13 @@ Each month someone exports work items and worklogs, tags the rows by hand, appli
 
 ### Jira on its own
 
-Jira holds the worklogs and the status history. It has no report that classifies that time as capitalizable, prices it and freezes it by month.
+Jira has no capitalization report, but you can get part of the way with what it has:
+
+1. Add a single-select custom field, for example "Capitalization", with the values finance agrees, such as Capitalizable and Expensed. Set it on each epic.
+2. Add an [Automation rule](https://support.atlassian.com/automation/kb/automation-copy-custom-field-values-between-subtasks-and-parents/) that copies the value from the epic to each new child work item.
+3. Save a filter for capitalizable work items with time logged last month, then export it: `Capitalization = Capitalizable AND worklogDate >= startOfMonth("-1") AND worklogDate <= endOfMonth("-1")`.
+
+That is where it stops. The filter [finds work items](https://support.atlassian.com/jira-software-cloud/docs/jql-fields/) that had work logged in the month, not the hours. It does not price the time or freeze the month, and the field shows today's value, not the one the month was booked under.
 
 ### Jira apps with financial accounts
 
@@ -107,15 +126,15 @@ These are separate products that read data from engineering tools.
 
 Timesheet Management PRO is a Jira app with a Capitalization option.
 
-An admin picks one Jira field and maps each of its values to capitalizable or not. Every work item is classified by the same rule, and the audit pack records the classification each month used.
+An admin picks one Jira field and maps each of its values to capitalizable or not. Every work item is classified by the same rule.
 
-For time, PRO supports both bases. Status time measures how long a work item sat in each status you count. By default it counts only the time the work item was assigned, and it never counts weekend days. Approved timesheets counts only the hours approved in Approvals. The audit pack puts the two side by side for each month, so finance can see how far they differ.
+PRO supports both bases. When it uses status time, by default it counts only the time the work item was assigned, and it never counts weekend days. Approved timesheets counts only the hours approved in Approvals. The audit pack puts the two side by side for each month.
 
-To price the time, set an hourly cost rate by team role or by user, with a default for everyone else, and add a burden percent for payroll taxes and benefits. PRO applies the rate in force on the first day of the month.
+Cost rates are set by team role or by user, with a default for everyone else, plus a burden percent. PRO applies the rate in force on the first day of the month.
 
-For meetings and other time that cannot be capitalized, a non-capitalizable share, from 0 to 100 percent, reports that part of the capitalized time as expensed. Set it from a documented time study.
+The expensed share from the example is the non-capitalizable share, from 0 to 100 percent. Set it from a documented time study.
 
-When the month is over, an admin or a Capitalization admin closes a past month, and its figures are frozen. A later change in Jira shows as a difference and does not rewrite the month. Reopening a month needs a reason.
+An admin or a Capitalization admin closes a past month, and its figures are frozen. A later change in Jira shows as a difference. Reopening a month needs a reason.
 
 For finance and the auditors, export the audit pack: one Excel file with the monthly figures, the classification each month used, the cost rates, and a change log of every settings change, close and reopen.
 
@@ -158,9 +177,9 @@ Not if the policy uses status time, which reads how long work items spent in the
 
 Usually not. Under US GAAP, work that adds no new function counts as maintenance and is expensed. Finance and the auditors decide where the line falls for your company.
 
-### How often should the classification be reviewed?
+### What if a work item is only partly capitalizable?
 
-Review it whenever the policy changes or the team takes on a new kind of work, and agree any change with finance before the month it applies to. Record each change and the date it took effect, because an auditor will ask which rule applied to each month.
+Classification is per work item, so each work item gets one treatment. Where the split is large, break the work into separate work items, one for each treatment. For the routine share that goes to meetings and similar time, use a documented percentage agreed with finance.
 
 <script type="application/ld+json">
 {
@@ -193,10 +212,10 @@ Review it whenever the policy changes or the team takes on a new kind of work, a
     },
     {
       "@type": "Question",
-      "name": "How often should the classification be reviewed?",
+      "name": "What if a work item is only partly capitalizable?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Review it whenever the policy changes or the team takes on a new kind of work, and agree any change with finance before the month it applies to. Record each change and the date it took effect, because an auditor will ask which rule applied to each month."
+        "text": "Classification is per work item, so each work item gets one treatment. Where the split is large, break the work into separate work items, one for each treatment. For the routine share that goes to meetings and similar time, use a documented percentage agreed with finance."
       }
     }
   ]
