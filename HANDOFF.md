@@ -147,6 +147,14 @@ Build plan once approved: one article at a time, in the order A, B, E, D, C. Per
 - DX, categorizes R&D work from project management tools: https://getdx.com/software-capitalization/
 - PRO site restriction (one admin JQL clause) is from the PRO code and Settings screen, not from the user guide.
 
+### approve-timesheets-in-jira: sources for competitor claims (read 2026-12-08, not linked in the article)
+- Tempo, approves a period, one reviewer per timesheet, no logging or editing once submitted, rejected goes back to Open, admins or finance close periods: https://help.tempo.io/timesheets/latest/timesheet-approvals
+- Tempo, user picks one reviewer from the drop-down, must be in a team with an approver: https://help.tempo.io/timesheets/latest/submitting-timesheets-for-approval
+- Tempo, approve or reject from email, My Work or Teams (not in the article beyond approve and reject): https://help.tempo.io/timesheets/latest/approving-or-rejecting-timesheets
+- Clockwork Pro, submit a period to a reviewer, picked by the submitter or always the team manager, approve or request an update with an explanation, worklogs locked for the submitter, lock enforced only inside Clockwork (REST API and mobile app bypass it): https://docs.herocoders.com/clockwork/approvals
+- ActivityTimeline, approves single worklogs, no separate Reject action, approved worklogs locked, closed periods block changes, cannot prevent changes made through Jira time tracking or another app: https://help.activitytimeline.com/at/timesheet-approval-and-period-closure
+- ActivityTimeline, approver roles, "Update approved worklogs if changed in Jira" off by default (not in the article): https://help.activitytimeline.com/at/timesheet-approval-settings
+
 ### Module/component breakdown
 - `_articles/capitalize-software-development-time-jira.md` — the pilot (replaces the `.html` file of the same name).
 - `assets/articles/capitalize-software-development-time-jira/close-month.gif` and `.png` — the clip and its still.
