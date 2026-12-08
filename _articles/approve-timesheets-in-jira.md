@@ -7,7 +7,7 @@ topic: Jira time tracking
 date: 2026-11-29 12:00
 modified: 2026-12-08
 takeaways:
-  - An approval has three steps, submit, review and lock. Without the lock, the approval does not hold.
+  - An approval has three steps: submit, approve or reject, and lock. History is the record they leave. Without the lock, the approval does not hold.
   - Pick approvers who know the work, and name a backup before anyone goes on leave.
   - Keep the same weekly rhythm so payroll and billing always read approved hours.
 preview_image: /assets/articles/approve-timesheets-in-jira/preview.png
@@ -47,11 +47,9 @@ In each case someone outside the team relies on the figure later. They need a we
 
 </div>
 
-The lock is the part teams leave out most often. Without it, an approval only says the hours were right on the day someone looked.
+The first three are steps, and history is the record they leave. Without the lock, an approval only says the hours were right on the day someone looked.
 
 ## Who should approve
-
-Three choices are common.
 
 <div class="table-scroll" tabindex="0" role="region" aria-label="Table: who should approve, with a verdict on each" markdown="1">
 
@@ -76,7 +74,7 @@ Approvals work best on a fixed schedule:
 5. On Wednesday, the week is locked once every timesheet in it is approved.
 6. Payroll and billing read the locked week on Thursday or Friday.
 
-An illustration with round numbers: a team of eight users logs 40 hours each, 320 hours in all. By Monday noon seven weeks are submitted. The eighth has no time on Friday, so the approver rejects it on Tuesday with the reason "Friday is empty". The user adds the 8 hours and submits again, and the approver approves it that afternoon. On Wednesday all eight weeks are approved and the week locks at 320 hours, the figure payroll reads on Friday.
+An illustration with round numbers: a team of eight users logs 40 hours each, 320 hours in all. By Monday noon all eight weeks are submitted. One has no time on Friday, so the approver rejects it on Tuesday with the reason "Friday is empty". The user adds the 8 hours and submits again, and the approver approves it that afternoon. On Wednesday all eight weeks are approved and the week locks at 320 hours, the figure payroll reads on Friday.
 
 ## How teams handle this today
 
@@ -88,38 +86,36 @@ Someone exports last week's worklogs, each manager initials the rows, and the fi
 
 Jira's own features give you a review, not an approval:
 
-1. Save a filter for each space or team that finds work items with time logged last week: `space = "ABC" AND worklogDate >= startOfWeek("-1") AND worklogDate < startOfWeek()`. Both are documented in Atlassian's [JQL fields](https://support.atlassian.com/jira-software-cloud/docs/jql-fields/) and [JQL functions](https://support.atlassian.com/jira-software-cloud/docs/jql-functions/) pages.
+1. Save a filter for each space or team that finds work items with time logged last week: `space = "ABC" AND worklogDate >= startOfWeek("-1") AND worklogDate < startOfWeek()`. Atlassian documents the `worklogDate` field on its [JQL fields](https://support.atlassian.com/jira-software-cloud/docs/jql-fields/) page and the `startOfWeek()` function on its [JQL functions](https://support.atlassian.com/jira-software-cloud/docs/jql-functions/) page.
 2. [Subscribe the manager to the filter](https://support.atlassian.com/jira-software-cloud/docs/manage-filters/), so Jira emails the results every Monday.
 3. The manager opens the Work log of each work item and checks the user, date and hours of each entry.
 4. In the space's permission scheme, give Edit all worklogs and Delete all worklogs to managers only, and decide whether users keep Edit own worklogs and Delete own worklogs. Atlassian's page on [time tracking permissions](https://support.atlassian.com/jira-cloud-administration/docs/time-tracking-permissions/) lists all five worklog permissions.
 
-The recipe stops there. Users have no way to submit, so the manager cannot tell a finished week from a half-logged one. There is no reject either: the manager can only comment or edit the worklog. The worklog permissions apply to every date, so you choose between users who can still change last week and users who cannot fix any week at all. The filter returns work items, not hours, and an export shows each work item's total time, not last week's. Subscription emails carry only the first 200 results, and JQL searches only the most recent 1,000 worklogs on a work item. Jira also keeps no record of who reviewed which week.
+The recipe stops there. Users have no way to submit, so the manager cannot tell a finished week from a half-logged one. There is no reject either: the manager can only comment or edit the worklog. The worklog permissions apply to every date. Without Edit own and Delete own worklogs, users cannot fix time in any week, yet Work on work items still lets them log new time dated last week, so even that setting does not freeze a week. The filter returns work items, not hours, and its Time Spent column shows each work item's total time, not last week's. Subscription emails carry only the first 200 results, and JQL searches only the most recent 1,000 worklogs on a work item. Jira also keeps no record of who reviewed which week.
 
 ### Jira apps with approvals
 
-Timesheet apps for Jira add some or all of the missing steps: a way to submit, an approver who reviews the time, and a lock on time under review or approved. They differ in what gets approved, who approves, and what happens to changes made outside the app. Three examples:
+Timesheet apps for Jira add some or all of the missing steps. They differ in what gets approved, who approves, and what happens to changes made outside the app. Three examples:
 
-- Timesheets by Tempo approves a period at a time. The user submits it to one reviewer from their team, and after that they can no longer log or edit time in the period. A rejected timesheet goes back to Open for changes. Admins or finance close periods so no more changes can be made.
-- Clockwork Pro has users submit their time for a period to a reviewer, who is either picked by the submitter or always the team manager. The reviewer approves or asks for an update with an explanation. Clockwork locks the worklogs for the submitter, but only inside Clockwork: the Jira REST API or the Jira mobile app can bypass the lock.
-- ActivityTimeline approves single worklogs rather than a period, and has no separate reject action. Approved worklogs are locked, and a closed reporting period blocks new and changed time. It cannot stop changes made through Jira's own time tracking or another app.
+- Timesheets by Tempo approves a period at a time. Once it is submitted, the user can no longer log or edit time in the period. A rejected timesheet goes back to Open, and finance or a Tempo administrator closes periods to stop further changes.
+- Clockwork Pro has users submit their time for a period to a reviewer, who approves or asks for an update with an explanation. Clockwork locks the worklogs for the submitter, but only inside Clockwork: the Jira REST API or the Jira mobile app can bypass the lock.
+- ActivityTimeline approves single worklogs rather than a period, and has no separate reject action. Approved worklogs are locked, and a closed reporting period blocks new and changed time. For full control, its documentation says to make it the time tracking provider: it cannot prevent changes to time logged or edited through Jira's own time tracking or another app. A setting, off by default, decides whether such a change updates the approved record.
 
 ## Timesheet approvals inside Jira, with Timesheet Management PRO
 
-Timesheet Management PRO is a Jira app that runs all three steps, submit, approve and lock, inside Jira.
+Timesheet Management PRO is a Jira app that runs all three steps inside Jira: submit, approve or reject, and lock. It keeps the history of each week as it goes.
 
-An admin picks who approves in Settings: each space's lead, which is the default, specific users or groups, a chosen approver for each space, or the team lead of the team set on the work item. A team can have several leads, and each of them can approve. An admin also decides whether approvers may approve their own week.
+An admin picks who approves in Settings: each space's lead (the default), specific users or groups, a chosen approver for each space, or the team lead of the team set on the work item. A team can have several leads, and each can approve. An admin also decides whether approvers may approve their own week.
 
-Users log time on the Calendar, then open the Report and click Submit Week. A submitted week is read only until it is approved, recalled or rejected.
+Users log time on the Calendar and click Submit Week there or on the Report. A submitted week cannot be changed until it is recalled or rejected, and an approved week stays read only.
 
 Approvers work in the Approvals view, one row per user, space and week. They approve, reject with a reason that the user sees in a banner on their week, or forward the row to another user. History shows every step the week has taken.
 
-When an approver is away, they can name an alternate who approves alongside them, forever or until a date, when approvals are routed by space. With team lead approvals, a team with no active lead passes its timesheets up to the parent team's leads, then to the space lead.
+An approver who is away can name an alternate who approves alongside them, forever or until a date. Alternates exist only when approvals are routed by space. With team lead approvals, a team with no active lead passes its timesheets up to the parent team's leads, then to the space lead.
 
-An admin can lock a week by hand, or have PRO lock it on a chosen day once every timesheet in it is approved. Nobody can log, edit, delete, submit or approve time in a locked week. Only an admin can unlock it.
+An admin can lock a week by hand once none of its time is waiting for approval or rejected. Time nobody submitted does not block the lock. PRO can also lock a week on a chosen day once every timesheet in it is approved. Nobody can change, submit or approve time in a locked week, and only an admin can unlock it.
 
-Approval keeps a snapshot of the worklogs as they were approved. PRO refuses changes to a submitted or approved week on its own screens. It cannot block a change made directly in Jira, through the REST API or by another app, so it checks for those afterwards and sends the week back to Pending Approval marked "Needs re-approval".
-
-The hours stay Jira's own worklogs, with the user as the author.
+Approval keeps a snapshot of the worklogs as approved. PRO cannot block a change made directly in Jira, through the REST API or by another app. When such a change reaches an approved week, PRO finds it afterwards and sends the week back to Pending Approval, marked "Needs re-approval".
 
 ### How PRO differs from the tools above
 
@@ -127,10 +123,9 @@ The hours stay Jira's own worklogs, with the user as the author.
 
 | Need | The other tools | Timesheet Management PRO |
 |---|---|---|
-| What gets approved | Tempo and Clockwork Pro approve a user's time for a period. ActivityTimeline approves single worklogs | A week per user and space. Each row in Approvals is one user, one space and one week |
-| Who approves | In Tempo the user picks one reviewer from their team. In Clockwork Pro the submitter picks the reviewer, or it is always the team manager | An admin picks one rule for the site: space lead, named users or groups, an approver per space, or the team lead on the work item |
-| Sending a week back | Tempo returns a rejected timesheet to Open. Clockwork Pro asks for an update with an explanation. ActivityTimeline has no separate reject action | Reject sends the week back with a reason the user sees on their week |
-| Changes made outside the app | Clockwork Pro and ActivityTimeline say changes through Jira itself or other tools can get past their lock | PRO cannot block them either. It finds them afterwards and marks the week "Needs re-approval" |
+| What gets approved | Tempo and Clockwork Pro: a user's time for a period. ActivityTimeline: single worklogs | A week per user and space, one row in Approvals |
+| Who approves | Tempo: the reviewer the user picks, usually a team lead, or any team member with the Approve Timesheets permission. Clockwork Pro: a selected user or always the team manager, as a Jira admin sets. ActivityTimeline: Administrators, Managers, Power Team Leads and Team Leads | One rule for the site, set by an admin: space lead, named users or groups, an approver per space, or the team lead on the work item |
+| Changes made outside the app | Tempo's approval pages do not cover them. Clockwork Pro and ActivityTimeline say they can get past the lock | PRO cannot block them either. It marks a changed approved week "Needs re-approval" |
 
 </div>
 
