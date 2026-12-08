@@ -156,6 +156,15 @@ Build plan once approved: one article at a time, in the order A, B, E, D, C. Per
 - ActivityTimeline, approves single worklogs, no separate Reject action, approved worklogs locked, closed periods block changes, full control needs it as the time tracking provider, cannot prevent changes made through Jira time tracking or another app: https://help.activitytimeline.com/at/timesheet-approval-and-period-closure
 - ActivityTimeline, approver roles (Administrator, Manager, Power Team Lead, Team Lead), "Update approved worklogs if changed in Jira" off by default: https://help.activitytimeline.com/at/timesheet-approval-settings
 
+### lock-timesheet-period-in-jira: sources for competitor claims (read 2026-12-08, not linked in the article)
+- Tempo, two ways to close (Scheduler automatic, Period Management manual and monthly only): https://help.tempo.io/kb/latest/scheduler-vs-period-management
+- Tempo Scheduler, weekly, bi-weekly or monthly, closes a set number of calendar days after the end date, does not depend on approval (table row "Locking on a rule"): https://help.tempo.io/timesheets/latest/configuring-the-scheduler-for-email-reminders-and-
+- Tempo Period Management, monthly periods only, Tempo Administrator permission to close and open (table row "Who can unlock"), closed for all: nobody logs or edits, approvers can still approve: https://help.tempo.io/timesheets/latest/closing-and-opening-timesheet-periods-manually
+- Tempo, closing a period stops logging and editing (no word on REST API or Jira time tracking, hence "Tempo's period pages do not cover them"): https://help.tempo.io/timesheets/latest/timesheet-approvals
+- Clockwork Pro, billing periods weekly, bi-weekly, monthly or other, Auto close at a date and time or close by hand, no add, edit or delete, Global Exemptions, needs Clockwork Pro as time tracking provider, REST API and Jira mobile app bypass (rows "Locking on a rule", "Changes made outside the app", "Who can unlock"): https://docs.herocoders.com/clockwork/billing-periods
+- ActivityTimeline, weekly or monthly reporting periods close when the optional grace period ends, no add, edit or delete after, pending worklogs not approved at close, cannot prevent changes through Jira time tracking or another app, time tracking provider for full control; page does not say who unlocks (rows "Locking on a rule", "Changes made outside the app", "Who can unlock"): https://help.activitytimeline.com/at/timesheet-approval-and-period-closure
+- Jira recipe: https://support.atlassian.com/jira-cloud-administration/docs/time-tracking-permissions/ (five worklog permissions, no date scope).
+
 ### Module/component breakdown
 - `_articles/capitalize-software-development-time-jira.md` — the pilot (replaces the `.html` file of the same name).
 - `assets/articles/capitalize-software-development-time-jira/close-month.gif` and `.png` — the clip and its still.
