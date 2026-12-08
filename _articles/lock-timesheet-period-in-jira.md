@@ -7,7 +7,7 @@ topic: Jira time tracking
 date: 2026-12-06 09:00
 modified: 2026-12-08
 takeaways:
-  - Lock a period once payroll, billing or finance has used its hours, so the figures in Jira stay the ones they read.
+  - Lock a period before payroll, billing or finance use its hours, so the figures in Jira stay the ones they read.
   - Time waiting for approval or rejected should hold a period open. Time nobody submitted should not.
   - Keep unlocking rare and limited to a few admins, and record why each period was reopened.
 preview_image: /assets/articles/lock-timesheet-period-in-jira/preview.png
@@ -20,7 +20,7 @@ redirect_from:
 
 *On the 9th someone edited two worklogs in that week. The hours in Jira no longer match the invoice, and nobody can say which number is right.*
 
-A period lock closes a past week or month for changes. Once a period is locked, time in it cannot be added, edited or deleted, so the hours that payroll, billing and finance used stay the hours in Jira.
+A period lock closes a past week or month for changes. Once a period is locked, time in it cannot be added, edited or deleted in the tool that enforces the lock, so the hours that payroll, billing and finance used stay the hours in Jira.
 
 ## Why periods close
 
@@ -58,19 +58,19 @@ Mistakes still turn up in closed periods. Decide who may unlock one, ask for a r
 |---|---|---|
 | By hand | An admin checks each period and locks it | Fine for a small team. It depends on someone remembering every week |
 | On a fixed date | The period locks on a set day, whatever its state | Predictable, but it can freeze hours nobody has reviewed |
-| On a rule | The period locks on a set day once all its submitted time is approved | Predictable and never locks unreviewed time. One late approval holds the period open |
+| On a rule | The period locks on a set day once all its submitted time is approved | Predictable, and never locks time still waiting for review. One late approval holds the period open |
 
 </div>
 
 Two kinds of time should hold a period open: time waiting for approval, and time that was rejected and not yet fixed. Time nobody submitted is different. If it blocks the lock, one user who never submits holds the period open for everyone.
 
-A week lock and a month close also do different jobs. Payroll and billing usually read weeks, so the lock stops time changing week by week. Finance closes a month to freeze the figures it reports, which need not stop anyone logging time.
+A week lock and a month close also do different jobs. Payroll often reads weeks, so the lock stops time changing week by week. Invoices and month-end figures read months, and finance closes a month to freeze the figures it reports, which need not stop anyone logging time.
 
 As an illustration with round numbers, say the rule locks a week on Wednesday once everything in it is approved:
 
 1. Friday: the week ends. Nine users have logged 40 hours each, and the tenth has logged 36.
 2. Monday: all ten submit.
-3. Tuesday: nine weeks are approved. The tenth is rejected with the reason "Wednesday is missing 4 hours".
+3. Tuesday: nine users' weeks are approved. The tenth is rejected with the reason "Wednesday is missing 4 hours".
 4. Wednesday morning: the lock is due, but the rejected week holds it open.
 5. Wednesday afternoon: the user adds 4 hours and submits again, the approver approves, and the week locks at 400 hours.
 6. Thursday: payroll and billing read 400 hours, and any later change needs an unlock.
@@ -85,31 +85,31 @@ The team agrees not to touch past weeks, and someone exports the worklogs to a s
 
 Jira has no periods, so it has no lock. The nearest thing is the worklog permissions in each space's permission scheme:
 
-1. Take Edit own worklogs and Delete own worklogs away from users. Atlassian's page on [time tracking permissions](https://support.atlassian.com/jira-cloud-administration/docs/time-tracking-permissions/) lists all five worklog permissions.
+1. Take Edit own worklogs and Delete own worklogs away from users. Atlassian's page on [time tracking permissions](https://support.atlassian.com/jira-cloud-administration/docs/time-tracking-permissions/) lists the five time tracking permissions.
 2. Give Edit all worklogs and Delete all worklogs to a small admin group.
 3. Ask users to send corrections to that group.
 
-None of the five permissions has a date scope. Users lose the right to fix today's typo along with last month's hours. Work on work items still lets them log new time dated in a past week, and taking it away stops time logging in every week, this one included. There is no way to lock or unlock a single week, because a change to the scheme applies to every date at once. And nothing in Jira records that a week was closed, or when.
+None of the five permissions has a date scope. Users lose the right to fix today's typo along with last month's hours. Work on work items still lets them log new time dated in a past week, and taking it away stops time logging in every week, this one included. There is no way to lock or unlock a single week, because a change to the scheme applies to every date at once. And nothing in Jira marks a week as closed.
 
 ### Jira apps with period closing
 
 Timesheet apps add the missing period: a week or month that closes by hand or on a schedule, after which the app refuses changes to time in it. Three examples:
 
-- Timesheets by Tempo closes periods in two ways. Its Scheduler closes them weekly, every two weeks or monthly, a set number of days after each period ends. Period Management closes monthly periods by hand and needs the Tempo Administrator permission. In a period closed for all, nobody can log time or edit worklogs, though approvers can still approve timesheets.
+- Timesheets by Tempo closes periods in two ways. Its Scheduler closes them weekly, every two weeks or monthly, a set number of days after each period ends. Period Management closes monthly periods by hand and needs the Tempo Administrator permission. In a period closed for all, nobody can log time or edit worklogs, though approvers can still approve or reject timesheets.
 - Clockwork Pro has billing periods, weekly, every two weeks, monthly or another length, that close at a set date and time or by hand. Users cannot add, edit or delete worklogs in a locked period, except users listed under Global Exemptions. Billing periods need Clockwork Pro as the time tracking provider, and the Jira REST API and the Jira mobile app can bypass the lock.
-- ActivityTimeline closes weekly or monthly reporting periods when an optional grace period ends, then blocks new, edited and deleted worklogs in them. Pending worklogs are not approved when a period closes. It cannot prevent changes made through Jira time tracking or another app; for full control, its documentation says to make it the time tracking provider.
+- ActivityTimeline closes weekly or monthly reporting periods when an optional grace period ends, then blocks new, edited and deleted worklogs in them. Pending worklogs are not approved when a period closes. They become Closed Rejected and can no longer be changed. It cannot prevent changes made through Jira time tracking or another app; for full control, its documentation says to make it the time tracking provider.
 
 ## Closing timesheet periods inside Jira, with Timesheet Management PRO
 
 Timesheet Management PRO is a Jira app that locks weeks. In PRO a period is one week, and only Timesheet Management admins can lock or unlock one.
 
-The Periods tab in Settings lists the last 12 weeks. An admin clicks Lock to close a week and Unlock to open it again. The current week is not in the list and cannot be locked until it ends.
+In Settings, then Timesheet Approvals, then Periods, a table lists the last 12 weeks. An admin clicks Lock to close a week and Unlock to open it again. The current week is not in the list and cannot be locked until it ends.
 
-PRO refuses a manual lock while any time in the week is waiting for approval or rejected. Time nobody submitted does not block it.
+PRO refuses a manual lock while any time in the week is waiting for approval or rejected. Time nobody submitted holds neither the manual lock nor the automatic one.
 
-To lock on a rule, an admin chooses "Lock when all approved and on the day of" and picks a weekday. Each week then locks once every timesheet in it is approved and that day has come, whichever is later. The day is evaluated in UTC.
+To lock on a rule, an admin chooses "Lock when all approved and on the day of" and picks a weekday. Each week then locks once all submitted time in it is approved and that day has come, whichever is later. The day is evaluated in UTC.
 
-In PRO, nobody can log, edit, delete, submit, recall, approve, reject or forward time in a locked week, and a user who tries is told the week is locked. PRO cannot block a change made directly in Jira, through the REST API or by another app. It records those changes, and the Periods table shows how many were made after the lock in each week.
+In PRO, nobody can log, edit, delete, submit, recall, approve, reject or forward time in a locked week, and a user who tries is told the week is locked. PRO cannot block a change made directly in Jira, through the REST API or by another app. It records changes that reach approved time, and the Periods table shows how many were made after the lock for each week.
 
 The start date setting, "Don't allow worklogs before the period containing", sets the earliest week PRO accepts. Nothing before it can be logged, edited or submitted in PRO.
 
@@ -121,9 +121,8 @@ Locking a week is separate from closing a month. PRO's Capitalization dashboard 
 
 | Need | The other tools | Timesheet Management PRO |
 |---|---|---|
-| Locking on a rule | Tempo's Scheduler closes a period a set number of days after it ends. Clockwork Pro closes a billing period at a set date and time. ActivityTimeline closes a period when its grace period ends. Their pages do not make the close wait for approvals | Locks a week on a chosen weekday, and only once every timesheet in it is approved |
+| Locking on a rule | Tempo's Scheduler closes a period a set number of days after it ends. Clockwork Pro closes a billing period at a set date and time. ActivityTimeline closes a period when its optional grace period ends. Tempo's Scheduler and ActivityTimeline each close on their date whether or not the time is approved | Locks a week on a chosen weekday, and only once all submitted time in it is approved |
 | Changes made outside the app | Clockwork Pro and ActivityTimeline say such changes can get past the lock. Tempo's period pages do not cover them | PRO cannot block them either. The Periods table shows how many changes reached each week after its lock |
-| Who can unlock | Tempo: reopening in Period Management needs the Tempo Administrator permission. Clockwork Pro: users under Global Exemptions can still change locked periods. ActivityTimeline's page does not cover this | Only Timesheet Management admins |
 
 </div>
 
@@ -141,7 +140,7 @@ See [how PRO compares with Tempo Timesheets](/timesheet-management/vs-tempo/).
 
 ### Can Jira lock a time period without an app?
 
-No. Jira Cloud has worklog permissions, but they apply to every date. Taking them away stops users fixing time in any week, and users can still log new time in a past one.
+No. Jira Cloud has worklog permissions, but they apply to every date. Taking away the edit and delete permissions stops users fixing time in any week, and users can still log new time in a past one.
 
 ### Who should be able to unlock a period?
 
@@ -165,7 +164,7 @@ No. A week lock stops time changing, so payroll and billing can trust it. A mont
       "name": "Can Jira lock a time period without an app?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No. Jira Cloud has worklog permissions, but they apply to every date. Taking them away stops users fixing time in any week, and users can still log new time in a past one."
+        "text": "No. Jira Cloud has worklog permissions, but they apply to every date. Taking away the edit and delete permissions stops users fixing time in any week, and users can still log new time in a past one."
       }
     },
     {
