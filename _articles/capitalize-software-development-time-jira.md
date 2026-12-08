@@ -92,9 +92,9 @@ Each month someone exports work items and worklogs, tags the rows by hand, appli
 
 Jira holds the worklogs and the status history. It has no report that classifies that time as capitalizable, prices it and freezes it by month.
 
-### Timesheet apps with financial accounts
+### Jira apps with financial accounts
 
-In Tempo, each worklog is [tagged to a Tempo account](https://help.tempo.io/timesheets/latest/capex-opex-split), and accounts carry a category such as Capitalized or Operational. [Tempo Financial Manager](https://help.tempo.io/financialmanager/latest/tracking-capex-opex-accounts) costs the logged hours with the rates set there and reports CAPEX against OPEX. It counts all logged hours, approved or not. It does not move a work item's cost from OPEX to CAPEX automatically when its Jira status changes, and Tempo's page lists ways to do that, such as changing the account by hand or with Jira Automation.
+For example, in Tempo each worklog is [tagged to a Tempo account](https://help.tempo.io/timesheets/latest/capex-opex-split), and accounts carry a category such as Capitalized or Operational. [Tempo Financial Manager](https://help.tempo.io/financialmanager/latest/tracking-capex-opex-accounts) costs the logged hours with the rates set there and reports CAPEX against OPEX. It counts all logged hours, approved or not. It does not move a work item's cost from OPEX to CAPEX automatically when its Jira status changes, and Tempo's page lists ways to do that, such as changing the account by hand or with Jira Automation.
 
 ### Engineering analytics platforms
 
