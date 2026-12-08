@@ -94,7 +94,7 @@ Jira holds the worklogs and the status history. It has no report that classifies
 
 ### Jira apps with financial accounts
 
-For example, in Tempo each worklog is [tagged to a Tempo account](https://help.tempo.io/timesheets/latest/capex-opex-split), and accounts carry a category such as Capitalized or Operational. [Tempo Financial Manager](https://help.tempo.io/financialmanager/latest/tracking-capex-opex-accounts) costs the logged hours with the rates set there and reports CAPEX against OPEX. It counts all logged hours, approved or not. It does not move a work item's cost from OPEX to CAPEX automatically when its Jira status changes, and Tempo's page lists ways to do that, such as changing the account by hand or with Jira Automation.
+For example, in Tempo each worklog is [tagged to a Tempo account](https://help.tempo.io/timesheets/latest/capex-opex-split). Tempo accounts carry a category such as Capitalized or Operational, and [Tempo Financial Manager](https://help.tempo.io/financialmanager/latest/tracking-capex-opex-accounts) costs the logged hours with the rates set there and reports CAPEX against OPEX. It counts all logged hours, approved or not. It does not move a work item's cost from OPEX to CAPEX automatically when its Jira status changes, and Tempo's page lists ways to do that, such as changing the account by hand or with Jira Automation.
 
 ### Engineering analytics platforms
 
@@ -123,17 +123,16 @@ For finance and the auditors, export the audit pack: one Excel file with the mon
 
 <div class="table-scroll" tabindex="0" role="region" aria-label="Table: how Timesheet Management PRO differs from the tools above" markdown="1">
 
-| Need | The tools above | Timesheet Management PRO |
+| Need | The other tools | Timesheet Management PRO |
 |---|---|---|
-| Classifying work | In Tempo, each worklog is tagged to a Tempo account when it is logged | One Jira field, mapped by an admin, classifies every work item by the same rule |
-| Counting only approved time | Tempo Financial Manager counts all logged hours, approved or not | The approved timesheets basis counts only approved hours |
-| Teams that do not log time | Tempo Financial Manager costs logged hours | Status time gives figures with no timesheets |
-| A month that stays fixed | A spreadsheet can be edited after it is sent | Close month freezes the figures, and reopening needs a reason |
+| Counting only approved time | Tempo Financial Manager counts all logged hours and does not currently require them to be approved | The approved timesheets basis counts only approved hours |
+| Teams that do not log time | Tempo Financial Manager costs logged hours. Swarmia builds its figures from Git and issue tracker activity | Status time gives figures with no timesheets, inside Jira |
+| A month that stays fixed | A spreadsheet can be edited after it is sent. Swarmia lets you regenerate a month and override its snapshot | Close month freezes the figures. A later change in Jira shows as a difference, and reopening needs a reason |
 | Where it runs | Swarmia and DX are separate platforms that read work data from issue trackers and project management tools | A Jira app, on Jira's own worklogs and status history |
 
 </div>
 
-See the [full comparison with Tempo Timesheets](/timesheet-management/vs-tempo/).
+See [how PRO compares with Tempo Timesheets](/timesheet-management/vs-tempo/).
 
 <figure class="article-figure">
   <picture>
