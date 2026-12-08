@@ -51,7 +51,7 @@ Sources for the US treatment: the KPMG summary above and Forvis Mazars on [ASU 2
 
 Even on a work item that clearly qualifies, some time goes to stand-ups and other meetings that a policy may treat as expensed. The worked example below shows one way to handle that.
 
-Record the date the project was approved and funded somewhere the team can point to, for example on the epic. Capitalization cannot start before that date. Also agree with finance what happens to work that has no classification yet.
+Record the date the project was approved and funded somewhere the team can point to, for example on the epic. Under US GAAP, capitalization does not start before that date. Also agree with finance what happens to work that has no classification yet.
 
 ## Two ways to measure the time
 
@@ -109,7 +109,7 @@ Jira has no capitalization report, but you can get part of the way with what it 
 2. Add an [Automation rule](https://support.atlassian.com/automation/kb/automation-copy-custom-field-values-between-subtasks-and-parents/) that copies the value from the epic to each new child work item.
 3. Save a filter for capitalizable work items with time logged last month, then export it: `Capitalization = Capitalizable AND worklogDate >= startOfMonth("-1") AND worklogDate <= endOfMonth("-1")`.
 
-That is where it stops. The filter [finds work items](https://support.atlassian.com/jira-software-cloud/docs/jql-fields/) that had work logged in the month, not the hours. It does not price the time or freeze the month, and the field shows today's value, not the one the month was booked under.
+That is where it stops. The filter [finds work items](https://support.atlassian.com/jira-software-cloud/docs/jql-fields/) that had work logged in the month, and the export shows each one's total time, not last month's hours. The rule skips sub-tasks and work items that already existed, so set those by hand. Nothing prices the time or freezes the month, and the field shows today's value, not the one the month was booked under.
 
 ### Jira apps with financial accounts
 
@@ -128,7 +128,7 @@ Timesheet Management PRO is a Jira app with a Capitalization option.
 
 An admin picks one Jira field and maps each of its values to capitalizable or not. Every work item is classified by the same rule.
 
-PRO supports both bases. When it uses status time, by default it counts only the time the work item was assigned, and it never counts weekend days. Approved timesheets counts only the hours approved in Approvals. The audit pack puts the two side by side for each month.
+PRO supports both bases. Status time never counts weekend days, and a setting decides whether time with no assignee counts. Approved timesheets counts only the hours approved in Approvals. The audit pack puts the two side by side for each month.
 
 Cost rates are set by team role or by user, with a default for everyone else, plus a burden percent. PRO applies the rate in force on the first day of the month.
 
@@ -179,7 +179,7 @@ Usually not. Under US GAAP, work that adds no new function counts as maintenance
 
 ### What if a work item is only partly capitalizable?
 
-Classification is per work item, so each work item gets one treatment. Where the split is large, break the work into separate work items, one for each treatment. For the routine share that goes to meetings and similar time, use a documented percentage agreed with finance.
+When classification is by a field on the work item, each work item gets one treatment. Where the split is large, break the work into separate work items, one for each treatment. For the routine share that goes to meetings and similar time, use a documented percentage agreed with finance.
 
 <script type="application/ld+json">
 {
@@ -215,7 +215,7 @@ Classification is per work item, so each work item gets one treatment. Where the
       "name": "What if a work item is only partly capitalizable?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Classification is per work item, so each work item gets one treatment. Where the split is large, break the work into separate work items, one for each treatment. For the routine share that goes to meetings and similar time, use a documented percentage agreed with finance."
+        "text": "When classification is by a field on the work item, each work item gets one treatment. Where the split is large, break the work into separate work items, one for each treatment. For the routine share that goes to meetings and similar time, use a documented percentage agreed with finance."
       }
     }
   ]
