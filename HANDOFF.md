@@ -89,7 +89,7 @@ GIF for the pilot, `close-month`, as recorded: **Dashboard** for December 2026, 
 
 Carried over from the pilot as published (cc8d920), in addition to the shape contract above:
 - The scenario paragraphs of the lead are in italics. The definition paragraph is not.
-- Length: aim for 1,700 to 1,900 words of body. The owner asked for the pilot to be shorter after seeing 2,050.
+- Length: aim for 1,550 to 1,650 words of body. The owner asked for the pilot to be shorter after seeing 2,050, and for the approvals article to be shorter after seeing 1,900 (2026-12-08).
 - Part 4 describes each family of tools in general terms, then names two or three apps as examples. Never one app alone.
 - No links to competitor sites, no price line. Source addresses for competitor claims go in this file.
 - Shortening must not drop a condition of a rule, a limit of a recipe or a competitor's capability (review of bbd962f).
