@@ -50,19 +50,32 @@
         if (links[i].getAttribute('data-topic') === topic) links[i].setAttribute('aria-current', 'true');
         else links[i].removeAttribute('aria-current');
       }
+      var lead = null;
       for (i = 0; i < entries.length; i++) {
         entries[i].hidden = topic !== '' && entries[i].getAttribute('data-topic') !== topic;
+        entries[i].classList.remove('is-lead');
+        if (!lead && !entries[i].hidden) lead = entries[i];
       }
+      if (lead) lead.classList.add('is-lead');
     }
 
     function fromHash() {
       var m = /^#topic=(.+)$/.exec(location.hash);
-      show(m ? decodeURIComponent(m[1]) : '');
+      var topic = '';
+      if (m) {
+        try {
+          topic = decodeURIComponent(m[1]);
+        } catch (err) {
+          topic = '';
+        }
+      }
+      show(topic);
     }
 
     tabs.addEventListener('click', function (e) {
       var a = e.target.closest && e.target.closest('a[data-topic]');
       if (!a) return;
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       e.preventDefault();
       var topic = a.getAttribute('data-topic');
       history.replaceState(null, '', topic ? '#topic=' + topic : location.pathname);

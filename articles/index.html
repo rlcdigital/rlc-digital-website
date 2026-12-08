@@ -4,7 +4,17 @@ redirect_from: /timesheet-management/guides/
 ---
 {%- assign published = site.articles | where_exp: "a", "a.date <= site.time" -%}
 {%- assign articles = published | sort: "date" | reverse -%}
-{%- assign topics = published | map: "topic" | uniq | sort -%}
+{%- assign seen = "|" -%}
+{%- assign labels = "" -%}
+{%- for article in articles -%}
+{%- assign key = article.topic | slugify -%}
+{%- capture token %}|{{ key }}|{% endcapture -%}
+{%- unless seen contains token -%}
+{%- assign seen = seen | append: key | append: "|" -%}
+{%- assign labels = labels | append: article.topic | append: "~~~" -%}
+{%- endunless -%}
+{%- endfor -%}
+{%- assign topics = labels | split: "~~~" | sort -%}
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -28,7 +38,7 @@ redirect_from: /timesheet-management/guides/
       <nav class="topic-tabs" aria-label="Topics" hidden>
         <a href="/articles/" data-topic="">All</a>
 {%- for topic in topics %}
-        <a href="#topic={{ topic | slugify }}" data-topic="{{ topic | slugify }}">{{ topic | escape }}</a>
+        <a href="/articles/#topic={{ topic | slugify }}" data-topic="{{ topic | slugify }}">{{ topic | escape }}</a>
 {%- endfor %}
       </nav>
 {%- endif %}

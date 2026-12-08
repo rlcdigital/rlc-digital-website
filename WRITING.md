@@ -44,7 +44,8 @@ Fields:
 - `modified` only goes into search data and the sitemap. It is never shown.
 - `author` defaults to RLC Digital.
 - `cta: pro` adds the PRO button after the article. `cta: lite` adds the LITE and PRO buttons.
-- If a value contains a colon followed by a space, put it in double quotes.
+- Put a value in double quotes if it contains a colon, ` #`, or starts with a quote mark, `[`, `{`, `&`, `*`, `@` or a backtick. Inside double quotes, write a double quote as `\"`.
+- A topic is matched ignoring capitals and punctuation, and the newest article's spelling is the one shown.
 
 Use `##` for section headings. An article with three or more of them gets an "On this page" list automatically.
 
@@ -78,4 +79,4 @@ export PATH="/opt/homebrew/opt/ruby@3.3/bin:$PATH"
 bundle exec jekyll serve
 ```
 
-Open http://localhost:4000/articles/. The page rebuilds when you save. Stop the server with Ctrl+C. Add `--future` to preview an article dated in the future.
+Open http://localhost:4000/articles/. The page rebuilds when you save. Stop the server with Ctrl+C. Add `--future` to preview an article dated in the future. That only builds the article's own page. The list, the related block and the sitemap leave it out until its date.

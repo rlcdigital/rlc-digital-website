@@ -683,7 +683,7 @@ h2::after {
   padding: 14px 24px;
 }
 
-.article-topic {
+.article .article-topic {
   margin: 0 0 8px;
   color: var(--text-muted);
   font-size: 0.8rem;
@@ -875,16 +875,19 @@ h2::after {
   color: var(--text-muted);
 }
 
-.article-entry:first-child {
+.article-entry:first-child,
+.article-entry.is-lead {
   padding-top: 8px;
 }
 
-.article-entry:first-child h2 {
+.article-entry:first-child h2,
+.article-entry.is-lead h2 {
   font-size: 1.9rem;
   line-height: 1.2;
 }
 
-.article-entry:first-child p:last-child {
+.article-entry:first-child p:last-child,
+.article-entry.is-lead p:last-child {
   font-size: 1.1rem;
 }
 
@@ -903,7 +906,8 @@ h2::after {
     margin-top: 36px;
   }
 
-  .article-entry:first-child h2 {
+  .article-entry:first-child h2,
+.article-entry.is-lead h2 {
     font-size: 1.5rem;
   }
 }
