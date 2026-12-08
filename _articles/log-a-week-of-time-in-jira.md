@@ -45,17 +45,17 @@ Those hours feed payroll, invoices, cost reports and [timesheet approvals](/arti
 
 </div>
 
-Status history records when each work item moved between statuses such as To Do, In Progress and Done. A tool can turn the time a user's work items sat in progress into proposed worklogs, which are wrong wherever status and work diverged. They need a review before anything is saved.
+Status history records when each work item moved between statuses such as To Do, In Progress and Done. A tool can turn the time a user's work items sat in progress into proposed worklogs.
 
 ## A weekly routine that keeps time accurate
 
-1. Before the week starts, give recurring work such as meetings a work item, so short tasks have somewhere to go.
-2. Each day, log the day's time, even roughly. A rough entry is easier to fix than a blank.
-3. Enter work that repeats, such as a daily stand-up, once for all its days.
+1. Before the week starts, give recurring work such as meetings its own work item, so that time has somewhere to go.
+2. At the start of the week, enter work that repeats, such as a daily stand-up, once for all its days.
+3. Each day, log the day's time, even roughly. A rough entry is easier to fix than a blank.
 4. When time is proposed for you, check each entry against what you did before you save it.
 5. On the last day, compare each day's total with the hours you worked and fix the gaps.
 
-As an illustration, take one developer's made-up week of five 8-hour days. Status history proposes 24 hours for ABC-101, in progress Monday to Wednesday, and 16 for ABC-102, in progress Thursday and Friday. The 40-hour draft looks complete. She corrects it:
+Take one developer's made-up week of five 8-hour days. Status history, counting an 8-hour working day, proposes 24 hours for ABC-101, in progress Monday to Wednesday, and 16 for ABC-102, in progress Thursday and Friday. The 40-hour draft looks complete. She corrects it:
 
 - On Tuesday morning she spent 3 hours reviewing ABC-103. ABC-101 drops to 21 hours and ABC-103 gets 3.
 - On Friday afternoon, while ABC-102 waited for review, she spent 2 hours in a planning meeting, logged to the team's meetings work item, and 2 on bug ABC-104. ABC-102 drops to 12 hours.
@@ -76,46 +76,44 @@ Jira Cloud logs time on one work item at a time. Atlassian's page on [logging ti
 2. Open each work item and select More actions, then Log work, or select the Time tracking field. Enter the time, such as `2h 30m`, and select Save.
 3. To check, read your entries in the Work log section of each work item's activity.
 
-An admin has to turn time tracking on, and you need the Work on work items permission. The recipe has limits:
+An admin has to turn time tracking on, and you need the Browse spaces and Work on work items permissions. The recipe has limits:
 
-- You log and check one work item at a time. Jira has no screen that shows your week or your hours per day.
+- Jira has no screen that shows your week or your hours per day.
 - The search finds work items assigned to you. A review on a teammate's work item, or a meeting, does not show up.
-- A work item's Time spent is its total, not your week. Searching by `worklogDate`, on the [JQL fields](https://support.atlassian.com/jira-software-cloud/docs/jql-fields/) page, finds work items where anyone logged work on those dates, and JQL searches only the most recent 1,000 worklogs on a work item.
+- A work item's Time spent is its total, not your week. Searching by `worklogDate`, on the [JQL fields](https://support.atlassian.com/jira-software-cloud/docs/jql-fields/) page, finds work items where anyone logged work on those dates. If a work item has more than 1,000 worklogs, JQL searches only the most recent ones.
 
 ### Jira time tracking apps
 
-Time tracking apps for Jira give each user a week view, as a calendar, a grid of work items by day, or both. Most add timers, and some propose entries from other records. Three examples:
+Time tracking apps for Jira give each user a week view, as a calendar, a grid of work items by day, or both. Three examples:
 
-- Timesheets by Tempo shows the week in My Work as a calendar, where a user drags across a day to log time or drags work items in from a side panel. Connected calendars, Jira and code editors feed it activities, which are suggestions, not logged time. The user logs them one at a time or with Log All Activities, which logs completed activities and opens a form for incomplete ones.
-- Clockwork Pro has a timesheet and a calendar in My Work. Its calendar lets users drag and copy worklogs and repeat one daily or weekly, which needs working hours set up in Clockwork's settings. Its automatic timers record the time an assignee has a work item in an active status, and log it without the user taking any action.
-- ActivityTimeline has a My Logged Hours table for entering hours per work item and day, and a timer whose time the user converts into a worklog. If an admin enables it, its Administrators, Managers and Team Leads can log time for other users.
+- Timesheets by Tempo shows the week in My Work as a calendar, where a user drags across a day to log time or drags work items in from a side panel. Connected calendars, Jira and code editors feed it activities: suggestions, not logged time. A user logs one activity, one day's activities (Log Activities) or the whole period (Log All Activities).
+- Clockwork Pro has a timesheet and a calendar in My Work. Its calendar lets users drag and copy worklogs and repeat one daily or weekly, which needs working hours set up in Clockwork's settings. Clockwork's automatic timers, when enabled, log the time an assignee has a work item in a status an admin has set as active, with no action from the user.
+- ActivityTimeline has a My Logged Hours table for entering hours per work item and day, and a timer whose time the user converts into a worklog.
 
 ## Weekly time logging in Jira, with Timesheet Management PRO
 
-Timesheet Management PRO is a Jira app whose Timesheet tab opens on the Calendar: the user's own week as a grid of days, where each block is one worklog. A user clicks a day or drags across the hours worked, picks the work item and saves. Each day shows its total.
+Timesheet Management PRO is a Jira app whose Timesheet tab opens on the Calendar: the user's own week as a grid of days, where each block is one worklog. A user clicks a day or drags across the hours worked, picks the work item and saves.
 
-Beside the Calendar, Recent Work Items lists work items to drag onto a day, so the user need not search for them.
+Recent Work Items lists work items the user has already logged time on, to drag onto the Calendar. Others are found by searching in the worklog form.
 
-For work that repeats, the user ticks Repeat when adding time and picks every day, weekdays only or custom days. One entry becomes up to 20 worklogs.
+For work that repeats, the user ticks Repeat when adding time and picks every day, weekdays only or custom days, so one entry becomes up to 20 worklogs.
 
-Fill from status, at the top of Recent Work Items, proposes worklogs from the time the user's work items spent in an In Progress status this week while assigned to them. Filters can bring in other statuses. The user ticks the rows to keep and creates them, and nothing is logged before that. It is off in a locked week.
+Fill from status, at the top of Recent Work Items, proposes worklogs from the time the user's work items spent In Progress this week while assigned to them. Filters can bring in other statuses. Time is cut to a working day, 9:00 AM to 5:00 PM by default, skipping weekend days. Every row starts ticked, except where the work item already has a worklog that day: that row is marked "Already logged" and starts unticked. The user clears the rows they do not want and creates the rest. It is off in a locked week.
 
-On the Calendar, a user drags a block to move it, drags its edge to resize it, or clicks it to change or delete it. A submitted week cannot be changed in PRO until it is recalled or rejected, and an approved week stays read only.
+On the Calendar, a user drags a block to move it, drags its edge to resize it, or clicks it to change or delete it. A submitted week cannot be changed in PRO until it is recalled or rejected, and an approved week cannot be changed unless the approver rejects it.
 
-When a Jira admin makes PRO the site's time tracking provider, each work item gets a Work log PRO tab with Start timer. Stop logs the time that passed, and a running timer shows on the Calendar.
+When a Jira admin makes PRO the site's time tracking provider, each work item gets a Work log PRO tab with Start timer. Stop logs the time that passed.
 
-To check the week, pills above the Calendar show how much of it is Approved, Submitted, Draft or Rejected, and the Report shows it as a grid with a row per work item, a column per day and totals.
-
-Every entry is a Jira worklog under the user's own account, so Jira reports and JQL still see it. PRO cannot log time for another user.
+Pills above the Calendar show how much of the week is Approved, Submitted, Draft or Rejected. In the Report the user picks spaces or teams and searches to get a grid with one row for each user and work item, a column per day and totals.
 
 ### How PRO differs from the tools above
 
 <div class="table-scroll" tabindex="0" role="region" aria-label="Table: how Timesheet Management PRO differs from the tools above" markdown="1">
 
-| Need | The other tools | Timesheet Management PRO |
+| Need | Tempo, Clockwork and ActivityTimeline | Timesheet Management PRO |
 |---|---|---|
-| Where proposed time comes from | Tempo: activities from connected calendars, Jira and code editors. Clockwork Pro: automatic timers that run while an assigned work item is in an active status | Status history of the user's work items for the week |
-| What happens before time is saved | Tempo: the user logs each activity, or uses Log All Activities, which logs completed ones and opens a form for the rest. Clockwork Pro: automatic timers log the work without the user taking any action | Each proposed worklog is a row the user ticks or clears. Nothing is logged until the user creates the rows |
+| Records time entries are built from | Tempo: suggested activities from connected calendars, Jira and code editors. Clockwork Pro: Google and Outlook calendar events, which open a pre-filled worklog. Clockwork's automatic timers, when enabled, log status time. ActivityTimeline: Bookings or external calendar events, if an admin chooses to treat them as worklogs | Status history of the user's work items for the week shown on the Calendar |
+| What happens before time is saved | Tempo: the user logs one activity, one day's activities (Log Activities) or the whole period (Log All Activities: completed ones are logged, the rest open in a form). Clockwork: automatic timers, when enabled, run while the work item has an assignee and is in a status an admin has set as active, and log the time with no user action | Rows start ticked unless already logged that day. The user clears the rows they do not want and creates the rest |
 
 </div>
 
@@ -124,20 +122,20 @@ See [how PRO compares with Tempo Timesheets](/timesheet-management/vs-tempo/).
 <figure class="article-figure">
   <picture>
     <source srcset="/assets/articles/log-a-week-of-time-in-jira/log-week.png" media="(prefers-reduced-motion: reduce)">
-    <img src="/assets/articles/log-a-week-of-time-in-jira/log-week.gif" alt="ALT_TBD" width="WIDTH_TBD" height="HEIGHT_TBD" loading="lazy">
+    <img src="/assets/articles/log-a-week-of-time-in-jira/log-week.gif" alt="The Log time from status history dialog in Timesheet Management PRO. It proposes 78 worklogs for the week, one row per work item per day. The user clears them all, ticks two rows, and the button at the bottom reads Create 2 worklogs." width="900" height="660" loading="lazy">
   </picture>
-  <figcaption>CAPTION_TBD</figcaption>
+  <figcaption>Fill from status proposes the week, and nothing is logged until the user creates the rows.</figcaption>
 </figure>
 
 ## Common questions
 
 ### Does Jira have a weekly timesheet without an app?
 
-No. Jira Cloud logs time on one work item at a time. A search can list the work items, but you open each one to log or check its time.
+No. Jira Cloud logs time on one work item at a time, so you open each one to log or check its time.
 
 ### Are the hours still normal Jira worklogs?
 
-That depends on the app. With Timesheet Management PRO they are: it writes Jira's own worklogs under the user's own account, so Jira reports and JQL still see them.
+With Timesheet Management PRO, yes: it writes Jira's own worklogs under the user's own account, so Jira reports and JQL still see them.
 
 ### Can I log time for another user?
 
@@ -145,7 +143,7 @@ Some apps allow it: ActivityTimeline lets its Administrators, Managers and Team 
 
 ### How do I check my total for the week?
 
-Compare each day's total with the hours you worked. In Jira alone you add up your entries in each work item's Work log, since Time spent is the work item's total, not your week. In PRO, the Calendar shows each day's total and the Report shows the week with totals.
+In Jira alone you add up your entries in each work item's Work log. In PRO, the Calendar shows each day's total and the Report the week's totals.
 
 <script type="application/ld+json">
 {
@@ -157,7 +155,7 @@ Compare each day's total with the hours you worked. In Jira alone you add up you
       "name": "Does Jira have a weekly timesheet without an app?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No. Jira Cloud logs time on one work item at a time. A search can list the work items, but you open each one to log or check its time."
+        "text": "No. Jira Cloud logs time on one work item at a time, so you open each one to log or check its time."
       }
     },
     {
@@ -165,7 +163,7 @@ Compare each day's total with the hours you worked. In Jira alone you add up you
       "name": "Are the hours still normal Jira worklogs?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "That depends on the app. With Timesheet Management PRO they are: it writes Jira’s own worklogs under the user’s own account, so Jira reports and JQL still see them."
+        "text": "With Timesheet Management PRO, yes: it writes Jira’s own worklogs under the user’s own account, so Jira reports and JQL still see them."
       }
     },
     {
@@ -181,7 +179,7 @@ Compare each day's total with the hours you worked. In Jira alone you add up you
       "name": "How do I check my total for the week?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Compare each day’s total with the hours you worked. In Jira alone you add up your entries in each work item’s Work log, since Time spent is the work item’s total, not your week. In PRO, the Calendar shows each day’s total and the Report shows the week with totals."
+        "text": "In Jira alone you add up your entries in each work item’s Work log. In PRO, the Calendar shows each day’s total and the Report the week’s totals."
       }
     }
   ]
