@@ -1,15 +1,15 @@
 ---
 title: Free time tracking for Jira Cloud teams of up to 10 users
 seo_title: Free time tracking for Jira Cloud, up to 10 users
-summary: Three ways a Jira Cloud site with up to 10 users can track time without paying, and what other apps charge at that size.
-description: "A Jira Cloud site with up to 10 users can track time for free with Jira's built-in tracking, Timesheet Management LITE or Timesheet Management PRO. We compare them, list what other apps charge at this size and say what changes at 11 users."
+summary: What a Jira Cloud site with up to 10 users can use to track time without paying, which apps are free at that size and which charge.
+description: "A Jira Cloud site with up to 10 users can track time without paying in Jira itself, Timesheet Management LITE, Timesheet Management PRO and four other Marketplace apps. We compare Jira's tracking, LITE and PRO, list the other apps with their prices and say what changes at 11 users."
 topic: Jira time tracking
 date: 2026-11-29 09:00
 modified: 2026-12-08
 takeaways:
-  - "Of the options compared here, three cost nothing on a site with up to 10 users: Jira's built-in time tracking, Timesheet Management LITE and Timesheet Management PRO."
+  - "Most options here are free on a site with up to 10 users: Jira's built-in time tracking, Timesheet Management LITE, Timesheet Management PRO and four of the six other apps named."
   - Jira's tracking and LITE have no approvals or period locks. PRO adds weekly approvals and week locks, and from 11 users it is paid for every user on the site.
-  - Four of the six other apps named here are also free at this size. Timesheets by Tempo and ActivityTimeline charge $10 a month.
+  - Clockwork Lite, Clockwork Pro, TeamBoard TimePlanner and WorklogPRO are also free at this size. Timesheets by Tempo and ActivityTimeline's Standard edition charge $10 a month.
 preview_image: /assets/articles/log-a-week-of-time-in-jira/preview.png
 cta: pro
 redirect_from:
@@ -18,7 +18,7 @@ redirect_from:
 
 *A team of eight runs Jira Cloud on the Free plan and wants to track its hours without starting a new bill.*
 
-Of the options compared here, three cost a site with up to 10 users nothing: Jira's built-in time tracking, Timesheet Management LITE, and Timesheet Management PRO, which is paid only above 10 users. Jira's own [Free plan](https://www.atlassian.com/software/jira/pricing) covers up to 10 users, so a site this size pays nothing for Jira either. We make Timesheet Management LITE and PRO.
+Most options in this article cost a site with up to 10 users nothing. Jira's built-in time tracking, Timesheet Management LITE and Timesheet Management PRO are free at this size, and so are Clockwork Lite, Clockwork Pro, TeamBoard TimePlanner and WorklogPRO. This article looks closely at three: Jira's own tracking and the two apps we make, LITE and PRO, and lists the rest with their prices. PRO is paid only above 10 users. Jira's own [Free plan](https://www.atlassian.com/software/jira/pricing) covers up to 10 users, so on the Free plan a site this size pays nothing for Jira either.
 
 ## At a glance
 
@@ -50,24 +50,26 @@ The Report is a weekly grid of users and work items by day, with totals. It filt
 
 LITE has no approvals and no period locks. It does not start or stop a timer by itself when a status changes, and its Report shows one week at a time with no team filter.
 
-## What other apps charge at this size
+## Other apps at this size
+
+Four of these six apps are free for sites with up to 10 users.
 
 <div class="table-scroll" tabindex="0" role="region" aria-label="Table: what other Jira time tracking apps charge" markdown="1">
 
-| App | Up to 10 users | Per user per month, 11 to 100 users | Timesheet approvals |
+| App | Up to 10 users | Per user per month, 11 to 100 users | What gets approved |
 |---|---|---|---|
-| Clockwork Lite | Free | $0.40 | No |
+| Clockwork Lite | Free | $0.40 | No approvals |
 | Clockwork Pro | Free | $1.30 | A user's time for a period |
 | TeamBoard TimePlanner | Free | $1.75 | A daily or weekly timesheet |
 | WorklogPRO | Free | $2.00 | A user's time in one project for a period |
 | ActivityTimeline (Standard edition) | $10 a month | $2.50 | Single worklogs |
-| Timesheets by Tempo | $10 a month | $5.99 | A user's timesheet for a period |
+| Timesheets by Tempo | $10 a month | $5.99 | A user's timesheet for a period, and project time with Tempo Financial Manager |
 
 </div>
 
-Four of these six are free at this size too, and Clockwork Lite is the only one of the six without approvals. In Clockwork Pro, WorklogPRO and ActivityTimeline, an admin turns approvals on first. Each app with approvals can stop edits inside the app once time is submitted or approved, and Tempo, Clockwork Pro and ActivityTimeline document period locks as well.
+Clockwork Lite is the only one of the six without approvals. In Clockwork Pro, WorklogPRO and ActivityTimeline, an admin turns approvals on first. Each app with approvals can stop edits inside the app once time is submitted or approved, and Tempo, Clockwork Pro, TeamBoard TimePlanner, WorklogPRO and ActivityTimeline document period locks as well. Clockwork Pro's billing periods and TeamBoard's locks need that app as the time tracking provider, and the Clockwork Pro and WorklogPRO locks hold only inside the app.
 
-Both Clockwork editions have automatic timers that record the time an assignee has a work item in an active status, with no action from the user. None of the three options above does that. When the price is the same, compare what each one does.
+Both Clockwork editions have automatic timers that record the time an assignee has a work item in an active status, with no action from the user. Jira's built-in tracking, LITE and PRO have no automatic timer. Fill from status in LITE and PRO proposes worklogs from status history instead, and saves them only when the user creates them.
 
 ## How to choose
 
@@ -109,7 +111,7 @@ Jira's Free plan covers up to 10 users, so the site moves to a paid Jira plan, a
 
 ### Can I move from LITE to PRO later?
 
-Yes. Both write Jira's own worklogs, so the time already logged stays where it is.
+Yes. Both write Jira's own worklogs, so the time already logged stays where it is. A Jira admin then makes PRO the time tracking provider, and LITE's saved views and settings do not carry over.
 
 <script type="application/ld+json">
 {
@@ -137,7 +139,7 @@ Yes. Both write Jira's own worklogs, so the time already logged stays where it i
       "name": "Can I move from LITE to PRO later?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. Both write Jira's own worklogs, so the time already logged stays where it is."
+        "text": "Yes. Both write Jira's own worklogs, so the time already logged stays where it is. A Jira admin then makes PRO the time tracking provider, and LITE's saved views and settings do not carry over."
       }
     }
   ]
