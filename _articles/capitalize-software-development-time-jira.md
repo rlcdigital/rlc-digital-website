@@ -105,7 +105,7 @@ These are separate products that read data from engineering tools.
 
 ## Software capitalization inside Jira, with Timesheet Management PRO
 
-Timesheet Management PRO is a Jira app with a Capitalization tab.
+Timesheet Management PRO is a Jira app with a Capitalization option.
 
 An admin picks one Jira field and maps each of its values to capitalizable or not. Every work item is classified by the same rule, and the audit pack records the classification each month used.
 
@@ -118,6 +118,22 @@ For meetings and other time that cannot be capitalized, a non-capitalizable shar
 When the month is over, an admin or a Capitalization admin closes a past month, and its figures are frozen. A later change in Jira shows as a difference and does not rewrite the month. Reopening a month needs a reason.
 
 For finance and the auditors, export the audit pack: one Excel file with the monthly figures, the classification each month used, the cost rates, and a change log of every settings change, close and reopen.
+
+### How PRO differs from the tools above
+
+<div class="table-scroll" tabindex="0" role="region" aria-label="Table: how Timesheet Management PRO differs from the tools above" markdown="1">
+
+| Need | The tools above | Timesheet Management PRO |
+|---|---|---|
+| Classifying work | In Tempo, each worklog is tagged to a Tempo account when it is logged | One Jira field, mapped by an admin, classifies every work item by the same rule |
+| Counting only approved time | Tempo Financial Manager counts all logged hours, approved or not | The approved timesheets basis counts only approved hours |
+| Teams that do not log time | Tempo Financial Manager costs logged hours | Status time gives figures with no timesheets |
+| A month that stays fixed | A spreadsheet can be edited after it is sent | Close month freezes the figures, and reopening needs a reason |
+| Where it runs | Swarmia and DX are separate platforms that read work data from issue trackers and project management tools | A Jira app, on Jira's own worklogs and status history |
+
+</div>
+
+See the [full comparison with Tempo Timesheets](/timesheet-management/vs-tempo/).
 
 <figure class="article-figure">
   <picture>
