@@ -66,7 +66,7 @@ Once the work is classified, finance needs the time spent on it. There are two c
 
 </div>
 
-Approved timesheets are the stronger evidence, because a user said how long they spent and someone checked it. They also cost the most effort. Status time is a proxy: a work item can sit in In Progress while its assignee works on something else. It works best when teams keep their boards current.
+Approved timesheets are the stronger evidence, because a user said how long they spent and someone checked it. They also cost more effort. Status time is a proxy: a work item can sit in In Progress while its assignee works on something else. It works best when teams keep their boards current.
 
 Whichever you choose, write it into the capitalization policy and use it every month. Compare the two bases now and then. If they drift far apart, find out why before the auditors ask.
 
@@ -79,7 +79,7 @@ Here is an illustration with round numbers:
 - 400 hours on capitalizable work in the month, at a cost rate of $60 an hour.
 - A 25% burden makes the loaded rate $75, so the cost is 400 × $75 = $30,000.
 - An expensed share of 10% moves 40 of those hours, or $3,000, to expense.
-- Capitalized: $27,000. Expensed: $3,000.
+- Capitalized: $27,000. Moved to expense: $3,000.
 
 Each step in that calculation is something an auditor will want to trace.
 
@@ -132,7 +132,7 @@ PRO supports both bases. Status time never counts weekend days, and a setting de
 
 Cost rates are set by team role or by user, with a default for everyone else, plus a burden percent. PRO applies the rate in force on the first day of the month.
 
-The expensed share from the example is the non-capitalizable share, from 0 to 100 percent. Set it from a documented time study.
+PRO calls the expensed share the non-capitalizable share. Set it from 0 to 100 percent, based on a documented time study.
 
 An admin or a Capitalization admin closes a past month, and its figures are frozen. A later change in Jira shows as a difference. Reopening a month needs a reason.
 
