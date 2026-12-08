@@ -165,6 +165,15 @@ Build plan once approved: one article at a time, in the order A, B, E, D, C. Per
 - ActivityTimeline, weekly or monthly reporting periods close when the optional grace period ends, no add, edit or delete after, pending worklogs not approved at close and become Closed Rejected, no longer changeable, closing restricts changes regardless of approval status, cannot prevent changes through Jira time tracking or another app, time tracking provider for full control (rows "Locking on a rule", "Changes made outside the app"): https://help.activitytimeline.com/at/timesheet-approval-and-period-closure
 - Jira recipe: https://support.atlassian.com/jira-cloud-administration/docs/time-tracking-permissions/ (five time tracking permissions, no date scope).
 
+### stop-time-logging-on-resolved-jira-work-items: sources for competitor claims (read 2026-12-08, not linked in the article)
+- Tempo, knowledge base recipe: `jira.permission.work.denied` on the closed status to block new worklogs, `jira.permission.worklogeditown.denied` to block users modifying worklogs, no Tempo setting named (bullet, table row "What the rule reads"): https://help.tempo.io/kb/latest/prevent-logging-time-on-closed-issues
+- Clockwork Pro, documentation gives `jira.permission.work.denied` on a status for "preventing users from logging time on closed work items", no Clockwork setting named (bullet, table row "What the rule reads"): https://docs.herocoders.com/clockwork/block-time-logging-on-a-specific-status
+- Clockwork Pro, automatic timers do not record time in Done "as long as that status is not marked as active" (HeroCoders blog, 2026-02-02): https://www.herocoders.com/blog/jira-time-tracking-use-case---block-time-tracking-on-done-work-items
+- ActivityTimeline, "Allow to log worked hours to already Closed / Resolved issues", enabled by default, "If disabled, users cannot log time on closed or resolved issues" (bullet, both table rows): https://help.activitytimeline.com/at/timesheet-config
+- ActivityTimeline, "Issue Statuses to Mark as Resolved", default Done and Closed (bullet, table row "What the rule reads"): https://help.activitytimeline.com/at/timeline-panel-settings
+- WorklogPRO dropped: its Cloud Project Permissions page has no rule about resolved or closed work items (https://thestarware.atlassian.net/wiki/spaces/WorklogPROC/pages/2492760100/Project+Permissions).
+- Jira recipe: https://support.atlassian.com/jira-cloud-administration/docs/use-workflow-properties/ (property, "for all users and groups", bug warning) and https://support.atlassian.com/jira-cloud-administration/docs/add-a-workflow-property/ (steps, change applies to every space using the workflow). The old article's link is a Data Center knowledge base article.
+
 ### Module/component breakdown
 - `_articles/capitalize-software-development-time-jira.md` — the pilot (replaces the `.html` file of the same name).
 - `assets/articles/capitalize-software-development-time-jira/close-month.gif` and `.png` — the clip and its still.
