@@ -113,22 +113,24 @@ That is where it stops. The filter [finds work items](https://support.atlassian.
 
 ### Jira apps with financial accounts
 
-Several Jira time tracking apps handle this at the worklog. Each worklog is tagged with an account or category for CAPEX or OPEX, and a report totals the hours by tag. [Tempo Timesheets](https://help.tempo.io/timesheets/latest/capex-opex-split) does it with accounts, [ActivityTimeline](https://activitytimeline.com/blog/capex-vs-opex-in-it-projects) with worklog categories and [Worklog360](https://docs.worklog360.com/worklog360-docs/organizing-data-using-worklog360-accounts) with accounts. All of them depend on logged time.
+Several Jira time tracking apps handle this at the worklog. Each worklog is tagged with an account or category for CAPEX or OPEX, and a report totals the hours by tag. Tempo Timesheets does it with accounts, ActivityTimeline with worklog categories and Worklog360 with accounts. All of them depend on logged time.
 
-Pricing can sit in a second app. [Tempo Financial Manager](https://help.tempo.io/financialmanager/latest/tracking-capex-opex-accounts) costs the logged hours and reports CAPEX against OPEX. It counts all logged hours, approved or not, and it does not move a work item's cost from OPEX to CAPEX automatically when its Jira status changes, though Tempo's page lists ways to do that, such as Jira Automation.
+Pricing can sit in a second app. Tempo Financial Manager costs the logged hours and reports CAPEX against OPEX. It counts all logged hours, approved or not, and it does not move a work item's cost from OPEX to CAPEX automatically when its Jira status changes, though Tempo's page lists ways to do that, such as Jira Automation.
 
 ### Engineering analytics platforms
 
 These are separate products that read data from engineering tools.
 
-- [Swarmia](https://help.swarmia.com/features/capitalize-software-development-costs) reads Git and issue tracker data, classifies work with rules you set, and lets finance export monthly or yearly reports. It counts only work linked to issues, so a pull request with no issue cannot be capitalized.
-- [DX](https://getdx.com/software-capitalization/) categorizes R&D work from project management tools with rules you configure, and builds reports for finance and auditors from CPA-reviewed formulas.
+- Swarmia reads Git and issue tracker data, classifies work with rules you set, and lets finance export monthly or yearly reports. It counts only work linked to issues, so a pull request with no issue cannot be capitalized.
+- DX categorizes R&D work from project management tools with rules you configure, and builds reports for finance and auditors from CPA-reviewed formulas.
 
 ## Software capitalization inside Jira, with Timesheet Management PRO
 
 Timesheet Management PRO is a Jira app with a Capitalization option.
 
 An admin picks one Jira field and maps each of its values to capitalizable or not. Every work item is classified by the same rule.
+
+An admin can also set one JQL clause that limits which work items are counted, for example to leave out support spaces.
 
 PRO supports both bases. Status time never counts weekend days, and a setting decides whether time with no assignee counts. Approved timesheets counts only the hours approved in Approvals. The audit pack puts the two side by side for each month.
 
