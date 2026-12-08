@@ -14,7 +14,7 @@ Round 12 (2026-11-29, owner request): every sentence ends with a period in the "
 
 ## Round 16: Articles section at /articles/, written in Markdown (owner request, 2026-12-07)
 
-Status: ready-for-build (owner approved on 2026-12-07; tasks 8 and 9, the push that publishes, wait for a separate approval)
+Status: complete (owner approved on 2026-12-07; published on the owner's word on 2026-12-08, commits 573f04f, c6c3f84, 11c466f, 5328da8; live checks passed)
 Architect: Fable 5.2, 2026-12-07
 
 ### Goal
@@ -116,8 +116,8 @@ None (static site on GitHub Pages).
 5. [x] Turn `sitemap.xml` into the template. Change the nav link on the three hand-built pages. Update `styles.css`.
 6. [x] Write `WRITING.md`: where the file goes, the front matter template, how to add an image, that a future date holds an article back, and how to preview locally.
 7. [x] Build locally and check, with Playwright at 375px and 1280px: the list page, two article pages (one with a table, one with the code block), one old guide address forwarding. Compare the text of `.article-body` in each of the nine built articles with the old page's `<article>` text less its h1 and byline: they must match. Check `_site/sitemap.xml` parses as XML, that the three hand-built pages in `_site` differ from the repo files only in the nav link, and that opening `/articles/#topic=<slug>` directly shows that topic. Confirm `_site` holds no `HANDOFF` file. Add a throwaway second-topic article to see the tabs, then remove it.
-8. [ ] Commit as RLC Digital and push `main`. Wait for the Pages build (`gh api repos/rlcdigital/rlc-digital-website/pages/builds/latest`). If the build fails, GitHub keeps serving the old site: revert the commit, push, and report the error.
-9. [ ] On the live site check: `/articles/` and all nine articles return 200, all ten old addresses forward and each forwarding page names the new address as canonical, `/HANDOFF.md` and `/HANDOFF.html` return 404, `/sitemap.xml` lists the new addresses, home, product and vs-tempo pages look unchanged apart from the nav word.
+8. [x] Commit as RLC Digital and push `main`. Wait for the Pages build (`gh api repos/rlcdigital/rlc-digital-website/pages/builds/latest`). If the build fails, GitHub keeps serving the old site: revert the commit, push, and report the error.
+9. [x] On the live site check: `/articles/` and all nine articles return 200, all ten old addresses forward and each forwarding page names the new address as canonical, `/HANDOFF.md` and `/HANDOFF.html` return 404, `/sitemap.xml` lists the new addresses, home, product and vs-tempo pages look unchanged apart from the nav word.
 
 ### Acceptance criteria
 - Adding one file `_articles/<slug>.md` with `title`, `summary`, `topic` and `date`, and pushing, publishes `/articles/<slug>/`, adds it to the top of `/articles/` and to `sitemap.xml`, with no other file edited.
