@@ -97,6 +97,14 @@ Wrap a wide Markdown table in a scroll container so it keeps its table semantics
 </div>
 ```
 
+## Style (owner rule, 2026-12-08, every article)
+
+- No stock phrases: "in today's digital age", "it's worth noting", "delve", "empower" and the like.
+- No rigid "first, second, finally" lists, and no formulaic wrap-up at the end. Number a list only when the order matters.
+- Vary sentence lengths. Use active voice. Cut filler transitions.
+- Keep the facts and examples intact. Change how an idea is framed, not what it says.
+- A style pass must not drop a condition of a rule, a limit of a recipe or something a competitor can do. Compare it with the text before, sentence by sentence.
+
 ## Before you push
 
 Ask Claude to run the `humanizer` skill on the new article, then read the result. It keeps what the article says and makes the wording read naturally. Every article on the site goes through it.

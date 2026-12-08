@@ -41,6 +41,7 @@ Order is fixed. Section titles are written per article.
 
 - Length: 1,600 to 2,200 words of body; aim for 2,050 words or fewer, the owner wants it easy to read.
 - Voice: plain, teaching. "user" never "person". No em or en dashes. Run the text through the `humanizer` skill.
+- Style (owner, 2026-12-08, all articles; full text in `WRITING.md`, "Style"): no stock phrases ("in today's digital age", "it's worth noting", "delve", "empower"), no rigid "first, second, finally" lists, no formulaic wrap-up; varied sentence lengths, active voice, no filler transitions; facts and examples stay intact and only the framing changes. A style pass never drops a condition, a limit or a competitor's capability, and is reviewed against the text before it.
 - Every PRO claim must match the current PRO user guide (`~/Developer/Jira/guides/pro/pages/`) or the article's current text, which the owner approved. Nothing new is claimed about PRO.
 - `cta: pro` on all nine, including the four that are `cta: lite` today.
 - Addresses do not change. `redirect_from`, `date` and `topic` are kept. `modified` is set to the build date.
@@ -132,7 +133,7 @@ Group 1, guide shape, PRO only (five articles):
 4. PRO: Resolution date enforcement and its setting text; where it is in Settings; "Don't flag worklogs before"; what the user sees; the checks run on the Calendar, the Report, Fill from status and Log work; the Corrections view with Edit and Delete, admin view and CSV export, the optional weekday email; it cannot block the REST API and finds those entries afterwards. Table rows: block by date, late entry of earlier work, finding existing entries, entries made outside the app.
 5. GIF: a refused worklog, then the Corrections view. FAQ: Can Jira block time on resolved work items without an app? Can a user still enter late time for work done before resolution? What happens to late entries that already exist? Are the hours still normal Jira worklogs?
 
-Group 2, comparison articles (three articles, owner decision needed before any outline is fixed):
+Group 2, comparison articles (three articles; owner chose the architect's recommendation on 2026-12-08: they stay price comparisons with their prices and LITE, lose the "What it costs" sales lines and end on PRO; outlines follow after Group 1):
 `free-jira-time-tracking`, `free-clockwork-alternatives` and `tempo-timesheets-alternatives` answer a price search. Their tables are prices, two of them recommend LITE, and one is about tools that stay free above 10 users, which PRO does not. "No pricing anywhere" and "PRO only" cannot both hold for them without changing what they are. Architect's recommendation: keep them as comparison articles with their prices (the contract already allows prices in a price comparison), remove the "What it costs" sales lines, keep LITE where it is the honest free answer, and end each on PRO. They are not built until the owner decides.
 
 Build plan once approved: one article at a time, in the order A, B, E, D, C. Per article: architect records the GIF on the demo site, `builder` writes the article (competitor facts need vendor pages read), `reviewer` reviews, owner sees a local preview, publish on the owner's word.
