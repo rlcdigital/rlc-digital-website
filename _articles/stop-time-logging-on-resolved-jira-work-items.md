@@ -126,9 +126,9 @@ See [how PRO compares with Tempo Timesheets](/timesheet-management/vs-tempo/).
 <figure class="article-figure">
   <picture>
     <source srcset="/assets/articles/stop-time-logging-on-resolved-jira-work-items/late-time.png" media="(prefers-reduced-motion: reduce)">
-    <img src="/assets/articles/stop-time-logging-on-resolved-jira-work-items/late-time.gif" alt="ALT_TBD: a refused worklog, then the Corrections view" width="1200" height="HEIGHT_TBD" loading="lazy">
+    <img src="/assets/articles/stop-time-logging-on-resolved-jira-work-items/late-time.gif" alt="The Add worklog dialog in Timesheet Management PRO. One hour on work item ACS-11 dated Dec 8 is refused with the message that ACS-11 was resolved on Dec 7, and the Add worklog button is off. With the date changed to Dec 7 the message goes and the button works." width="900" height="600" loading="lazy">
   </picture>
-  <figcaption>CAPTION_TBD</figcaption>
+  <figcaption>PRO refuses an hour dated the day after the work item was resolved, then accepts it dated the day of resolution.</figcaption>
 </figure>
 
 ## Common questions
