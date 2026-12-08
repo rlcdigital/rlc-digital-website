@@ -45,7 +45,7 @@ redirect_from: /timesheet-management/guides/
       <ul class="article-list">
 {%- for article in articles %}
         <li class="article-entry" data-topic="{{ article.topic | slugify }}">
-          <p class="entry-meta"><span class="entry-topic">{{ article.topic | escape }}</span> · <time datetime="{{ article.date | date: '%Y-%m-%d' }}">{{ article.date | date: "%-d %B %Y" }}</time></p>
+          <p class="entry-meta"><span class="entry-topic">{{ article.topic | escape }}</span></p>
           <h2><a href="{{ article.url }}">{{ article.title | escape }}</a></h2>
           <p>{{ article.summary | escape }}</p>
         </li>

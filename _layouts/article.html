@@ -43,7 +43,6 @@ layout: null
 <article class="article container">
   <p class="article-topic">{{ page.topic | escape }}</p>
   <h1>{{ page.title | escape }}</h1>
-  <p class="article-meta">By {{ page.author | escape }}. {{ page.date | date: "%-d %B %Y" }}.</p>
 {%- if page.image %}
   <img class="article-image" src="{{ page.image | escape }}" alt="{{ page.image_alt | escape }}">
 {%- endif %}
@@ -79,7 +78,6 @@ layout: null
 {%- if other_topic == page_topic and other.url != page.url and shown < 3 %}
 {%- assign shown = shown | plus: 1 %}
       <li>
-        <p class="entry-meta"><time datetime="{{ other.date | date: '%Y-%m-%d' }}">{{ other.date | date: "%-d %B %Y" }}</time></p>
         <h3><a href="{{ other.url }}">{{ other.title | escape }}</a></h3>
         <p>{{ other.summary | escape }}</p>
       </li>

@@ -40,9 +40,9 @@ Fields:
 - `summary` is the line under the title in the list.
 - `description` is for search engines and link previews. If you leave it out, the summary is used.
 - `topic` is free text. Each new topic gets its own tab on `/articles/` once there are two or more topics. Spell a topic the same way every time.
-- `date` is the publish date, in Eastern Time. It shows in the byline and sets the order on the list, newest first.
+- `date` is the publish date, in Eastern Time. It is not shown. It sets the order on the list, newest first, and holds back future-dated articles.
 - `modified` only goes into search data and the sitemap. It is never shown.
-- `author` defaults to RLC Digital.
+- `author` defaults to RLC Digital. It only goes into search data and is not shown.
 - `cta: pro` adds the PRO button after the article. `cta: lite` adds the LITE and PRO buttons.
 - Put a value in double quotes if it contains a colon, ` #`, or starts with a quote mark, `[`, `{`, `&`, `*`, `@` or a backtick. Inside double quotes, write a double quote as `\"`.
 - A topic is matched ignoring capitals and punctuation, and the newest article's spelling is the one shown.
@@ -53,7 +53,7 @@ Copy rules: no em dash or en dash, and write "user", never "person".
 
 ## Images
 
-Put the image in `assets/articles/` and set `image` to its path, starting with `/`. Always set `image_alt` too: say what the image shows. The image appears under the byline and in link previews.
+Put the image in `assets/articles/` and set `image` to its path, starting with `/`. Always set `image_alt` too: say what the image shows. The image appears under the title and in link previews.
 
 To place an image inside the text instead, use Markdown: `![Periods table with one locked week](/assets/articles/lock-period.png)`.
 
