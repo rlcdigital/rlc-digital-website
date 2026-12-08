@@ -165,8 +165,6 @@ See [how PRO compares with Tempo Timesheets](/timesheet-management/vs-tempo/).
   <figcaption>Closing November 2026 on the Capitalization dashboard, then opening Export to get the audit pack.</figcaption>
 </figure>
 
-Capitalization is part of Timesheet Management PRO, which is free for sites with up to 10 users. A site with 100 users pays $800 a year at the Atlassian Marketplace list price.
-
 ## Common questions
 
 ### Does Jira have a capitalization report?
