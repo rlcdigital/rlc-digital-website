@@ -71,7 +71,7 @@ A guide teaches the practice first and shows PRO last. Keep these six parts in t
 
 Aim for 1,600 to 2,200 words.
 
-Put the GIF and a still of its last frame in `assets/articles/<slug>/`. Users who turn on reduced motion see the still:
+Put the GIF and a still of the frame that shows the result (not always the last frame) in `assets/articles/<slug>/`. Users who turn on reduced motion see the still:
 
 ```html
 <figure class="article-figure">

@@ -14,9 +14,9 @@ Round 12 (2026-11-29, owner request): every sentence ends with a period in the "
 
 ## Round 17: articles rewritten as guides that teach first and show PRO last (owner request, 2026-12-07 and 2026-12-08)
 
-Status: ready-for-build (owner approved the pilot outline and the GIF recording on 2026-12-08; publishing is a separate approval)
+Status: in-progress (pilot built and reviewed on 2026-12-08, commits 24a4f3e, cdd22bd, 038d124, not published; the other eight articles wait for the owner's approval of the pilot)
 Architect: Fable 5.2, 2026-12-08
-Owner changes, 2026-12-08: 'This article covers' list removed (duplicated 'On this page'); `preview_image` added; one Hatica sentence cut.
+Owner changes, 2026-12-08: 'This article covers' list removed (duplicated 'On this page'); `preview_image` added; one Hatica sentence cut. Review fixes, same day (038d124): the Tempo sentence now says costs do not move "automatically" and that Tempo's page lists ways to do it; two table cells reworded so they hold under both the current rules and ASU 2025-06.
 
 ### Goal
 Today all nine articles open on the app. The owner wants them to read like a vendor guide that earns the product mention: "Talk about industry and best practice, competitors, then dive into how pro can do what it needs", "the articles are specific to the app from the start", model: https://www.tempo.io/guides/prod-dev-capacity-planning (shape only, no text reused). The app is shown with animated GIFs, not video or still screenshots. All nine end on PRO ("pro only").
@@ -110,14 +110,14 @@ GIF for the pilot, `close-month`, as recorded: **Dashboard** for December 2026, 
 - Nothing else on the site changes.
 
 ### Open questions / risks
-- Named competitors: the Tempo guide names none; the owner asked for competitors on 2026-12-07. Part 5 names them by family. Owner may say "no competitors" to keep only the spreadsheet and Jira.
+- Named competitors: the Tempo guide names none; the owner asked for competitors on 2026-12-07. Part 4 names them by family. Owner may say "no competitors" to keep only the spreadsheet and Jira.
 - A vendor changes its product after the read date and the article goes stale. Mitigation: no competitor prices, one or two sentences per vendor, source links.
 - Accounting wording: the article explains practice and is not advice. It must not say what a company should capitalize.
 - GIF weight on mobile data: 3 MB cap and lazy loading. If a clip cannot fit, shorten the flow; do not lower the cap without asking.
 - The four LITE articles (`free-jira-time-tracking`, `free-clockwork-alternatives`, `log-a-week-of-time-in-jira`, `jira-time-tracking-report-by-user`: confirm the four from their `cta` values) end on PRO from this round. Their titles promise "free"; PRO is free up to 10 users, and each outline must keep that promise true.
-- Builder, 2026-12-08: `image` and `image_alt` left out of the pilot's front matter. The layout shows `image` under the h1, so the article opened on a PRO screenshot above the takeaways, against "teach first, PRO last". Link previews fall back to the site default. Showing `image` in previews only needs a layout change; architect's call.
+- Builder, 2026-12-08: `image` and `image_alt` left out of the pilot's front matter. The layout shows `image` under the h1, so the article opened on a PRO screenshot above the takeaways, against "teach first, PRO last". Settled the same day: `preview_image` sets the link preview without showing the image on the page.
 - Builder, 2026-12-08: FASB pages (fasb.org) refused automated reads (403), so ASC 350-40 and ASU 2025-06 are linked to KPMG's summary, read on the build date. `description` kept from the old article (it names PRO; it is only meta text).
-- Builder, 2026-12-08: the layout's "On this page" list sits right after "This article covers", so the page shows two lists in a row. Markdown tables in the body scroll sideways inside the column at 375 px.
+- Builder, 2026-12-08: Markdown tables in the body scroll sideways inside the column at 375 px.
 
 ## Round 16: Articles section at /articles/, written in Markdown (owner request, 2026-12-07)
 
@@ -150,7 +150,7 @@ topic: Jira time tracking                              # required. One topic, fr
 date: 2026-12-06 09:00                                 # required. Publish date, shown. Newest first. Eastern Time, no offset. An article dated in the future appears at the first push after that date, not on the date itself
 modified: 2026-12-06                                   # optional. JSON-LD dateModified and sitemap lastmod only. Never shown
 author: RLC Digital                                    # optional. Default RLC Digital
-image: /assets/articles/lock-period.png                # optional. Shown under the header, used as og:image
+image: /assets/articles/lock-period.png                # optional. Shown under the header. Used as og:image when `preview_image` is not set
 image_alt: Periods table with one locked week          # required when image is set
 preview_image: /assets/articles/lock-period.png        # optional. og:image only, never shown on the page. Falls back to image
 takeaways:                                             # optional. "Key takeaways" box above the body
