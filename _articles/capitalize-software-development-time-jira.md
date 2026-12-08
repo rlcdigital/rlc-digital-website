@@ -16,19 +16,19 @@ redirect_from:
   - /timesheet-management/guides/capitalize-software-development-time-jira/
 ---
 
-Day two of the month-end close. Finance has one question for the engineering manager: how much of last month went into new features?
+*Day two of the month-end close. Finance has one question for the engineering manager: how much of last month went into new features?*
 
-Nobody can say. The work is in Jira, scattered over boards and sprints, and no timesheet covers it.
+*Nobody has the number. The work is in Jira, scattered over boards and sprints, and no timesheet covers it.*
 
-Finance asks because of software capitalization. A company that builds software may record part of that cost as an asset and expense the rest. Finance owns the accounting. Engineering owns the proof: what the team built, how long it took and what that time cost.
+Finance asks because of software capitalization. A company that builds software may record part of what that work costs as an asset and expense the rest. Finance owns the accounting. Engineering owns the evidence: what the team worked on, how long it took and what that time cost.
 
 ## What software capitalization is, and why finance asks
 
-Most spending is an operating expense. OPEX hits the income statement in the period it happens. CAPEX sits on the balance sheet as an asset, and the company spreads it over the years it uses that asset. Software built to last for years can qualify, and so can part of the payroll behind it.
+Most spending is an operating expense, or OPEX, and hits the income statement in the period it happens. A capital expense, or CAPEX, sits on the balance sheet as an asset, and the company spreads it over the years it uses that asset. When a team builds software the company will use for years, part of the payroll behind it can be treated the same way.
 
-Two rulebooks apply. US GAAP covers software a company builds for its own use in [ASC 350-40, Internal-Use Software](https://kpmg.com/kpmg-us/content/dam/kpmg/frv/pdf/2025/fasb-asu-software-cost-accounting.pdf). IFRS uses [IAS 38, Intangible Assets](https://www.ifrs.org/issued-standards/list-of-standards/ias-38-intangible-assets/), which expenses research and treats development as an asset only once specified criteria are met.
+Two sets of standards cover this. US GAAP covers software a company builds for its own use in [ASC 350-40, Internal-Use Software](https://kpmg.com/kpmg-us/content/dam/kpmg/frv/pdf/2025/fasb-asu-software-cost-accounting.pdf). IFRS uses [IAS 38, Intangible Assets](https://www.ifrs.org/issued-standards/list-of-standards/ias-38-intangible-assets/), which expenses research and treats development as an asset only once specified criteria are met.
 
-The US rules are changing. ASU 2025-06, issued in September 2025, removes the project stages from ASC 350-40. Capitalization starts once management has authorized and committed to funding the project and it is probable that the project will be completed and the software used as intended. The update applies to annual periods beginning after December 15, 2027, and a company may adopt it earlier.
+The US rules are changing. In September 2025 the FASB issued ASU 2025-06, which removes the project stages from ASC 350-40. Under the update, capitalization starts once management has authorized and committed to funding the project and it is probable that the project will be completed and the software used as intended. That test is not met while significant uncertainty about the software's development remains. The update applies to annual periods beginning after December 15, 2027, and a company may adopt it earlier. KPMG's [summary of ASU 2025-06](https://kpmg.com/kpmg-us/content/dam/kpmg/frv/pdf/2025/fasb-asu-software-cost-accounting.pdf) covers the detail.
 
 Your finance team and your auditors decide what to capitalize, and this article is not accounting advice. Engineering's job is to make that decision easy to apply and easy to check.
 
@@ -55,7 +55,7 @@ Put the date the project was approved and funded where the team can point to it,
 
 ## Two ways to measure the time
 
-Classification tells finance which work counts. It still needs the hours.
+Classification tells finance which work counts. Finance still needs the hours.
 
 <div class="table-scroll" tabindex="0" role="region" aria-label="Table: two ways to measure the time" markdown="1">
 
@@ -68,11 +68,11 @@ Classification tells finance which work counts. It still needs the hours.
 
 Approved timesheets give stronger evidence and take more effort. Status time is a proxy: a work item can sit in In Progress while its assignee works on something else.
 
-Pick one basis, write it into the capitalization policy and use it every month. Run the other now and then as a check.
+Pick one basis, write it into the capitalization policy and use it every month. Run the other now and then as a check. If the two drift far apart, find out why.
 
 ### From hours to a number
 
-An hourly cost rate turns the hours into money. A policy can load that rate with a burden, a percentage that covers payroll taxes and benefits. It can also set an expensed share: a documented percentage of capitalizable time that counts as meetings and other expensed time.
+An hourly cost rate turns the hours into money. A policy can load that rate with a burden, a percentage on top of the rate for payroll taxes and benefits. It can also set an expensed share: a documented percentage of capitalizable time that counts as meetings and other expensed time.
 
 An illustration with round numbers:
 
@@ -89,7 +89,7 @@ An auditor rebuilds the capitalized figure from evidence. Expect five requests:
 - Time that traces to a work item and a user.
 - The cost rate in force that month, not today's rate.
 - Figures frozen at close. The number finance booked has to match the report a year later.
-- A log of who changed what and why, including every reopening of a closed month.
+- A log of who changed what and why: settings, rates, and every reopening of a closed month.
 
 Frozen figures are the hard part. Users edit worklogs, work items change status and fields get reclassified, so a report rebuilt later no longer matches the books. Save each month at close, and show any later change as a difference.
 
@@ -107,7 +107,7 @@ Jira has no capitalization report. Its own features get you part of the way:
 2. Add an [Automation rule](https://support.atlassian.com/automation/kb/automation-copy-custom-field-values-between-subtasks-and-parents/) that copies the value from the epic to each new child work item.
 3. Save a filter for capitalizable work items with time logged last month, then export it: `Capitalization = Capitalizable AND worklogDate >= startOfMonth("-1") AND worklogDate <= endOfMonth("-1")`.
 
-The recipe runs out there. The filter [finds work items](https://support.atlassian.com/jira-software-cloud/docs/jql-fields/) that had work logged in the month, and its export shows each one's total time, not last month's hours. The rule skips sub-tasks and work items that already existed. Nothing prices the time or freezes the month.
+The recipe runs out there. The filter [finds work items](https://support.atlassian.com/jira-software-cloud/docs/jql-fields/) that had work logged in the month, and its export shows each one's total time, not last month's hours. The rule skips sub-tasks and work items that already existed, so set those by hand. Nothing prices the time or freezes the month, and the field shows today's value, not the one the month was booked under.
 
 ### Jira apps with financial accounts
 
@@ -117,17 +117,20 @@ Pricing can sit in a second app. Tempo Financial Manager costs the logged hours 
 
 ### Engineering analytics platforms
 
-These are separate products that read data from engineering tools. Swarmia reads Git and issue tracker data and classifies work with rules you set. Only work linked to issues counts. DX categorizes R&D work from project management tools with rules you configure.
+These are separate products that read data from engineering tools.
+
+- Swarmia reads Git and issue tracker data, classifies work with rules you set, and lets finance export monthly or yearly reports. It counts only work linked to issues, so a pull request with no issue cannot be capitalized.
+- DX categorizes R&D work from project management tools with rules you configure, and builds reports for finance and auditors from CPA-reviewed formulas.
 
 ## Software capitalization inside Jira, with Timesheet Management PRO
 
 Timesheet Management PRO is a Jira app with a Capitalization option.
 
-An admin picks one Jira field and maps each of its values to capitalizable or not, so the same rule classifies every work item. One JQL clause can limit which work items are counted, for example to leave out support spaces.
+An admin picks one Jira field and maps each of its values to capitalizable or not, so the same rule classifies every work item. An admin can also set one JQL clause that limits which work items are counted, for example to leave out support spaces.
 
-PRO supports both bases. Status time never counts weekend days. Approved timesheets counts only the hours approved in Approvals. The audit pack shows the two side by side for each month.
+PRO supports both bases. Status time never counts weekend days, and a setting decides whether time with no assignee counts. Approved timesheets counts only the hours approved in Approvals. The audit pack shows the two side by side for each month.
 
-Admins set cost rates by team role or by user, plus a burden percent, and PRO applies the rate in force on the first day of the month. The expensed share is called the non-capitalizable share, from 0 to 100 percent.
+Cost rates are set by team role or by user, with a default for everyone else, plus a burden percent. PRO applies the rate in force on the first day of the month. PRO calls the expensed share the non-capitalizable share. Set it from 0 to 100 percent.
 
 An admin or a Capitalization admin closes a past month, and PRO freezes its figures. A later change in Jira shows as a difference. Reopening a month needs a reason.
 
