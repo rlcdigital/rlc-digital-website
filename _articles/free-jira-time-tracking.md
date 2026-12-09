@@ -111,7 +111,7 @@ Jira's Free plan covers up to 10 users, so the site moves to a paid Jira plan, a
 
 ### Can I move from LITE to PRO later?
 
-Yes. Both write Jira's own worklogs, so the time already logged stays where it is. A Jira admin then makes PRO the time tracking provider, and LITE's saved views and settings do not carry over.
+Yes. Both write Jira's own worklogs, so the time already logged stays where it is. A Jira admin then makes PRO the time tracking provider.
 
 <script type="application/ld+json">
 {
@@ -139,7 +139,7 @@ Yes. Both write Jira's own worklogs, so the time already logged stays where it i
       "name": "Can I move from LITE to PRO later?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. Both write Jira's own worklogs, so the time already logged stays where it is. A Jira admin then makes PRO the time tracking provider, and LITE's saved views and settings do not carry over."
+        "text": "Yes. Both write Jira's own worklogs, so the time already logged stays where it is. A Jira admin then makes PRO the time tracking provider."
       }
     }
   ]
