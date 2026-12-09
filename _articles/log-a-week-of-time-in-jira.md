@@ -122,7 +122,7 @@ See [how PRO compares with Tempo Timesheets](/timesheet-management/vs-tempo/).
 <figure class="article-figure">
   <picture>
     <source srcset="/assets/articles/log-a-week-of-time-in-jira/log-week.png" media="(prefers-reduced-motion: reduce)">
-    <img src="/assets/articles/log-a-week-of-time-in-jira/log-week.gif" alt="The Log time from status history dialog in Timesheet Management PRO. It proposes 78 worklogs for the week, one row per work item per day. The user clears them all, ticks two rows, and the button at the bottom reads Create 2 worklogs." width="900" height="660" loading="lazy">
+    <img src="/assets/articles/log-a-week-of-time-in-jira/log-week.gif" alt="The Log time from status history dialog in Timesheet Management PRO. A filter narrows it to one work item, and it proposes five worklogs, one for each weekday from 9:00 AM to 5:00 PM. The user unticks one row and ticks it again, and the button at the bottom reads Create 5 worklogs." width="900" height="660" loading="lazy">
   </picture>
   <figcaption>Fill from status proposes the week, and nothing is logged until the user creates the rows.</figcaption>
 </figure>
