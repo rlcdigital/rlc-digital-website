@@ -131,7 +131,7 @@ See [how PRO compares with Tempo Timesheets](/timesheet-management/vs-tempo/).
 <figure class="article-figure">
   <picture>
     <source srcset="/assets/articles/lock-timesheet-period-in-jira/lock-week.png" media="(prefers-reduced-motion: reduce)">
-    <img src="/assets/articles/lock-timesheet-period-in-jira/lock-week.gif" alt="The Periods settings with the automatic rule set to Lock when all approved and on the day of Wednesday. Further down, the Periods table lists the last weeks with a Lock or Unlock button on each. The admin clicks Lock on the two unlocked weeks. November 22 to 28 becomes Locked, with the note Locked by RLC Digital. November 29 to December 5 stays Unlocked, with the note Not ready: 1 awaiting approval and 0 rejected." width="1200" height="428" loading="lazy">
+    <img src="/assets/articles/lock-timesheet-period-in-jira/lock-week.gif" alt="The Periods settings with the automatic rule set to Lock when all approved, 1 week after the period, on Friday. Further down, the Periods table lists finished weeks with their status and a Lock or Unlock button. The admin clicks Lock on two unlocked weeks. December 6 to 12 becomes Locked, with the note Locked by RLC Digital. December 13 to 19 stays Unlocked, with the note Not ready: 3 awaiting approval and 0 rejected." width="1200" height="428" loading="lazy">
   </picture>
   <figcaption>Locking weeks in the Periods table. A week with time still waiting for approval stays open.</figcaption>
 </figure>

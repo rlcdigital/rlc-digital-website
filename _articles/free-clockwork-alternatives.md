@@ -87,9 +87,9 @@ See [how PRO compares with Tempo Timesheets](/timesheet-management/vs-tempo/).
 <figure class="article-figure">
   <picture>
     <source srcset="/assets/articles/jira-time-tracking-report-by-user/report-by-user.png" media="(prefers-reduced-motion: reduce)">
-    <img src="/assets/articles/jira-time-tracking-report-by-user/report-by-user.gif" alt="The Report in Timesheet Management PRO filtered to one space for the week of Dec 6. Each row is a user and a work item with hours per day and a total, and three users show No time logged. With Only users with no time ticked, only those three users remain." width="1200" height="428" loading="lazy">
+    <img src="/assets/articles/jira-time-tracking-report-by-user/report-by-user.gif" alt="The Report in Timesheet Management PRO filtered to one space for the week of Dec 6. Each row is a user and a work item with hours per day and a total, and three users show No time logged. With Only users with no time ticked, only those three users remain." width="1200" height="498" loading="lazy">
   </picture>
-  <figcaption>PRO's Report for one space: a week by user, then only the users who logged no time.</figcaption>
+  <figcaption>PRO's Report for one space: a week by user, then only the users with no time in that space.</figcaption>
 </figure>
 
 ## Common questions
