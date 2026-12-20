@@ -5,7 +5,7 @@ summary: What a report of time by user should show, who can see whose time, how 
 description: "What a time report by user is for, what it has to show, who can see another user's time, and how to build one in Jira Cloud with JQL and its limits. A guide for managers and admins."
 topic: Jira time tracking
 date: 2026-12-06 10:00
-modified: 2026-12-08
+modified: 2026-12-20
 takeaways:
   - A report by user totals worklogs per user per day. A work item's total cannot tell you who logged the time, or when.
   - Look for the users who logged nothing, not only at the hours that are there. A report built from worklogs alone never lists them.
@@ -102,11 +102,11 @@ Timesheet Management PRO is a Jira app whose Timesheet tab has a Report view: on
 
 The Filter pill picks spaces or up to 10 teams, and Include sub-teams adds every team beneath a picked team. A Status filter narrows the grid to Draft, Submitted or Approved time, and a User filter to chosen users. Four pills show the hours that are Approved, Submitted, Draft or Rejected.
 
-With a team or space picked, a user with no time that week on the work items the viewer can see in Jira, and in that space if a space is picked, shows as a No time logged row. Only users with no time keeps just those rows. A user who logged time elsewhere can appear. Where that applies, PRO says so in a note above the grid. The check covers up to 100 users at a time and is off while a Status filter is set.
+With a team or space picked, a user with no time that week on the work items the viewer can see in Jira, and in that space if a space is picked, shows as a No time logged row. Only users with no time keeps just those rows. A user who logged time elsewhere can appear. For PRO admins and team leads who pick only teams, time on work items they cannot open counts too. Where that applies, PRO says so in a note above the grid. The check covers up to 100 users at a time and is off while a Status filter is set.
 
 Saved views keep a set of filters under a name, and a shared view gets a link to send. Export downloads the week on screen as a CSV or Excel file.
 
-For other systems, PRO has a read-only REST API that only Timesheet Management admins can call; it returns approved timesheets only.
+For other systems, PRO has read-only REST APIs for approved timesheets, capitalization, teams and user profiles. Only Timesheet Management admins can call the timesheets one.
 
 ### How PRO differs from the tools above
 
@@ -115,7 +115,7 @@ For other systems, PRO has a read-only REST API that only Timesheet Management a
 | Need | Tempo, Clockwork and ActivityTimeline | Timesheet Management PRO |
 |---|---|---|
 | Period of the report | Tempo: a predefined period or a custom range of days. Clockwork: a predefined option or a range set on the calendar. ActivityTimeline: a custom start and end date or a predefined period | One week at a time |
-| Users with no time logged | Clockwork: its Clockwork Teams filter (Pro version only) can also show users without any worklogs | No time logged rows when a team or space is picked, based on what the viewer can see in Jira |
+| Users with no time logged | Clockwork: its Clockwork Teams filter (Pro version only) can also show users without any worklogs | No time logged rows when a team or space is picked, based mainly on what the viewer can see in Jira |
 
 </div>
 

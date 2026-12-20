@@ -5,7 +5,7 @@ summary: What finance needs from engineering, how to measure it, and how to clos
 description: "What software capitalization is, which work usually qualifies, how to measure the time from Jira, and how to close the month. A guide for engineering and finance."
 topic: Jira time tracking
 date: 2026-11-29 10:00
-modified: 2026-12-08
+modified: 2026-12-20
 takeaways:
   - Finance decides what qualifies. Engineering supplies the evidence.
   - Time can come from approved timesheets or from status history. Pick one basis and write it into the policy.
@@ -126,7 +126,7 @@ These are separate products that read data from engineering tools.
 
 Timesheet Management PRO is a Jira app with a Capitalization option.
 
-An admin picks one Jira field and maps each of its values to capitalizable or not, so the same rule classifies every work item. An admin can also set one JQL clause that limits which work items are counted, for example to leave out support spaces.
+An admin picks one Jira field and maps each of its values to CAPEX, OPEX or Excluded, so the same rule classifies every work item. Excluded time is left out of the report, and so is time under a value nobody has mapped. An admin can also set one JQL clause that limits which work items are counted, for example to leave out support spaces.
 
 PRO supports both bases. Status time never counts weekend days, and a setting decides whether time with no assignee counts. Approved timesheets counts only the hours approved in Approvals. The audit pack shows the two side by side for each month.
 

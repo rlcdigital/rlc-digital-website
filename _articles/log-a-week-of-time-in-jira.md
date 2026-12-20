@@ -5,7 +5,7 @@ summary: Why time logged on Friday drifts, four ways to capture it, habits that 
 description: "Why time logged at the end of the week drifts, four ways to capture time compared, habits that keep a week accurate, and what Jira Cloud can do on its own. A guide for users and managers."
 topic: Jira time tracking
 date: 2026-12-06 11:00
-modified: 2026-12-08
+modified: 2026-12-20
 takeaways:
   - Log time every day, even roughly. A week rebuilt from memory on Friday loses short tasks and bends the hours to fit the total.
   - Time proposed from a record, such as status history, is a draft. The user corrects it before it is saved.
@@ -94,7 +94,7 @@ Time tracking apps for Jira give each user a week view, as a calendar, a grid of
 
 Timesheet Management PRO is a Jira app whose Timesheet tab opens on the Calendar: the user's own week as a grid of days, where each block is one worklog. A user clicks a day or drags across the hours worked, picks the work item and saves.
 
-Recent Work Items lists work items the user has already logged time on, to drag onto the Calendar. Others are found by searching in the worklog form.
+Recent Work Items lists work items to drag onto the Calendar: those the user logged time on recently, and those assigned to the user that were in progress that week. Others are found by searching in the worklog form.
 
 For work that repeats, the user ticks Repeat when adding time and picks every day, weekdays only or custom days, so one entry becomes up to 20 worklogs.
 

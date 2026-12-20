@@ -5,7 +5,7 @@ summary: What a lock should stop, when to lock, what holds a week open, and how 
 description: "Why timesheet periods close, what a period lock should stop, when to lock by hand or on a rule, and what Jira Cloud can and cannot do on its own. A guide for managers and admins."
 topic: Jira time tracking
 date: 2026-12-06 09:00
-modified: 2026-12-08
+modified: 2026-12-20
 takeaways:
   - Lock a period before payroll, billing or finance use its hours, so the figures in Jira stay the ones they read.
   - Time waiting for approval or rejected should hold a period open. Time nobody submitted should not.
@@ -103,11 +103,11 @@ Timesheet apps add the missing period: a week or month that closes by hand or on
 
 Timesheet Management PRO is a Jira app that locks weeks. In PRO a period is one week, and only Timesheet Management admins can lock or unlock one.
 
-In Settings, then Timesheet Approvals, then Periods, a table lists the last 12 weeks. An admin clicks Lock to close a week and Unlock to open it again. The current week is not in the list and cannot be locked until it ends.
+In Settings, then Timesheet Approvals, then Periods, a table lists finished weeks, newest first, 12 at a time. An admin clicks Lock to close a week and Unlock to open it again. The current week is not in the list and cannot be locked until it ends.
 
 PRO refuses a manual lock while any time in the week is waiting for approval or rejected. Time nobody submitted holds neither the manual lock nor the automatic one.
 
-To lock on a rule, an admin chooses "Lock when all approved and on the day of" and picks a weekday. Each week then locks once all submitted time in it is approved and that day has come, whichever is later. The day is evaluated in UTC.
+To lock on a rule, an admin chooses "Lock when all approved", then picks a weekday one to four weeks after the period. Each week then locks once all submitted time in it is approved and that day has come, whichever is later. The day follows your Jira site's time zone.
 
 In PRO, nobody can log, edit, delete, submit, recall, approve, reject or forward time in a locked week, and a user who tries is told the week is locked. PRO cannot block a change made directly in Jira, through the REST API or by another app. It records changes that reach approved time, and the Periods table shows how many were made after the lock for each week.
 

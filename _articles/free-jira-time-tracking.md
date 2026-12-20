@@ -5,7 +5,7 @@ summary: What a Jira Cloud site with up to 10 users can use to track time withou
 description: "A Jira Cloud site with up to 10 users can track time without paying in Jira itself, Timesheet Management LITE, Timesheet Management PRO and four other Marketplace apps. We compare Jira's tracking, LITE and PRO, list the other apps with their prices and say what changes at 11 users."
 topic: Jira time tracking
 date: 2026-11-29 09:00
-modified: 2026-12-08
+modified: 2026-12-20
 takeaways:
   - "Most options here are free on a site with up to 10 users: Jira's built-in time tracking, Timesheet Management LITE, Timesheet Management PRO and four of the six other apps named."
   - Jira's tracking and LITE have no approvals or period locks. PRO adds weekly approvals and week locks, and from 11 users it is paid for every user on the site.
@@ -85,7 +85,7 @@ Install LITE or PRO, not both. Jira allows one time tracking provider per site.
 
 Timesheet Management PRO has the same Calendar and Report as LITE and writes the same Jira worklogs. Users submit a week, and approvers approve it, reject it with a reason or forward it to another user. An admin chooses who approves: the space lead, named users or groups, an approver per space, or the team lead on the work item.
 
-A week can be locked by hand, or automatically on a chosen day once every timesheet in it is approved. In PRO, nobody can change, submit or approve time in a locked week. PRO cannot block a change made directly in Jira, through the REST API or by another app. When such a change reaches an approved week, PRO sends it back for approval, marked "Needs re-approval". PRO also has a Capitalization report that splits time into CAPEX and OPEX.
+A week can be locked by hand, or automatically on a chosen day once every submitted timesheet in it is approved. In PRO, nobody can change, submit or approve time in a locked week. PRO cannot block a change made directly in Jira, through the REST API or by another app. When such a change reaches an approved week, PRO sends it back for approval and records "Needs re-approval" in Approval history. PRO also has a Capitalization report that splits time into CAPEX and OPEX.
 
 PRO is free only while the site has 10 users or fewer. From 11 users it is paid for every user on the site, at $0.80 per user per month for 11 to 100 users. A team that expects to grow and does not need approvals can stay free on LITE.
 

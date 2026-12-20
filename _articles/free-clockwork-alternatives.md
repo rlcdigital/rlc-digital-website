@@ -5,7 +5,7 @@ summary: Two ways to track time in Jira Cloud that stay free above 10 users, com
 description: "Clockwork Lite and Clockwork Pro are free up to 10 users and paid above. Of the Jira Cloud time tracking options compared here, two stay free at any size. We compare them on price and on what each one does."
 topic: Jira time tracking
 date: 2026-12-06 12:00
-modified: 2026-12-08
+modified: 2026-12-20
 takeaways:
   - Clockwork Lite and Clockwork Pro are free for sites with up to 10 users, then list at $0.40 and $1.30 per user per month for 11 to 100 users.
   - "Of the options compared here, two stay free above 10 users: Jira's built-in time tracking and Timesheet Management LITE."
@@ -78,9 +78,9 @@ Then price the shortlist at your real user count, because Marketplace apps charg
 
 ## Timesheet Management PRO for teams that need approvals
 
-Timesheet Management PRO has the same Calendar and Report as LITE and writes the same Jira worklogs. Users submit a week, and approvers approve it, reject it with a reason or forward it to another user. An admin chooses who approves: the space lead, named users or groups, an approver per space, or the team lead on the work item. The Report adds a team filter and, once a team or space is picked, lists users with no time logged that week, based on what the viewer can see in Jira. PRO is paid above 10 users, so it is not one of the free options here.
+Timesheet Management PRO has the same Calendar and Report as LITE and writes the same Jira worklogs. Users submit a week, and approvers approve it, reject it with a reason or forward it to another user. An admin chooses who approves: the space lead, named users or groups, an approver per space, or the team lead on the work item. The Report adds a team filter and, once a team or space is picked, lists users with no time logged that week, based mainly on what the viewer can see in Jira. PRO is paid above 10 users, so it is not one of the free options here.
 
-A week can be locked by hand, or automatically on a chosen day once every timesheet in it is approved. In PRO, nobody can change, submit or approve time in a locked week. PRO cannot block a change made directly in Jira, through the REST API or by another app. When such a change reaches an approved week, PRO sends it back for approval, marked "Needs re-approval". PRO also has a Capitalization report that splits time into CAPEX and OPEX, and Close month to freeze a past month's figures.
+A week can be locked by hand, or automatically on a chosen day once every submitted timesheet in it is approved. In PRO, nobody can change, submit or approve time in a locked week. PRO cannot block a change made directly in Jira, through the REST API or by another app. When such a change reaches an approved week, PRO sends it back for approval and records "Needs re-approval" in Approval history. PRO also has a Capitalization report that splits time into CAPEX and OPEX, and Close month to freeze a past month's figures.
 
 See [how PRO compares with Tempo Timesheets](/timesheet-management/vs-tempo/).
 

@@ -106,7 +106,7 @@
           </tr>
           <tr>
             <th scope="row">Who approves</th>
-            <td data-label="Timesheet Management PRO">An admin chooses: the space lead, specific users or groups, or team leads. A team can have several leads.<br>Approvers can forward a week or name an alternate.</td>
+            <td data-label="Timesheet Management PRO">An admin chooses: the space lead, specific users or groups, an approver for each space, or team leads. A team can have several leads.<br>Approvers can forward a week. When approvals are routed by space, they can also name an alternate.</td>
             <td data-label="Timesheets by Tempo">The submitter manually picks one reviewer per timesheet.<br>No automatic hand-off. The user recalls the timesheet and picks another reviewer, or an admin adds one.</td>
           </tr>
           <tr>
@@ -136,8 +136,8 @@
       <ul class="feature-list accent-blue">
         <li>Org chart: see every team and its parent in one view, and drag a team to move it.</li>
         <li>Several approvers: every lead of a team can approve that team's time, so one absence does not block the week.</li>
-        <li>Space leads stay in the picture: with team approvals on, the space lead is the backstop when no team lead can approve. Or let space leads approve everything.</li>
-        <li>Automatic roll-up: if a team has no active lead, its timesheets go to the parent team's leads, then to the space lead.</li>
+        <li>Space leads: with team approvals on, the space lead approves when no team lead can. You can also let space leads approve everything.</li>
+        <li>Automatic roll-up: if a team has no active lead, its timesheets go to the parent team's leads, then to the leads of the user's own team, then to the space lead.</li>
       </ul>
     </div>
   </section>
@@ -147,18 +147,18 @@
       <div class="section-header accent-blue">
         <h2>Cover when an approver is away</h2>
       </div>
-      <p class="about-body">Timesheets should not wait because one approver is on leave. PRO gives approvers two ways to hand off, and neither needs an admin.</p>
+      <p class="about-body">An approver who is on leave can hand off approvals in two ways, without asking an admin. Alternates work only when approvals are routed by space.</p>
       <h3 class="cover-heading">Alternate approvers</h3>
       <ul class="feature-list accent-blue">
         <li>Name a backup for one space you approve, or for all of them.</li>
-        <li>The alternate gets the same approve rights as you, alongside you.</li>
+        <li>The alternate can approve the same timesheets as you, and you can still approve them too.</li>
         <li>Set it to run until a date, or leave it on.</li>
-        <li>Any approver can set this up for themselves.</li>
+        <li>Approvers set this up for themselves.</li>
       </ul>
       <h3 class="cover-heading">Forward a week</h3>
       <ul class="feature-list accent-blue">
         <li>Send one user's week in one space to another approver, with a note.</li>
-        <li>The delegate can approve or unapprove that week only. Nothing else changes hands.</li>
+        <li>The other approver can approve or reject that week only.</li>
         <li>It appears in their queue the next time they open Approvals.</li>
         <li>Every forward is recorded in the approval history.</li>
       </ul>
@@ -171,7 +171,7 @@
         <h2>Choose PRO if</h2>
       </div>
       <ul class="feature-list accent-blue">
-        <li>You want Jira worklogs to stay real Jira worklogs, with each user as the author.</li>
+        <li>You want time kept as Jira's own worklogs, with each user as the author.</li>
         <li>You need weekly submit and approve with an approval history.</li>
         <li>You want one app to replace Jira's Log work action and Work log tab across the site.</li>
         <li>Your site has 10 users or fewer and you do not want to pay for approvals.</li>

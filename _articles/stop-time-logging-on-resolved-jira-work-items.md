@@ -5,7 +5,7 @@ summary: Why late time matters, blocking it by status or by date, and finding th
 description: "What time logged after a work item was resolved costs, how blocking by status compares with blocking by date, what Jira Cloud can do on its own, and how to find late entries that already exist. A guide for managers and admins."
 topic: Jira time tracking
 date: 2026-12-06 13:00
-modified: 2026-12-08
+modified: 2026-12-20
 takeaways:
   - Time dated after a work item was resolved is usually a mistake, and it raises the cost of work that is already finished.
   - A date rule refuses time dated after resolution and still accepts hours worked before it. A status rule refuses both while the work item sits in a blocked status.
@@ -106,9 +106,9 @@ With the rule on, PRO refuses any worklog dated after the day the work item was 
 
 The check runs on PRO's own screens: the Calendar, the Report and Fill from status. It covers Jira's Log work action only once a Jira admin has made PRO the site's time tracking provider. Then PRO's Log Work PRO action replaces Jira's own Log work on the work item, and the same check runs there.
 
-PRO cannot block time logged through Jira's own Log work when PRO is not the provider, through Jira's REST API or by another app. It finds those entries afterwards. Entries from before the rule was on are listed too, unless they were logged before the "Don't flag worklogs before" date.
+PRO cannot block time logged through Jira's own Log work when PRO is not the provider, through Jira's REST API or by another app. It finds those entries afterwards. Entries from before the rule was on are listed too, unless they are dated before the "Don't flag worklogs dated before" date.
 
-The Corrections view is where they go. It appears for any user who has late time to fix, and lists the work item, the worklog date and the resolution date, with Edit and Delete. A user cannot submit a week that holds a flagged worklog. Admins can view every user's corrections and export them to CSV. The setting "Don't flag worklogs before" is the cutoff: PRO never flags a worklog logged before that date. An optional weekday email goes to the users affected and to PRO's admins.
+The Corrections view is where they go. It appears for any user who has late time to fix, and lists the work item, the worklog date and the resolution date, with Edit and Delete. A user cannot submit a week that holds a flagged worklog. Admins can view every user's corrections for work items resolved in the last 180 days and export them to CSV. The setting "Don't flag worklogs dated before" is the cutoff: PRO never flags a worklog dated before it. An optional weekday email goes to the users affected and to PRO's admins.
 
 ### How PRO differs from the tools above
 
@@ -143,7 +143,7 @@ With a date rule, yes. Time dated on or before the resolution date is accepted. 
 
 ### What happens to late entries that already exist?
 
-A block does not touch them. Someone has to find them by comparing each worklog's date with its work item's resolution date. In PRO they appear in the Corrections view, unless they were logged before the "Don't flag worklogs before" date.
+A block does not touch them. Someone has to find them by comparing each worklog's date with its work item's resolution date. In PRO they appear in the Corrections view, unless they are dated before the "Don't flag worklogs dated before" date.
 
 ### Are the hours still normal Jira worklogs?
 
@@ -175,7 +175,7 @@ That depends on the app. With PRO they are: it writes Jira's own worklogs with t
       "name": "What happens to late entries that already exist?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "A block does not touch them. Someone has to find them by comparing each worklog’s date with its work item’s resolution date. In PRO they appear in the Corrections view, unless they were logged before the “Don’t flag worklogs before” date."
+        "text": "A block does not touch them. Someone has to find them by comparing each worklog’s date with its work item’s resolution date. In PRO they appear in the Corrections view, unless they are dated before the “Don’t flag worklogs dated before” date."
       }
     },
     {

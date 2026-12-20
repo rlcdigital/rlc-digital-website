@@ -37,7 +37,7 @@
     {
       "@type": "Offer",
       "name": "Timesheet Management PRO",
-      "description": "Contact RLC Digital for PRO pricing."
+      "description": "Free for sites with up to 10 users. $0.80 per user per month for 11 to 100 users."
     }
   ]
 }
@@ -81,13 +81,13 @@
     <div class="container">
       <svg class="icon-mark" viewBox="0 0 100 100" role="img" aria-label="RLC Digital"><use href="#icon-mark"></use></svg>
       <h1>Timesheet Management for Jira Cloud</h1>
-      <p class="subhead">A time-logging and approval solution built for teams that want Jira-native worklogs without leaving their existing workflow.</p>
+      <p class="subhead">Log time, review it and approve it without leaving Jira. Every entry is a normal Jira worklog.</p>
     </div>
   </section>
 
   <section id="intro" class="section-alt">
     <div class="container">
-      <p class="about-body">Timesheet Management comes in two tiers: LITE, a free calendar-based time-logging tool, and PRO, which adds a full submit, approve, forward, and lock weekly workflow for teams that need governance over their timesheets.</p>
+      <p class="about-body">There are two apps. LITE is free and covers logging and reporting time. PRO is for teams whose timesheets need approval, and adds weekly approvals, week locks, teams, planning and cost reports.</p>
     </div>
   </section>
 
@@ -97,10 +97,11 @@
         <h2>Timesheet Management LITE</h2>
       </div>
       <ul class="feature-list accent-amber">
-        <li>Calendar week grid — click a day to log time; Report tab exports to CSV/Excel</li>
-        <li>Replaces Jira's native "Log work" action and "Work log" tab when set as the site's Time Tracking Provider</li>
-        <li>No approval workflow — every worklog belongs to its own user</li>
-        <li>Admin controls: block worklogs after issue resolution date; per-user "Needs Correction" tab catches entries affected after the fact</li>
+        <li>Log time on a weekly calendar. Click a day, or drag a work item onto it.</li>
+        <li>See a week of time by user and work item in the Report, and export it to CSV or Excel.</li>
+        <li>Use LITE's own Log work action and Work log tab on each work item, once a Jira admin makes LITE the site's time tracking provider.</li>
+        <li>Block time dated after a work item was resolved. Late entries already in Jira are listed under Corrections for the user to fix.</li>
+        <li>LITE has no approvals or week locks.</li>
       </ul>
       <div class="lite-cta">
         <a href="https://marketplace.atlassian.com/apps/2209155450/timesheet-management-lite" class="btn btn-primary" target="_blank" rel="noopener noreferrer">Get LITE on the Atlassian Marketplace</a>
@@ -114,11 +115,12 @@
         <h2>Timesheet Management PRO</h2>
       </div>
       <ul class="feature-list accent-blue">
-        <li>Everything in LITE, plus a full submit, approve, forward, and lock weekly workflow</li>
-        <li>Four tabs: Calendar, Timesheet (rollup by user/space/work item, exportable, Submit Week), Needs Correction, Approvals</li>
-        <li>Approvals snapshot worklogs at approval time — they survive later edits, and a daily scan reopens approval if the source worklog is deleted</li>
-        <li>Forward: an approver can delegate approve rights for one (person, space, week) slice to someone else</li>
-        <li>Lock: once a week is fully approved site-wide, it can be locked (manual or auto) — one-way, admin-only unlock</li>
+        <li>PRO does everything LITE does. Users also submit each week, and an approver approves it, rejects it with a reason or forwards it to another user.</li>
+        <li>An admin chooses who approves: the space lead, specific users or groups, an approver for each space, or team leads.</li>
+        <li>PRO keeps a copy of the worklogs as they were approved. If approved time is later edited or deleted in Jira, the week goes back for approval.</li>
+        <li>An admin can lock a past week, or PRO can lock it on a chosen weekday once all its submitted time is approved. Only a Timesheet Management admin can unlock it.</li>
+        <li>PRO also has an org chart of your teams, capacity planning, and reports for time in status, capitalization (CAPEX and OPEX) and billable time.</li>
+        <li>Sites with up to 10 users pay nothing. From 11 users, the list price is $0.80 per user per month for up to 100 users.</li>
       </ul>
       <div class="lite-cta">
         <a href="https://marketplace.atlassian.com/apps/1225575046" data-cta="product-page" class="btn btn-primary" target="_blank" rel="noopener noreferrer">Get PRO on the Atlassian Marketplace</a>
@@ -129,13 +131,13 @@
   <section id="cta">
     <div class="container">
       <div class="section-header">
-        <h2>Get in Touch</h2>
+        <h2>Get in touch</h2>
       </div>
-      <p class="contact-body">Interested in Timesheet Management for your team? Reach out and let's talk about LITE or PRO.</p>
+      <p class="contact-body">Email us with questions about LITE or PRO.</p>
       <a href="mailto:support@rlc.digital" class="btn btn-contact">support@rlc.digital</a>
       <div class="resources-row">
         <a href="https://rlcdigital.atlassian.net/wiki/spaces/TIME/overview" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">Documentation</a>
-        <a href="https://rlcdigital.atlassian.net/helpcenter/time-management/contact-us/" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">Get Support</a>
+        <a href="https://rlcdigital.atlassian.net/helpcenter/time-management/contact-us/" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">Get support</a>
       </div>
     </div>
   </section>

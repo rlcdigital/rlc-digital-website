@@ -5,7 +5,7 @@ summary: Who submits, who approves, when a week locks, and how to run it in Jira
 description: "What a timesheet approval is, who should approve, a weekly rhythm that holds up, and how to run submit, approve and lock in Jira Cloud. A guide for managers and admins."
 topic: Jira time tracking
 date: 2026-11-29 12:00
-modified: 2026-12-08
+modified: 2026-12-20
 takeaways:
   - "An approval has four parts: submit, approve or reject, lock and a history. Without the lock, the approval does not hold."
   - Pick approvers who know the work, and decide who covers an approver on leave.
@@ -106,11 +106,11 @@ Users log time on the Calendar and click Submit Week there or on the Report. Fro
 
 The Approvals view gives approvers one row per user, space and week. They approve, reject with a reason the user sees in a banner on their week, or forward the row to another user. History shows every step the week has taken.
 
-An approver who is away can name an alternate who approves alongside them, forever or until a date. Alternates exist only when approvals are routed by space. With team lead approvals, a team with no active lead passes its timesheets up to the parent team's leads, then to the space lead.
+An approver who is away can name an alternate who approves alongside them, forever or until a date. Alternates exist only when approvals are routed by space. With team lead approvals, a team with no active lead passes its timesheets up to the parent team's leads, then to the leads of the user's own team, then to the space lead.
 
-An admin can lock a week by hand once none of its time is waiting for approval or rejected. Time nobody submitted does not block the lock. The current week cannot be locked until it ends. PRO can also lock a week on a chosen day once every timesheet in it is approved. In PRO, nobody can change, submit or approve time in a locked week, and only an admin can unlock it.
+An admin can lock a week by hand once none of its time is waiting for approval or rejected. Time nobody submitted does not block the lock. The current week cannot be locked until it ends. PRO can also lock a week on a chosen day once every submitted timesheet in it is approved. In PRO, nobody can change, submit or approve time in a locked week, and only an admin can unlock it.
 
-Approval keeps a snapshot of the worklogs as approved. PRO cannot block a change made directly in Jira, through the REST API or by another app. When such a change reaches an approved week, PRO finds it afterwards and sends the week back to Pending Approval, marked "Needs re-approval".
+Approval keeps a snapshot of the worklogs as approved. PRO cannot block a change made directly in Jira, through the REST API or by another app. When such a change reaches an approved week, PRO finds it afterwards and sends the week back to Pending Approval. Approval history records it as "Needs re-approval".
 
 ### How PRO differs from the tools above
 
@@ -120,7 +120,7 @@ Approval keeps a snapshot of the worklogs as approved. PRO cannot block a change
 |---|---|---|
 | What gets approved | Tempo and Clockwork Pro: a user's time for a period. ActivityTimeline: single worklogs | A week per user and space, one row in Approvals |
 | Who approves | Tempo: the user picks one reviewer, usually a team lead. Any team member with the Approve Timesheets permission can approve. Clockwork Pro: a selected user or always the team manager, as a Jira admin sets. ActivityTimeline: Administrators, Managers, Power Team Leads and Team Leads | One rule for the site, set by an admin: space lead, named users or groups, an approver per space, or the team lead on the work item |
-| Changes made outside the app | Tempo's approval pages do not cover them. Clockwork Pro and ActivityTimeline say such changes can get past the lock | PRO cannot block them either. It marks a changed approved week "Needs re-approval" |
+| Changes made outside the app | Tempo's approval pages do not cover them. Clockwork Pro and ActivityTimeline say such changes can get past the lock | PRO cannot block them either. It sends a changed approved week back for approval and records "Needs re-approval" in Approval history |
 
 </div>
 

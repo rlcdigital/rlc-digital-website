@@ -5,7 +5,7 @@ summary: Five Jira Cloud apps with timesheet approvals, compared with Tempo on p
 description: "Timesheets by Tempo against five Jira Cloud apps with timesheet approvals: Marketplace list prices for 11 to 100 users, what sites with up to 10 users pay, and who approves what."
 topic: Jira time tracking
 date: 2026-11-29 11:00
-modified: 2026-12-08
+modified: 2026-12-20
 takeaways:
   - Timesheets by Tempo lists at $5.99 per user per month for 11 to 100 users, the highest price of the six apps here.
   - The five alternatives list at $0.80 to $2.50 per user per month, and four of them are free for sites with up to 10 users.
@@ -79,9 +79,9 @@ Price the shortlist at your real user count, because Marketplace apps charge for
 
 ## How Timesheet Management PRO handles approvals
 
-Timesheet Management PRO writes Jira's own worklogs with the user as the author. Users submit a week, and approvers approve it, reject it with a reason or forward it to another user. With team lead approvals, a team with no Team Lead passes its weeks up to the parent team's leads, then to the space lead. When approvals are routed by space, an approver who is away can name an alternate.
+Timesheet Management PRO writes Jira's own worklogs with the user as the author. Users submit a week, and approvers approve it, reject it with a reason or forward it to another user. With team lead approvals, a team with no Team Lead passes its weeks up to the parent team's leads, then to the leads of the user's own team, then to the space lead. When approvals are routed by space, an approver who is away can name an alternate.
 
-A week can be locked by hand, or automatically on a chosen day once every timesheet in it is approved. In PRO, nobody can change, submit or approve time in a locked week. PRO cannot block a change made directly in Jira, through the REST API or by another app. When such a change reaches an approved week, PRO sends it back for approval, marked "Needs re-approval". PRO has finance tools too: its Capitalization report splits time into CAPEX and OPEX, and Close month freezes a past month's figures.
+A week can be locked by hand, or automatically on a chosen day once every submitted timesheet in it is approved. In PRO, nobody can change, submit or approve time in a locked week. PRO cannot block a change made directly in Jira, through the REST API or by another app. When such a change reaches an approved week, PRO sends it back for approval and records "Needs re-approval" in Approval history. PRO has finance tools too: its Capitalization report splits time into CAPEX and OPEX, and Close month freezes a past month's figures.
 
 See [how PRO compares with Tempo Timesheets](/timesheet-management/vs-tempo/).
 
@@ -105,7 +105,7 @@ No. Jira Cloud has worklogs and worklog permissions, but no submit, approve or l
 
 ### Can approved time still be changed?
 
-Usually, by reopening it. A Tempo team lead or approver reopens the timesheet, Clockwork Pro users revoke from the Approvals tab in My Work, TeamBoard TimePlanner revokes after a recall request, WorklogPRO revokes when an admin setting allows it, and ActivityTimeline unapproves a worklog while its reporting period is open. Clockwork Pro and ActivityTimeline say changes made outside the app can get past their locks, though by default ActivityTimeline keeps its approved record unchanged. PRO cannot block such changes either, and it sends a changed approved week back for approval, marked "Needs re-approval".
+Usually, by reopening it. A Tempo team lead or approver reopens the timesheet, Clockwork Pro users revoke from the Approvals tab in My Work, TeamBoard TimePlanner revokes after a recall request, WorklogPRO revokes when an admin setting allows it, and ActivityTimeline unapproves a worklog while its reporting period is open. Clockwork Pro and ActivityTimeline say changes made outside the app can get past their locks, though by default ActivityTimeline keeps its approved record unchanged. PRO cannot block such changes either, and it sends a changed approved week back for approval.
 
 <script type="application/ld+json">
 {
@@ -133,7 +133,7 @@ Usually, by reopening it. A Tempo team lead or approver reopens the timesheet, C
       "name": "Can approved time still be changed?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Usually, by reopening it. A Tempo team lead or approver reopens the timesheet, Clockwork Pro users revoke from the Approvals tab in My Work, TeamBoard TimePlanner revokes after a recall request, WorklogPRO revokes when an admin setting allows it, and ActivityTimeline unapproves a worklog while its reporting period is open. Clockwork Pro and ActivityTimeline say changes made outside the app can get past their locks, though by default ActivityTimeline keeps its approved record unchanged. PRO cannot block such changes either, and it sends a changed approved week back for approval, marked \"Needs re-approval\"."
+        "text": "Usually, by reopening it. A Tempo team lead or approver reopens the timesheet, Clockwork Pro users revoke from the Approvals tab in My Work, TeamBoard TimePlanner revokes after a recall request, WorklogPRO revokes when an admin setting allows it, and ActivityTimeline unapproves a worklog while its reporting period is open. Clockwork Pro and ActivityTimeline say changes made outside the app can get past their locks, though by default ActivityTimeline keeps its approved record unchanged. PRO cannot block such changes either, and it sends a changed approved week back for approval."
       }
     }
   ]
