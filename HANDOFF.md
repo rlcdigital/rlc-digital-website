@@ -12,6 +12,48 @@ Round 10 (2026-11-29, owner decision): h1 changed from "A simpler, lower-cost al
 Round 11 (2026-11-29, owner request): PRO cell of "Who approves": the no-active-lead roll-up sentence removed from the table (it stays in the "Automatic roll-up" bullet), and "Approvers can forward a week or name an alternate" moved to its own second line.
 Round 12 (2026-11-29, owner request): every sentence ends with a period in the "Where worklogs live", "Security and data" and "Who approves" rows. Short cells stay without one. Replaces the gap idea, which was not built.
 
+## Round 22: new clip for "Log the week in one place" on the PRO page (owner request, 2026-12-23)
+
+Status: complete
+Architect: Fable 5.2, 2026-12-23
+Known flaw the owner accepted: the clip's first frame shows Tuesday's column shaded by a hover.
+
+### Goal
+The owner wants this section's clip to show the dialog and the result on the calendar. The architect recorded a new clip on the demo site (week of Dec 13, 2026). It replaces the figure on the PRO page only. The two articles that use `/assets/articles/log-a-week-of-time-in-jira/log-week.gif` keep it.
+
+Owner rule from this round: no clip shows the app's top-level tab row (Timesheet, Time in status, Teams, Capitalization, Planning, Settings).
+
+### Data contracts
+```text
+Copy (do not edit the images):
+  (second take, owner asked for a tighter recording: no Recent Work Items panel, so no click on Fill from status)
+  /private/tmp/claude-502/s/504040067607/scratchpad/clip3/log-week.gif  ->  assets/pro/log-week.gif   (1200 x 616, overwrite)
+  /private/tmp/claude-502/s/504040067607/scratchpad/clip3/log-week.png  ->  assets/pro/log-week.png   (1200 x 616, the result frame, overwrite)
+
+timesheet-management/pro/index.html, section #log, the existing <figure class="article-figure">:
+  <source srcset>  /assets/pro/log-week.png
+  <img src>        /assets/pro/log-week.gif   width="1200" height="616"
+  alt:      The Calendar in Timesheet Management PRO, Monday December 14 to Friday December 18, 2026. The Log time from status history dialog opens and proposes five worklogs for one work item, each from 1:00 PM to 5:00 PM. The user clicks Create 5 worklogs, and the five entries appear on the calendar with a week total of 27 hours.
+  caption:  Fill from status proposes time from each work item's status history. The user creates the rows, and they appear on the calendar.
+Nothing else in the section changes.
+```
+
+### Task list for builder/implementer
+1. [x] Copy the two files and update the figure.
+2. [x] Build and check the section at 375px and 1280px. Do not commit or push.
+3. [x] Second take: overwrite the two files from `clip3`, set height 616 and the new alt. Build and check again. Do not commit or push.
+
+### Acceptance criteria
+- The PRO page's #log figure plays the new clip, 720px wide at most, with no horizontal overflow at 375px.
+- With reduced motion, the still shows.
+- The two articles still reference the old clip.
+
+### Copy check
+Alt text and caption checked with the `ai-writing-signs` rules on 2026-12-23: no signs.
+
+### Open questions / risks
+- On the demo site the calendar did not refresh by itself after the dialog created the worklogs. The last frame was captured after changing week and back. The owner knows.
+
 ## Round 21: PRO video on the PRO page (owner go-ahead, 2026-12-23)
 
 Status: complete (built and published 2026-12-23 on the owner's go-ahead)
