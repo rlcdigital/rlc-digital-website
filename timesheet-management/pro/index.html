@@ -75,10 +75,20 @@
       <h1>Timesheets and weekly approvals, inside Jira Cloud</h1>
       <p class="subhead">Users log time, submit the week and get it approved without leaving Jira. Every entry stays a Jira worklog under the user who logged it.</p>
       <a href="https://marketplace.atlassian.com/apps/1225575046/timesheet-management-pro" class="btn btn-primary" data-cta="hero">Get PRO on the Atlassian Marketplace</a>
+      <nav class="jump-links" aria-label="On this page">
+        <a href="#log">Log time</a>
+        <a href="#approve">Approvals</a>
+        <a href="#lock">Lock weeks</a>
+        <a href="#chart">Teams</a>
+        <a href="#planning">Planning</a>
+        <a href="#capitalization">Capitalization</a>
+        <a href="#reports">Reports</a>
+        <a href="#data">Your data</a>
+      </nav>
     </div>
   </section>
 
-  <section id="log">
+  <section id="log" class="jump-target">
     <div class="container">
       <div class="section-header">
         <h2>Log the week in one place</h2>
@@ -94,7 +104,7 @@
     </div>
   </section>
 
-  <section id="approve" class="section-alt">
+  <section id="approve" class="jump-target section-alt">
     <div class="container">
       <div class="section-header accent-blue">
         <h2>Submit and approve each week</h2>
@@ -128,7 +138,7 @@
     </div>
   </section>
 
-  <section id="lock" class="section-alt">
+  <section id="lock" class="jump-target section-alt">
     <div class="container">
       <div class="section-header accent-blue">
         <h2>Lock weeks once they are approved</h2>
@@ -144,14 +154,62 @@
     </div>
   </section>
 
-  <section id="reports">
+  <section id="chart" class="jump-target">
+    <div class="container">
+      <div class="section-header accent-blue">
+        <h2>Teams on one chart</h2>
+      </div>
+      <ul class="feature-list accent-blue">
+        <li>See every team on the site on one chart, with each team under its parent.</li>
+        <li>Each team has members and one or more leads. Leads can edit the teams they lead.</li>
+        <li>Change many teams at once by importing a file.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="planning" class="jump-target section-alt">
+    <div class="container">
+      <div class="section-header accent-blue">
+        <h2>Plan work against capacity</h2>
+      </div>
+      <ul class="feature-list accent-blue">
+        <li>Compare the hours each user logged with their capacity, week by week.</li>
+        <li>Capacity is the site's weekly hours minus holidays and time off.</li>
+        <li>For a sprint or a week of a board, see each user's assigned work beside their capacity.</li>
+        <li>Plan work items by user and day, then publish the assignee and dates to Jira.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="capitalization" class="jump-target">
+    <div class="container">
+      <div class="section-header accent-blue">
+        <h2>Capitalize time for the monthly close</h2>
+      </div>
+      <ul class="feature-list accent-blue">
+        <li>The report splits each month's time into CAPEX and OPEX by rules an admin sets, and shows the cost.</li>
+        <li>Base it on approved timesheets, or on the time work items spent in each status.</li>
+        <li>A dashboard shows capitalized and expensed time and cost, month by month.</li>
+        <li>Close a month to freeze its figures.</li>
+      </ul>
+      <figure class="article-figure">
+        <picture>
+          <source srcset="/assets/articles/capitalize-software-development-time-jira/close-month.png" media="(prefers-reduced-motion: reduce)">
+          <img src="/assets/articles/capitalize-software-development-time-jira/close-month.gif" alt="The Capitalization dashboard for December 2026. The user opens Month, picks November 2026 and clicks Close month. In the Close November 2026 dialog they type a note and confirm. The line now reads November figures are final, closed by Jenny K on December 8, 2026, with a Closed label and a Reopen button. The user then opens Export, which offers Export CSV, Export Excel and Export audit pack." width="1200" height="448" loading="lazy">
+        </picture>
+        <figcaption>Closing November 2026 on the Capitalization dashboard, then opening Export to get the audit pack.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="reports" class="jump-target section-alt">
     <div class="container">
       <div class="section-header accent-blue">
         <h2>Reports from the same worklogs</h2>
       </div>
       <ul class="feature-list accent-blue">
         <li>See a week of time by user and work item, and export it to CSV or Excel.</li>
-        <li>Report on time in status, capitalization (CAPEX and OPEX) and billable time.</li>
+        <li>Report on time in status and on billable time.</li>
       </ul>
       <figure class="article-figure">
         <picture>
@@ -163,7 +221,7 @@
     </div>
   </section>
 
-  <section id="data" class="section-alt">
+  <section id="data" class="jump-target">
     <div class="container">
       <div class="section-header accent-blue">
         <h2>Your data stays in Jira</h2>
@@ -177,7 +235,7 @@
     </div>
   </section>
 
-  <section id="cta">
+  <section id="cta" class="section-alt">
     <div class="container">
       <div class="section-header">
         <h2>Try it on your own Jira site</h2>

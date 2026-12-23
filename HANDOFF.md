@@ -12,6 +12,90 @@ Round 10 (2026-11-29, owner decision): h1 changed from "A simpler, lower-cost al
 Round 11 (2026-11-29, owner request): PRO cell of "Who approves": the no-active-lead roll-up sentence removed from the table (it stays in the "Automatic roll-up" bullet), and "Approvers can forward a week or name an alternate" moved to its own second line.
 Round 12 (2026-11-29, owner request): every sentence ends with a period in the "Where worklogs live", "Security and data" and "Who approves" rows. Short cells stay without one. Replaces the gap idea, which was not built.
 
+## Round 19: teams, planning and capitalization on the PRO page (owner request, 2026-12-23)
+
+Status: complete (built and published 2026-12-23 on the owner's go-ahead)
+Architect: Fable 5.2, 2026-12-23
+
+### Goal
+The PRO page names capitalization in one bullet and says nothing about the team chart or planning, though the overview page lists all three. Add one short section for each. Facts come from the PRO guides (Teams, Planning, Reports, Settings) in the workspace repo.
+
+### Data contracts
+#### New sections in `timesheet-management/pro/index.html` (copy verbatim)
+```text
+Insert after SECTION id="lock" and before SECTION id="reports", in this order.
+Section backgrounds keep alternating by position down the whole page; move `section-alt` on later sections as needed.
+
+SECTION id="chart"   h2: Teams on one chart                        [accent-blue]
+  li: See every team on the site on one chart, with each team under its parent.
+  li: Each team has members and one or more leads. Leads can edit the teams they lead.
+  li: Change many teams at once by importing a file.
+
+SECTION id="planning"   h2: Plan work against capacity             [accent-blue]
+  li: Compare the hours each user logged with their capacity, week by week.
+  li: Capacity is the site's weekly hours minus holidays and time off.
+  li: For a sprint or a week of a board, see each user's assigned work beside their capacity.
+  li: Plan work items by user and day, then publish the assignee and dates to Jira.
+
+SECTION id="capitalization"   h2: Capitalize time for the monthly close   [accent-blue]
+  li: The report splits each month's time into CAPEX and OPEX by rules an admin sets, and shows the cost.
+  li: Base it on approved timesheets, or on the time work items spent in each status.
+  li: A dashboard shows capitalized and expensed time and cost, month by month.
+  li: Close a month to freeze its figures.
+  figure: close-month (copy the <figure class="article-figure"> block whole from _articles/capitalize-software-development-time-jira.md)
+```
+
+#### Jump links (owner go-ahead, 2026-12-23; chosen over tabs so every section stays visible and no script is needed)
+```text
+Where:   inside the hero, directly under the Marketplace button.
+Markup:  <nav class="jump-links" aria-label="On this page"> holding plain <a href="#id"> links. No data-cta, no script.
+Links, in order (label -> target):
+  Log time -> #log
+  Approvals -> #approve
+  Lock weeks -> #lock
+  Teams -> #chart
+  Planning -> #planning
+  Capitalization -> #capitalization
+  Reports -> #reports
+  Your data -> #data
+Style:   small text links in the site's existing link colour, centred, wrapping onto more lines on narrow screens with
+         a visible gap between links (each link at least 24px tall for touch). Visible focus style as on other links.
+Offset:  each target section gets scroll-margin-top equal to the sticky header's height, so the h2 is not hidden under
+         the header after a jump. Scope the CSS to this page's sections or to a class; do not change other pages.
+```
+
+#### Changed line in SECTION id="reports"
+```text
+old li: Report on time in status, capitalization (CAPEX and OPEX) and billable time.
+new li: Report on time in status and on billable time.
+```
+
+### Manifest changes
+None. `sitemap.xml`: set this page's lastmod to the build date.
+
+### Module/component breakdown
+- `timesheet-management/pro/index.html`: three new sections, one changed line.
+- `sitemap.xml`: lastmod.
+
+### Task list for builder/implementer
+1. [x] Add the three sections and change the reports line.
+2. [x] Copy the close-month figure block.
+3. [x] Build, then check at 375px and 1280px: alternation, no overflow, figure at 720px max.
+4. [x] Do not commit or push. Report with a screenshot of each width.
+
+### Acceptance criteria
+- One h1, ten h2, two Marketplace buttons.
+- Eight jump links under the top button. Each one scrolls to its section with the h2 fully visible below the header, at 375px and 1280px.
+- No em dash, no en dash, no "person" or "people", LITE not named.
+- No two adjacent sections share a background.
+
+### Copy check
+Checked with the `ai-writing-signs` skill on 2026-12-23: no signs found.
+
+### Open questions / risks
+- No clip exists for the team chart or planning. Those two sections are text only until one is recorded.
+- The page grows to ten sections. If it reads long, the planning section is the first to cut.
+
 ## Round 18: PRO pitch page for paid search clicks (owner request, 2026-12-23)
 
 Status: complete (built and published 2026-12-23 on the owner's go-ahead; a 16px gap rule for two-button `.lite-cta` blocks was added in the same round)

@@ -178,6 +178,38 @@ button:focus-visible {
   box-shadow: 0 8px 20px rgba(23, 163, 242, 0.3);
 }
 
+/* Jump links under a hero button, and the sections they open */
+
+.jump-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 20px;
+  margin-top: 28px;
+}
+
+.jump-links a {
+  color: var(--blue);
+  font-size: 0.95rem;
+  line-height: 24px;
+  text-decoration: none;
+}
+
+.jump-links a:hover {
+  text-decoration: underline;
+}
+
+/* The sticky header's height: 78px, or 122px once it stacks at 768px and below. */
+.jump-target {
+  scroll-margin-top: 78px;
+}
+
+@media (max-width: 768px) {
+  .jump-target {
+    scroll-margin-top: 122px;
+  }
+}
+
 /* Sections */
 
 section {
