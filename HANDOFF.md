@@ -12,6 +12,108 @@ Round 10 (2026-11-29, owner decision): h1 changed from "A simpler, lower-cost al
 Round 11 (2026-11-29, owner request): PRO cell of "Who approves": the no-active-lead roll-up sentence removed from the table (it stays in the "Automatic roll-up" bullet), and "Approvers can forward a week or name an alternate" moved to its own second line.
 Round 12 (2026-11-29, owner request): every sentence ends with a period in the "Where worklogs live", "Security and data" and "Who approves" rows. Short cells stay without one. Replaces the gap idea, which was not built.
 
+## Round 21: PRO video on the PRO page (owner go-ahead, 2026-12-23)
+
+Status: complete (built and published 2026-12-23 on the owner's go-ahead)
+Architect: Fable 5.2, 2026-12-23
+
+Changed after the first build, on the owner's go-ahead: the play button sits at `top: 82%`, below the thumbnail's wording, and `video.js` leaves modifier clicks and non-main-button clicks to the browser. Known limit: at 320px wide the button overlaps the thumbnail's label row by about 3px.
+
+### Goal
+Show the owner's PRO video (YouTube id `3piOmBYcWUg`, "Timesheet Management PRO", RLC Digital channel, 109 seconds, public, embeddable, published 2026-11-19) on the PRO page without loading YouTube's player until a visitor presses play.
+
+### Data contracts
+#### Placement and markup (`timesheet-management/pro/index.html`)
+```text
+A new <section id="video"> directly after the hero and before <section id="log">. No h2 (the page keeps ten h2).
+It is not a jump-link target. Backgrounds still alternate down the page: re-assign `section-alt` on later sections as needed.
+
+Inside .container:
+  <figure class="video-figure">
+    <a class="video-facade" href="https://www.youtube.com/watch?v=3piOmBYcWUg"
+       data-video-id="3piOmBYcWUg" aria-label="Play video: Timesheet Management PRO">
+      <img src="/assets/pro/video-thumbnail.<ext>" alt="" width=".." height=".." loading="lazy">
+      <span class="video-play" aria-hidden="true"></span>     (a CSS play button, no icon font, no new image)
+    </a>
+    <figcaption>Timesheet Management PRO in under two minutes.</figcaption>
+  </figure>
+The link has no target attribute and no data-cta.
+```
+
+#### Behaviour (`video.js`, new file at the repo root, loaded with `defer` on this page only)
+```text
+On click of a.video-facade (and on Enter, which a link gives for free): prevent the navigation and replace the link with
+  <iframe src="https://www.youtube-nocookie.com/embed/3piOmBYcWUg?autoplay=1&rel=0"
+          title="Timesheet Management PRO" allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+          allowfullscreen loading="lazy"></iframe>
+sized to the same 16:9 box, then move focus to the iframe.
+Without JavaScript the link opens the video on YouTube.
+Before the click the page makes no request to any youtube.com, youtube-nocookie.com, ytimg.com or google.com video host.
+If window.gtag exists, send one event on play: gtag('event', 'video_play', { video_title: 'Timesheet Management PRO' }).
+No other tracking, no cookies, no storage.
+```
+
+#### Thumbnail
+```text
+Source:  /Users/derricklim/Developer/Jira/marketing/pro-marketplace-assets/video/youtube-thumbnail.png (read-only, in the workspace repo)
+Copy to: assets/pro/video-thumbnail.<ext> in this repo. If the PNG is over 250 KB, save a JPEG at about 1280px wide instead.
+Report the final format, pixel size and file size.
+```
+
+#### Style (`styles.css`)
+```text
+.video-figure: max-width 720px, centred, same vertical margins as the page's other figures.
+.video-facade: a 16:9 box (aspect-ratio), image covers it, rounded corners matching .article-figure images,
+               a centred round play button that reads clearly on the thumbnail, visible focus outline on the link.
+figcaption: styled like .article-figure figcaption.
+New rules must not match anything on other pages.
+```
+
+#### Structured data (second JSON-LD block on the PRO page)
+```json
+{
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  "name": "Timesheet Management PRO",
+  "description": "Timesheets and weekly approvals inside Jira Cloud. Approvals follow your teams and approved weeks lock. Every entry stays a Jira worklog.",
+  "thumbnailUrl": "https://www.rlc.digital/assets/pro/video-thumbnail.<ext>",
+  "uploadDate": "2026-11-19T00:27:24-08:00",
+  "duration": "PT1M49S",
+  "embedUrl": "https://www.youtube-nocookie.com/embed/3piOmBYcWUg"
+}
+```
+
+### Manifest changes
+None.
+
+### Module/component breakdown
+- `timesheet-management/pro/index.html`: the section, the script tag, the JSON-LD block.
+- `video.js`: click-to-load.
+- `styles.css`: the block's styles.
+- `assets/pro/video-thumbnail.<ext>`: the thumbnail.
+
+### Task list for builder/implementer
+1. [x] Thumbnail, section, styles.
+2. [x] `video.js` and the JSON-LD block.
+3. [x] Build and check at 375px and 1280px: before click, after click, keyboard, and with JavaScript off.
+4. [x] Do not commit or push. Report with screenshots.
+
+### Acceptance criteria
+- Before any click, the page's network log has no request to a YouTube or ytimg host.
+- After a click, the iframe loads from `www.youtube-nocookie.com` in the same box, with no layout jump.
+- With JavaScript off, the link goes to the YouTube watch page.
+- The link is reachable by keyboard and has a visible focus outline.
+- The page still has one h1, ten h2, two Marketplace buttons and eight jump links, alternating backgrounds, and no horizontal overflow.
+- Both JSON-LD blocks parse as JSON.
+- No em dash, no en dash, no "person" or "people". LITE is not named.
+
+### Copy check
+New visible copy is one caption and one label. Checked with the `ai-writing-signs` skill rules on 2026-12-23: no signs.
+
+### Open questions / risks
+- The architect has not watched the video. If the thumbnail shows wording that is out of date, stop and report.
+- The video shows the product as it was on 2026-11-19.
+
 ## Round 20: on-page SEO fixes from the 2026-12-23 audit (owner go-ahead, 2026-12-23)
 
 Status: complete (built and published 2026-12-23 on the owner's go-ahead)

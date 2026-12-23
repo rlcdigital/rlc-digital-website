@@ -747,6 +747,85 @@ main > section .article-figure {
   margin: 24px auto;
 }
 
+/* Click to play video (PRO page). video.js swaps the link for the player. */
+.video-figure {
+  max-width: 720px;
+  margin: 24px auto;
+}
+
+.video-facade,
+.video-figure iframe {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 10px;
+}
+
+.video-figure iframe {
+  border: 0;
+}
+
+.video-facade {
+  position: relative;
+}
+
+.video-facade:focus-visible {
+  border-radius: 10px;
+}
+
+.video-facade img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.video-play {
+  position: absolute;
+  /* Sits in the empty space under the thumbnail's labels. */
+  top: 82%;
+  left: 50%;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: rgba(28, 25, 23, 0.85);
+  transform: translate(-50%, -50%);
+}
+
+.video-play::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  border-style: solid;
+  border-width: 12px 0 12px 20px;
+  border-color: transparent transparent transparent #fff;
+  transform: translate(-35%, -50%);
+}
+
+.video-facade:hover .video-play {
+  background: var(--bg);
+}
+
+.video-figure figcaption {
+  margin-top: 8px;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+@media (max-width: 600px) {
+  .video-play {
+    width: 56px;
+    height: 56px;
+  }
+
+  .video-play::after {
+    border-width: 9px 0 9px 15px;
+  }
+}
+
 .article .about-body {
   max-width: none;
   margin-top: 24px;
