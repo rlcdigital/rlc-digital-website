@@ -2,7 +2,7 @@
 title: Free time tracking for Jira Cloud teams of up to 10 users
 seo_title: Free time tracking for Jira Cloud, up to 10 users
 summary: What a Jira Cloud site with up to 10 users can use to track time without paying, which apps are free at that size and which charge.
-description: "A Jira Cloud site with up to 10 users can track time without paying in Jira itself, Timesheet Management LITE, Timesheet Management PRO and four other Marketplace apps. We compare Jira's tracking, LITE and PRO, list the other apps with their prices and say what changes at 11 users."
+description: "A Jira Cloud site with up to 10 users can track time for free. We compare Jira's own tracking, LITE, PRO and four other apps, and what changes at 11 users."
 topic: Jira time tracking
 date: 2026-11-29 09:00
 modified: 2026-12-20

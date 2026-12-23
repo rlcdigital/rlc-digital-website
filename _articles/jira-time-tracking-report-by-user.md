@@ -2,7 +2,7 @@
 title: The guide to time reports by user in Jira
 seo_title: Jira time tracking report by user
 summary: What a report of time by user should show, who can see whose time, how far Jira gets on its own, and how teams build one.
-description: "What a time report by user is for, what it has to show, who can see another user's time, and how to build one in Jira Cloud with JQL and its limits. A guide for managers and admins."
+description: "What a time report by user has to show, who can see another user's time, and how to build one in Jira Cloud with JQL and its limits."
 topic: Jira time tracking
 date: 2026-12-06 10:00
 modified: 2026-12-20

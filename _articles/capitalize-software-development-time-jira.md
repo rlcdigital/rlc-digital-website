@@ -2,7 +2,7 @@
 title: The engineering guide to software capitalization in Jira
 seo_title: How to capitalize software development time from Jira
 summary: What finance needs from engineering, how to measure it, and how to close the month.
-description: "What software capitalization is, which work usually qualifies, how to measure the time from Jira, and how to close the month. A guide for engineering and finance."
+description: "What software capitalization is, which work usually qualifies, how to measure the time from Jira, and how to close the month."
 topic: Jira time tracking
 date: 2026-11-29 10:00
 modified: 2026-12-20

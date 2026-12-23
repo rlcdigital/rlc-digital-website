@@ -2,7 +2,7 @@
 title: Free Clockwork alternatives for Jira Cloud
 seo_title: Free Clockwork alternatives for Jira Cloud
 summary: Two ways to track time in Jira Cloud that stay free above 10 users, compared with Clockwork Lite and Clockwork Pro.
-description: "Clockwork Lite and Clockwork Pro are free up to 10 users and paid above. Of the Jira Cloud time tracking options compared here, two stay free at any size. We compare them on price and on what each one does."
+description: "Clockwork Lite and Pro are free up to 10 users and paid above. Two Jira Cloud time tracking options stay free at any size. We compare price and features."
 topic: Jira time tracking
 date: 2026-12-06 12:00
 modified: 2026-12-20

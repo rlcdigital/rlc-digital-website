@@ -2,7 +2,7 @@
 title: The guide to keeping time off resolved Jira work items
 seo_title: How to stop time logging on resolved Jira work items
 summary: Why late time matters, blocking it by status or by date, and finding the late entries already in Jira.
-description: "What time logged after a work item was resolved costs, how blocking by status compares with blocking by date, what Jira Cloud can do on its own, and how to find late entries that already exist. A guide for managers and admins."
+description: "What time logged after a work item was resolved costs, blocking by status or by date, what Jira Cloud can do on its own, and how to find late entries."
 topic: Jira time tracking
 date: 2026-12-06 13:00
 modified: 2026-12-20

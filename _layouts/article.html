@@ -63,6 +63,7 @@ layout: null
 {%- if page.cta == "pro" %}
   <div class="lite-cta">
     <a href="https://marketplace.atlassian.com/apps/1225575046/timesheet-management-pro" class="btn btn-primary" data-cta="article">Try PRO free on the Atlassian Marketplace</a>
+    <a href="/timesheet-management/pro/" class="btn btn-secondary">See what PRO does</a>
   </div>
 {%- elsif page.cta == "lite" %}
   <div class="lite-cta cta-pair">
@@ -70,19 +71,26 @@ layout: null
     <a href="https://marketplace.atlassian.com/apps/1225575046/timesheet-management-pro" class="btn btn-primary" data-cta="article">Try PRO free on the Atlassian Marketplace</a>
   </div>
 {%- endif %}
-{%- assign related = site.articles | where_exp: "a", "a.date <= site.time" | sort: "date" | reverse %}
+{%- assign published = site.articles | where_exp: "a", "a.date <= site.time" | sort: "date" | reverse %}
 {%- assign page_topic = page.topic | slugify %}
-{%- assign shown = 0 %}
-{%- capture related_items %}
-{%- for other in related %}
+{%- assign ring = "" | split: "" %}
+{%- assign position = 0 %}
+{%- for other in published %}
 {%- assign other_topic = other.topic | slugify %}
-{%- if other_topic == page_topic and other.url != page.url and shown < 3 %}
-{%- assign shown = shown | plus: 1 %}
+{%- if other_topic == page_topic %}
+{%- assign ring = ring | push: other %}
+{%- if other.url == page.url %}{% assign position = ring.size %}{% endif %}
+{%- endif %}
+{%- endfor %}
+{%- comment %} The three after this one in date order, wrapping round, so every article is linked. {% endcomment %}
+{%- assign shown = ring.size | minus: 1 | at_most: 3 %}
+{%- assign doubled = ring | concat: ring %}
+{%- capture related_items %}
+{%- for other in doubled offset: position limit: shown %}
       <li>
         <h3><a href="{{ other.url }}">{{ other.title | escape }}</a></h3>
         <p>{{ other.summary | escape }}</p>
       </li>
-{%- endif %}
 {%- endfor %}
 {%- endcapture %}
 {%- if shown > 0 %}

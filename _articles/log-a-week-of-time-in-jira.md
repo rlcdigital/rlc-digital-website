@@ -2,7 +2,7 @@
 title: The guide to weekly time logging in Jira
 seo_title: How to log a week of time in Jira in one place
 summary: Why time logged on Friday drifts, four ways to capture it, habits that keep a week right, and how to log a week in Jira.
-description: "Why time logged at the end of the week drifts, four ways to capture time compared, habits that keep a week accurate, and what Jira Cloud can do on its own. A guide for users and managers."
+description: "Why time logged at the end of the week drifts, four ways to capture time, habits that keep a week accurate, and what Jira Cloud can do on its own."
 topic: Jira time tracking
 date: 2026-12-06 11:00
 modified: 2026-12-20

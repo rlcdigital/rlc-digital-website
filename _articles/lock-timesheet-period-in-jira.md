@@ -2,7 +2,7 @@
 title: The guide to closing timesheet periods in Jira
 seo_title: How to lock a timesheet period in Jira
 summary: What a lock should stop, when to lock, what holds a week open, and how to close periods in Jira.
-description: "Why timesheet periods close, what a period lock should stop, when to lock by hand or on a rule, and what Jira Cloud can and cannot do on its own. A guide for managers and admins."
+description: "Why timesheet periods close, what a period lock should stop, when to lock by hand or on a rule, and what Jira Cloud can and cannot do on its own."
 topic: Jira time tracking
 date: 2026-12-06 09:00
 modified: 2026-12-20

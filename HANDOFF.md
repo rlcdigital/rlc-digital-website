@@ -12,6 +12,97 @@ Round 10 (2026-11-29, owner decision): h1 changed from "A simpler, lower-cost al
 Round 11 (2026-11-29, owner request): PRO cell of "Who approves": the no-active-lead roll-up sentence removed from the table (it stays in the "Automatic roll-up" bullet), and "Approvers can forward a week or name an alternate" moved to its own second line.
 Round 12 (2026-11-29, owner request): every sentence ends with a period in the "Where worklogs live", "Security and data" and "Who approves" rows. Short cells stay without one. Replaces the gap idea, which was not built.
 
+## Round 20: on-page SEO fixes from the 2026-12-23 audit (owner go-ahead, 2026-12-23)
+
+Status: complete (built and published 2026-12-23 on the owner's go-ahead)
+Architect: Fable 5.2, 2026-12-23
+
+### Goal
+The audit (workspace repo, `marketing/seo/seo-audit-2026-12-23.md`) found that one page links to the PRO page, three articles have one inbound link, and several titles and descriptions are too long. Fix those. Article h1 text stays as Round 17 set it.
+
+### Data contracts
+#### Titles and descriptions (verbatim; a description goes in every place the page repeats it: meta, og, twitter, JSON-LD)
+```text
+timesheet-management/pro/index.html   <title> and og/twitter title:
+  Timesheet Management PRO: Jira Timesheet Approvals | RLC Digital
+
+articles index page   <title>:        Jira time tracking and timesheet guides | RLC Digital
+articles index page   description:    Guides to logging time, approving timesheets, locking periods, reporting and capitalization in Jira Cloud, from the makers of Timesheet Management.
+  (the visible h1 "Articles" does not change)
+
+timesheet-management/vs-tempo/index.html   description:
+  Compare Timesheet Management PRO with Timesheets by Tempo on price, where worklogs live and approvals. PRO is free for sites with up to 10 users.
+
+_articles front matter, `description:` only (keep the quotes; change nothing else in front matter, and do not touch `modified`):
+  approve-timesheets-in-jira:                    What a timesheet approval is, who should approve, a weekly rhythm that holds up, and how to submit, approve and lock a week in Jira Cloud.
+  capitalize-software-development-time-jira:     What software capitalization is, which work usually qualifies, how to measure the time from Jira, and how to close the month.
+  free-clockwork-alternatives:                   Clockwork Lite and Pro are free up to 10 users and paid above. Two Jira Cloud time tracking options stay free at any size. We compare price and features.
+  free-jira-time-tracking:                       A Jira Cloud site with up to 10 users can track time for free. We compare Jira's own tracking, LITE, PRO and four other apps, and what changes at 11 users.
+  jira-time-tracking-report-by-user:             What a time report by user has to show, who can see another user's time, and how to build one in Jira Cloud with JQL and its limits.
+  lock-timesheet-period-in-jira:                 Why timesheet periods close, what a period lock should stop, when to lock by hand or on a rule, and what Jira Cloud can and cannot do on its own.
+  log-a-week-of-time-in-jira:                    Why time logged at the end of the week drifts, four ways to capture time, habits that keep a week accurate, and what Jira Cloud can do on its own.
+  stop-time-logging-on-resolved-jira-work-items: What time logged after a work item was resolved costs, blocking by status or by date, what Jira Cloud can do on its own, and how to find late entries.
+  tempo-timesheets-alternatives:                 Timesheets by Tempo against five Jira Cloud apps with timesheet approvals: list prices for 11 to 100 users, what up to 10 users pay, and who approves what.
+```
+
+#### New internal links
+```text
+_layouts/article.html, `cta: pro` block: add inside the same .lite-cta div, after the Marketplace button:
+  <a href="/timesheet-management/pro/" class="btn btn-secondary">See what PRO does</a>
+  (the existing two-button gap rule in styles.css then applies; no new CSS expected)
+
+index.html (home), products section: next to the existing "See Timesheet Management" button (line ~89), add:
+  <a href="/timesheet-management/pro/" class="btn btn-secondary">See what PRO does</a>
+  Give the two buttons the same gap as elsewhere. If they do not sit inside a .lite-cta div, stop and report the markup instead of inventing CSS.
+
+timesheet-management/vs-tempo/index.html, final CTA section: after the Marketplace button, add the same "See what PRO does" link.
+
+timesheet-management/pro/index.html: one line at the end of each of these sections, as <p class="about-body"> holding a single link:
+  #log             <a href="/articles/log-a-week-of-time-in-jira/">Read the guide to weekly time logging in Jira.</a>
+  #approve         <a href="/articles/approve-timesheets-in-jira/">Read the guide to timesheet approvals in Jira.</a>
+  #lock            <a href="/articles/lock-timesheet-period-in-jira/">Read the guide to closing timesheet periods in Jira.</a>
+  #capitalization  <a href="/articles/capitalize-software-development-time-jira/">Read the engineering guide to software capitalization in Jira.</a>
+  #reports         <a href="/articles/jira-time-tracking-report-by-user/">Read the guide to time reports by user in Jira.</a>
+```
+
+#### Related articles rotation (`_layouts/article.html`)
+```text
+Today: the three newest articles of the same topic. Older articles get almost no inbound links.
+New:   order the same-topic articles by date (newest first), find the current article's position, and show the next
+       three after it, wrapping round to the start. Every article then shows three others and is shown by three.
+       Same markup and classes. With fewer than four articles in a topic, show all the others.
+```
+
+### Manifest changes
+None. `sitemap.xml`: no change.
+
+### Module/component breakdown
+- `_layouts/article.html`: PRO link in the closing block, related rotation.
+- `_articles/*.md`: nine descriptions.
+- `index.html`, `articles/` index page, `timesheet-management/vs-tempo/index.html`, `timesheet-management/pro/index.html`: titles, descriptions, links as above.
+
+### Task list for builder/implementer
+1. [x] Titles and descriptions.
+2. [x] New internal links.
+3. [x] Related rotation.
+4. [x] Build, then check the pages named below at 375px and 1280px.
+5. [x] Do not commit or push. Report with the inbound-link count for every sitemap page.
+
+### Acceptance criteria
+- Every description on the site is 160 characters or fewer, and the PRO title is 64.
+- `/timesheet-management/pro/` is linked from the home page, vs-tempo, the overview and all nine articles.
+- Every article is linked from at least four other pages (articles index plus three related lists).
+- Each article shows three related articles, never itself.
+- No em dash, no en dash, no "person" or "people" in any changed text. The PRO page still does not name LITE.
+- Two-button blocks have a visible gap at 375px and 1280px. No horizontal overflow.
+
+### Copy check
+Checked with the `ai-writing-signs` skill on 2026-12-23 (Wikipedia revision 1392949432): no new signs. The descriptions are the existing ones, shortened.
+
+### Open questions / risks
+- The audit also flagged that six article h1s ("The guide to...") drop the search phrase the title uses. Not changed: Round 17 chose those h1s. Owner decision if it should change.
+- The home page still targets consulting in its title and h1. Not changed: what the home page sells is an owner decision.
+
 ## Round 19: teams, planning and capitalization on the PRO page (owner request, 2026-12-23)
 
 Status: complete (built and published 2026-12-23 on the owner's go-ahead)

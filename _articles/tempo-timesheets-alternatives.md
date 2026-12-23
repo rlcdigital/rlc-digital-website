@@ -2,7 +2,7 @@
 title: 5 Tempo Timesheets alternatives for Jira Cloud
 seo_title: Tempo Timesheets alternatives for Jira Cloud
 summary: Five Jira Cloud apps with timesheet approvals, compared with Tempo on price and on what gets approved.
-description: "Timesheets by Tempo against five Jira Cloud apps with timesheet approvals: Marketplace list prices for 11 to 100 users, what sites with up to 10 users pay, and who approves what."
+description: "Timesheets by Tempo against five Jira Cloud apps with timesheet approvals: list prices for 11 to 100 users, what up to 10 users pay, and who approves what."
 topic: Jira time tracking
 date: 2026-11-29 11:00
 modified: 2026-12-20

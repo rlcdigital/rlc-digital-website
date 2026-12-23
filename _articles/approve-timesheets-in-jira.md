@@ -2,7 +2,7 @@
 title: The guide to timesheet approvals in Jira
 seo_title: How to approve timesheets in Jira Cloud
 summary: Who submits, who approves, when a week locks, and how to run it in Jira.
-description: "What a timesheet approval is, who should approve, a weekly rhythm that holds up, and how to run submit, approve and lock in Jira Cloud. A guide for managers and admins."
+description: "What a timesheet approval is, who should approve, a weekly rhythm that holds up, and how to submit, approve and lock a week in Jira Cloud."
 topic: Jira time tracking
 date: 2026-11-29 12:00
 modified: 2026-12-20
