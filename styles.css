@@ -460,6 +460,14 @@ h2::after {
   margin-top: 24px;
 }
 
+.lite-cta:not(.cta-pair):has(.btn + .btn) {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+}
+
 .btn-secondary {
   background: transparent;
   color: var(--text-muted);
@@ -699,6 +707,12 @@ h2::after {
   margin-top: 8px;
   color: var(--text-muted);
   font-size: 0.85rem;
+}
+
+/* Figures on landing pages: keep the article column width. */
+main > section .article-figure {
+  max-width: 720px;
+  margin: 24px auto;
 }
 
 .article .about-body {

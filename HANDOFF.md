@@ -12,6 +12,122 @@ Round 10 (2026-11-29, owner decision): h1 changed from "A simpler, lower-cost al
 Round 11 (2026-11-29, owner request): PRO cell of "Who approves": the no-active-lead roll-up sentence removed from the table (it stays in the "Automatic roll-up" bullet), and "Approvers can forward a week or name an alternate" moved to its own second line.
 Round 12 (2026-11-29, owner request): every sentence ends with a period in the "Where worklogs live", "Security and data" and "Who approves" rows. Short cells stay without one. Replaces the gap idea, which was not built.
 
+## Round 18: PRO pitch page for paid search clicks (owner request, 2026-12-23)
+
+Status: complete (built and published 2026-12-23 on the owner's go-ahead; a 16px gap rule for two-button `.lite-cta` blocks was added in the same round)
+Architect: Fable 5.2, 2026-12-23
+
+### Goal
+A page about PRO only, at `/timesheet-management/pro/`, that a Google Ads click can land on. The overview page at `/timesheet-management/` covers LITE and PRO and shows LITE first, so it stays as it is. Reasons for a page on this domain: Google disapproved the business name on ads that land on the Marketplace listing ("Business Information - Name Prominence"), and this site already carries GA4 and passes the landing query string on to Marketplace links.
+
+### Data contracts
+#### Page address and head
+```text
+File:       timesheet-management/pro/index.html   (static HTML, same pattern as timesheet-management/vs-tempo/index.html)
+Canonical:  https://www.rlc.digital/timesheet-management/pro/
+<title>:    Timesheet Management PRO: Timesheets and Approvals for Jira | RLC Digital
+Description (meta, og, twitter, JSON-LD): Timesheets and weekly approvals inside Jira Cloud. Approvals follow your teams and approved weeks lock. Every entry stays a Jira worklog.
+JSON-LD:    SoftwareApplication, name "Timesheet Management PRO", same fields as the overview page, one Offer with the description
+            "Free for sites with up to 10 users. $0.80 per user per month for 11 to 100 users."
+Scripts:    the gtag.js tag and /analytics.js, exactly as on the vs-tempo page
+Header/footer/nav: copied from the vs-tempo page. No nav item is added for this page. No aria-current on any nav link.
+```
+
+#### Marketplace links
+```text
+href:      https://marketplace.atlassian.com/apps/1225575046/timesheet-management-pro
+data-cta:  "hero" (top button), "footer" (last button)
+No target="_blank". analytics.js appends the landing query string (gclid, utm_*) to every a[data-cta]; do not add tags by hand.
+```
+
+#### Page copy (use verbatim; each block is one <section>, alternating plain and class="section-alt", starting plain after the hero)
+```text
+HERO (class="hero")
+  h1:      Timesheets and weekly approvals, inside Jira Cloud
+  subhead: Users log time, submit the week and get it approved without leaving Jira. Every entry stays a Jira worklog under the user who logged it.
+  button:  Get PRO on the Atlassian Marketplace            [btn btn-primary, data-cta="hero"]
+
+SECTION id="log"   h2: Log the week in one place
+  p (about-body): Log time on a weekly calendar. Click a day, or drag a work item onto it. PRO can also log from a timer or from the time a work item spent in a status.
+  figure: log-week (from _articles/log-a-week-of-time-in-jira.md)
+
+SECTION id="approve"   h2: Submit and approve each week        [accent-blue]
+  li: Users submit each week. An approver approves it, rejects it with a reason or forwards it to another user.
+  li: PRO keeps a copy of the worklogs as they were approved.
+  li: If approved time is later edited or deleted in Jira, the week goes back for approval.
+  figure: submit-approve (from _articles/approve-timesheets-in-jira.md)
+
+SECTION id="teams"   h2: Approvals that follow your teams          [accent-blue]
+  li: An admin chooses who approves: the space lead, specific users or groups, an approver for each space, or team leads.
+  li: A team can have several leads, so one absence does not block the week.
+  li: If a team has no active lead, its timesheets go to the parent team's leads.
+  li: An approver who is away can forward a week, or name an alternate when approvals are routed by space.
+
+SECTION id="lock"   h2: Lock weeks once they are approved          [accent-blue]
+  p (about-body): An admin can lock a past week, or PRO can lock it on a chosen weekday once all its submitted time is approved. Only a Timesheet Management admin can unlock it.
+  figure: lock-week (from _articles/lock-timesheet-period-in-jira.md)
+
+SECTION id="reports"   h2: Reports from the same worklogs           [accent-blue]
+  li: See a week of time by user and work item, and export it to CSV or Excel.
+  li: Report on time in status, capitalization (CAPEX and OPEX) and billable time.
+  figure: report-by-user (from _articles/jira-time-tracking-report-by-user.md)
+
+SECTION id="data"   h2: Your data stays in Jira                     [accent-blue]
+  li: Time is kept as Jira's own worklogs, with each user as the author.
+  li: PRO runs on Atlassian's Forge platform, and timesheet data never leaves Atlassian.
+  li: Once a Jira admin makes PRO the site's time tracking provider, it replaces Jira's Log work action and Work log tab.
+  p (about-body): <a href="/timesheet-management/vs-tempo/">See PRO beside Tempo Timesheets.</a>
+
+SECTION id="cta"   h2: Try it on your own Jira site
+  p (contact-body): Sites with up to 10 users pay nothing. From 11 users, the list price is $0.80 per user per month for up to 100 users.
+  button: Get PRO on the Atlassian Marketplace            [btn btn-primary, data-cta="footer"]
+```
+
+#### Figures
+```html
+<!-- Copy each <figure class="article-figure"> block whole from the named article: same src, srcset, alt, width, height, figcaption.
+     No new image files. Keep loading="lazy" on every one. -->
+```
+
+### Manifest changes
+None. Other files that change:
+```text
+sitemap.xml                       add https://www.rlc.digital/timesheet-management/pro/  lastmod 2026-12-23, monthly, priority 0.8
+timesheet-management/index.html   in section id="pro", after the Marketplace button, add a second link inside the same .lite-cta div:
+                                  <a href="/timesheet-management/pro/" class="btn btn-secondary">See what PRO does</a>
+styles.css                        only if a figure needs a width rule outside the article layout; reuse .article-figure first
+```
+
+### Module/component breakdown
+- `timesheet-management/pro/index.html`: the new page.
+- `sitemap.xml`: one new entry.
+- `timesheet-management/index.html`: one new link to the page.
+
+### Task list for builder/implementer
+1. [x] Create `timesheet-management/pro/index.html` from the vs-tempo page's shell (head, header, footer) with the head values and copy above.
+2. [x] Copy the four figure blocks from the named articles.
+3. [x] Add the sitemap entry and the "See what PRO does" link.
+4. [x] `bundle exec jekyll build`, open `_site/timesheet-management/pro/index.html` through a local server, and check it at 375px and 1280px wide.
+5. [x] Open the local page with `?utm_source=google&utm_medium=cpc&utm_campaign=relaunch-q1&gclid=test` and confirm both buttons carry that query string.
+6. [x] Do not commit or push. Report back with a screenshot of each width.
+
+### Acceptance criteria
+- The page has one h1, seven h2 and two Marketplace buttons, the first above the first h2.
+- The page text has no em dash, no en dash, and never the word "person" or "people".
+- LITE is not named anywhere on the page.
+- With a query string on the page address, both buttons' href end with that query string. With none, both carry `utm_source=rlc.digital&utm_medium=referral&utm_campaign=pro`.
+- "RLC Digital" shows in the header on every width.
+- `/timesheet-management/` and `/timesheet-management/vs-tempo/` are unchanged apart from the one new link.
+
+### Copy check
+Copy checked with the `ai-writing-signs` skill on 2026-12-23 against Wikipedia revision 1392949432: weak signs only (repeated groups of three). One heading and the description were reworded for it. Any later copy change goes through the same check before build (owner, 2026-12-23).
+
+### Open questions / risks
+- Not verified that a page on this domain clears Google's business name and logo checks. It is the kind of page that check looks for; the result is known only after Google reviews the ads.
+- The ads keep pointing at the Marketplace listing until the owner says to switch them. Changing the final URL in Google Ads is its own step and sends the four ads back through review.
+- One more click sits between the ad and the install button. Compare installs per click before and after if the ads are switched.
+- The figures were recorded for articles. If one reads poorly at page width, stop and report; do not re-record.
+
 ## Round 17: articles rewritten as guides that teach first and show PRO last (owner request, 2026-12-07 and 2026-12-08)
 
 Status: in-progress (pilot published 2026-12-08; rewritten shorter with an italic scenario lead and republished the same day at cc8d920, about 1,850 words; outlines for the other eight are written below and wait for the owner's approval)

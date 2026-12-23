@@ -50,7 +50,7 @@ Fields:
 
 Use `##` for section headings. An article with three or more of them gets an "On this page" list automatically.
 
-Copy rules: no em dash or en dash, and write "user", never "person".
+Copy rules: no em dash or en dash, and write "user", never "person". Check every page and article with the `ai-writing-signs` skill before it is published (owner, 2026-12-23).
 
 ## Images
 
